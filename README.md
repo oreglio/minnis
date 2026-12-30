@@ -65,6 +65,8 @@ The APK is in `app/build/outputs/apk/debug/`. This debug build is for trying thi
 
 ## Sync with your phone
 
+**[See it in 45 seconds](https://oreglio.github.io/minnis/#pair)**
+
 Sync is off unless you build Minnis with the address of your own server. It takes a small machine and a domain name: the [self-hosting guide](docs/SELF-HOSTING.md) covers setup, checks and security.
 
 ## How it is made

@@ -22,7 +22,7 @@ Tu écris au stylet, comme sur du papier. Minnis fait ce que le papier ne sait p
 - **Projets, listes, habitudes, plusieurs carnets.**
 - **Lecture de l'écriture sur la tablette**, pour chercher dans tes notes. Tes tracés ne partent nulle part pour être lus.
 - **Marche sans internet.** Une sauvegarde par jour dans Téléchargements.
-- **Synchro en option** vers ton téléphone ou ton navigateur, chiffrée de bout en bout, par un serveur que tu héberges.
+- **Synchro en option** vers ton téléphone ou ton navigateur, chiffrée de bout en bout, par un serveur que tu héberges. [Voir la vidéo](https://oreglio.github.io/minnis/#pair) (en anglais, sous-titrée)
 - Interface en français et en anglais.
 
 ## L'essayer dans un navigateur
