@@ -1,3 +1,4 @@
+import { shiftTime } from '../lib/dates.js';
 import { syncCalendar } from '../meetings/meetings.js';
 import { native } from '../platform/env.js';
 import { saveUndoPoint } from '../state/history.js';
@@ -15,9 +16,17 @@ export const meetingsActions = {
     saveUndoPoint();
     const m = state.meets.find(m => m.id == session.popup.id),
       [a, b] = (m.h || '09:00').split(':');
-    m.h = k == 'x' ? '' : k == 'h' ? v + ':' + (m.h ? b : '00') : a + ':' + v;
+    // s: a few minutes earlier or later, and the window stays open to tap again
+    m.h =
+      k == 'x'
+        ? ''
+        : k == 's'
+          ? shiftTime(m.h || '09:00', +v)
+          : k == 'h'
+            ? v + ':' + (m.h ? b : '00')
+            : a + ':' + v;
     m.own = 1;
-    if (k != 'h') session.popup = null;
+    if (k != 'h' && k != 's') session.popup = null;
   },
   ag() {
     if (!native.agenda()) return native.askAgenda();

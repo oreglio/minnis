@@ -51,7 +51,7 @@ export const postQueue = async () => {
   }
 };
 
-// Returns false if the request could be kept nowhere
+// Returns the request's number, or false if it could be kept nowhere
 export const sendRequest = async fields => {
   const request = { id: toHex(crypto.getRandomValues(new Uint8Array(16))), at: Date.now(), ...fields },
     keys = vault.keys,
@@ -73,7 +73,7 @@ export const sendRequest = async fields => {
   app.render();
   paintStatus();
   postQueue();
-  return true;
+  return request.id;
 };
 
 // Removes what the tablet has done. What waited too long will be refused: give the text back rather than drop it.

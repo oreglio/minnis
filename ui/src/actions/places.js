@@ -1,6 +1,6 @@
 import { actions } from './registry.js';
 import { autoReadFlag } from '../input/drafts.js';
-import { allPlaces } from '../notebooks/places.js';
+import { allPlaces, nextPlaceCode } from '../notebooks/places.js';
 import { startAutoReading } from '../reading/convert.js';
 import { saveUndoPoint } from '../state/history.js';
 import { session } from '../state/session.js';
@@ -85,10 +85,7 @@ export const placesActions = {
       setTimeout(startAutoReading);
       return;
     }
-    if (k[0] == '+') {
-      const c = k[1];
-      k = c + String(Math.max(0, ...allPlaces(c).map(x => +x.slice(1))) + 1).padStart(2, '0');
-    }
+    if (k[0] == '+') k = nextPlaceCode(state.names, k[1]);
     state.names = {
       ...state.names,
       [k]: {

@@ -26,3 +26,10 @@ export const addMonths = (d, n) => {
 export const periodEnd = (d, n) => addDays(addMonths(d, n), -1);
 // A damaged backup must not stop the app from opening: invalid dates = no dates
 export const isRealDate = d => /^\d{4}-\d\d-\d\d$/.test(d) && toIso(parseDate(d)) == d;
+
+// '09:00' and -5 gives '08:55'. Stays within the day
+export const shiftTime = (time, minutes) => {
+  const [h, m] = time.split(':').map(Number),
+    t = Math.min(23 * 60 + 55, Math.max(0, h * 60 + m + minutes));
+  return [Math.floor(t / 60), t % 60].map(n => String(n).padStart(2, '0')).join(':');
+};

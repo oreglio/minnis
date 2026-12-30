@@ -78,7 +78,7 @@ if True:
         long = [trait(i, i % 300) if i % 9 else {**trait(i, i % 300), 'w': 3} for i in range(1, 251)]
         for c in range(3): P[f'{b}/z/m1/{c}'] = long[c*100:c*100+100]
         P[f'{b}/z/i1/0'] = [trait(1), texte('note tapée', 2)]; P[f'{b}/z/P01/0'] = [trait(1), {'i': 2, 'p': [5, 900, 50, 905]}]; P[f'{b}/z/B01/0'] = [trait(1)]; P[f'{b}/z/rev{L}/0'] = [trait(1)]
-        X = {'names': {'B01': {'t': 'À trier'}, 'B02': {'e': [trait(1)]}, 'P01': {'e': [trait(1)], 'tx': {'s': '8.0.24', 't': 'Site'}, 'tv': 1}, 'P02': {'t': 'Fini', 'arch': J(-10)}}, 'zt': {'m1': T, 'i1': T, 'P01': J(-2)}, 'ocr': {'x1': {'sig': '8.0.24,8.30.54', 't': 'acheter du pain', 'a': 'acheter du bain'}, 'zm1': {'sig': '8.1.25', 't': 'compte rendu'}},
+        X = {'names': {'B01': {'t': 'À trier'}, 'B02': {'e': [trait(1)]}, 'B03': {'t': 'Du téléphone', 'o': 'a' * 32}, 'P01': {'e': [trait(1)], 'tx': {'s': '8.0.24', 't': 'Site'}, 'tv': 1}, 'P02': {'t': 'Fini', 'arch': J(-10)}}, 'zt': {'m1': T, 'i1': T, 'P01': J(-2)}, 'ocr': {'x1': {'sig': '8.0.24,8.30.54', 't': 'acheter du pain', 'a': 'acheter du bain'}, 'zm1': {'sig': '8.1.25', 't': 'compte rendu'}},
             'ln': {'d|' + T: 2}, 'zp': {'m1': 3}, 'ord': {'d|' + T: [9, 1, 2]}, 'hab': {'h90': {'id': 'h90', 'e': [trait(1)], 'days': [1, 2, 3, 4, 5], 'from': J(-30), 'to': None, 'log': {J(-1): 1, T: 1}}, 'h91': {'id': 'h91', 'e': [texte('Lire')], 'days': [0, 6], 'from': J(-60), 'to': J(-5), 'log': {}, 'off': [[J(-50), J(-40)], [J(-20), None]]}}}
         for f, v in X.items(): P[f'{b}/x/{f}'] = v
     [carnet(b) for b in ('c1', 'c2', 'c3')]
@@ -92,6 +92,7 @@ if True:
         avant = set(sh(f'ls /sdcard/Download/{dossier}').split()); ev("document.querySelector('.ft [data-a^=\"go|cfg\"]').click()"); time.sleep(.4); ev("document.querySelector('[data-a=nsave]').click()"); time.sleep(2)
         n = [x for x in sh(f'ls /sdcard/Download/{dossier}').split() if 'manuel' in x and x not in avant]; return n and n[0], dict(json.loads(sh(f'cat /sdcard/Download/{dossier}/{n[0]}'))['rec']) if n else {}
     ok('Folio 0.30 : ouvre ces données sans rien changer', not ecart(P, db()), ecart(P, db())[:4]); nom, A = exporter('Folio'); ok('exportées en entier par Folio', A and not ecart(db(), A), nom)
+    A['meta'] = {**A['meta'], 'cap': 5}  # Minnis tells what it understands: the only thing it may change
     sh(f'am force-stop {PKG}'); sh(f'mkdir -p /sdcard/Download; mv /sdcard/Download/Folio/{nom} /sdcard/Download/test.json'); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/test.json')
     ouvrir(NEUVE); ok('Minnis s’installe à côté, vide', not [x for x in db() if '/i/' in x] and 'Minnis' in ev('Folio.status()')); ok('fichier choisi', choisir('test.json')); g = page(); ev = g.evaluate; time.sleep(2); shot('i1'); B = db(); ok('acceptée', not ev('Folio.onTrial()'))
     for t, f in (('tâches, décisions et notes', '/i/'), ('réunions', '/m/'), ('pages d’encre', '/z/'), ('projets et listes', '/x/names'), ('habitudes', '/x/hab'), ('écriture lue', '/x/ocr'), ('lignes, pages et ordre', ('/x/ln', '/x/zp', '/x/ord', '/x/zt')), ('réglages, carnets, notes à ranger', 'meta')):

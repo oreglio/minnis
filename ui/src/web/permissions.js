@@ -35,6 +35,9 @@ export const can = {
   get prioritize() {
     return !!accepts(4);
   },
+  get createPlace() {
+    return !!accepts(5);
+  },
 };
 
 export const isAllowed = action => {
@@ -54,7 +57,8 @@ export const isAllowed = action => {
     case 'xchk':
       return can.request;
     case 'radd':
-      return args[0] == 'b' ? can.request : can.edit;
+      if (args[0] == 'b') return can.request;
+      return ['B', 'P'].includes(args[0]) ? can.createPlace : can.edit;
     case 'pick':
       return FILTERS.includes(args[0]);
     case 'dpick':

@@ -2,7 +2,7 @@ import { app } from '../app.js';
 import { addDays, mondayOf } from '../../lib/dates.js';
 import { escapeHtml } from '../../lib/text.js';
 import { can } from '../permissions.js';
-import { findTask, isEditable, taskReference } from '../requests.js';
+import { findTask, isEditable, placeReference, taskReference } from '../requests.js';
 import { sendRequest } from '../sync/queue.js';
 import { openDialog } from './dialog.js';
 
@@ -47,7 +47,7 @@ export const openMoveForm = id => {
   const { state } = app,
     task = findTask(id);
   if (!can.move || !isEditable(task)) return;
-  const { book } = state,
+  const { book, names } = state,
     when = app.whenOf(task),
     place = task.place || '',
     choices = dateChoices(task),
@@ -71,7 +71,7 @@ export const openMoveForm = id => {
         ...taskReference(task),
         w: [app.rawWhen(task), place], // what was seen: the tablet refuses if it has changed since
         ...(newWhen != when ? { q: newWhen } : {}),
-        ...(newPlace != place ? { p: newPlace } : {}),
+        ...(newPlace != place ? placeReference(newPlace, names) : {}),
       });
     },
   );

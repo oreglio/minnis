@@ -96,7 +96,7 @@
 .ro .row.new:hover {
   background: #f3f3f3;
 }
-.dim {
+div.dim {
   position: fixed;
   inset: 0;
   background: #0007;

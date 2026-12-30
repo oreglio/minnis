@@ -42,9 +42,10 @@ export function loadState() {
   });
 }
 export function announceCapabilities() {
-  // Tells the web what this version can receive: 1, a typed note; 2, a ticked habit; 3, a move; 4, a priority
-  if (native && state.cap !== 4) {
-    state.cap = 4;
+  // Tells the web what this version can receive: 1, a typed note; 2, a ticked habit; 3, a move; 4, a priority;
+  // 5, a new list or project
+  if (native && state.cap !== 5) {
+    state.cap = 5;
     save();
   }
 }

@@ -2,6 +2,7 @@ import { setHabitDay } from '../habits/habits.js';
 import { applyCase, boundsOf, inkFont, inkScale, measureContext } from '../ink/strokes.js';
 import { PAGE_HEIGHT } from '../ink/zones.js';
 import { addDays, mondayOf, parseDate, toIso } from '../lib/dates.js';
+import { nextPlaceCode } from '../notebooks/places.js';
 import { PAGE_WIDTH, remote } from '../platform/env.js';
 import { typedInk } from '../state/schema.js';
 import { session } from '../state/session.js';
@@ -77,12 +78,16 @@ export const applyMove = (x, o, at, day, pend) => {
       .sort(),
     w = typeof o.q == 'string' && o.q[0] == 'W',
     q = o.q === '' ? '' : day(w ? o.q.slice(1) : o.q) ? (w ? 'W' + mondayOf(o.q.slice(1)) : o.q) : null;
-  if (o.p === '' || L.includes(o.p)) i.place = o.p || null;
+  const p = requestedPlace(x, o);
+  if (p === '' || L.includes(p)) i.place = p || null;
   if (!(q ?? rawWhen(i))) i.place ??= L.find(k => k[0] == 'B') || null;
   if (q != null && q != rawWhen(i)) schedule(i, q);
   i.mt = Math.min(at, Date.now());
   if (pend) i.pend ??= 1;
 };
+// The list or project a request aims at. One created on the web may get another number on the tablet:
+// o.po, the request that created it, tells which one it is.
+const requestedPlace = (x, o) => (o.po ? Object.keys(x.names).find(k => x.names[k].o == o.po) : o.p);
 export const appliedOperations = [];
 // Returns 'done', 'duplicate', 'refused', or 'waiting': only the last one will be asked again
 export const applyOperation = (o, pend) => {
@@ -96,6 +101,8 @@ export const applyOperation = (o, pend) => {
     x = state.books.some(b => b.id === o.b) && notebookData(o.b);
   // It targets a line added on the web that the tablet has not received yet
   if (x && o.o && !isOperationDone(o.o) && !x.items.some(i => i.o == o.o)) return 'waiting';
+  // … or a list created on the web that it has not received either
+  if (x && o.po && !isOperationDone(o.po) && !requestedPlace(x, o)) return 'waiting';
   if (x && o.a == 'chk') {
     const i = x.items.find(i => (o.o ? i.o == o.o : i.id === o.i));
     if (i && !!i.done != !!o.on) {
@@ -111,7 +118,8 @@ export const applyOperation = (o, pend) => {
     const L = Object.keys(x.names)
         .filter(k => !x.names[k].arch)
         .sort(),
-      place = L.includes(o.p) ? o.p : null,
+      p = requestedPlace(x, o),
+      place = L.includes(p) ? p : null,
       w = typeof o.q == 'string' && o.q[0] == 'W',
       q = day(w ? o.q.slice(1) : o.q) ? o.q : o.k == 't' ? '' : state.today,
       i = {
@@ -164,6 +172,11 @@ export const applyOperation = (o, pend) => {
     o.d <= addDays(state.today, 1)
   )
     setHabitDay(x, o.h, o.d, !!o.on);
+  else if (x && o.a == 'place' && (o.k === 'B' || o.k === 'P') && typeof o.t == 'string' && o.t.trim())
+    x.names = {
+      ...x.names,
+      [nextPlaceCode(x.names, o.k)]: { t: o.t.trim().slice(0, 40), o: o.id, ...(pend ? { pend: 1 } : {}) },
+    };
   else if (o.a == 'book' && typeof o.t == 'string' && o.t.trim() && state.books.length < 60) {
     const id = 'c' + ++state.n;
     state.shelf[id] = {

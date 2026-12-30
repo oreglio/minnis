@@ -54,7 +54,7 @@ export const timePopup = () => {
     .map(x => renderPill(+x + ' h', 'hset|h|' + x, x == a))
     .join(
       '',
-    )}</div>${G(4)}${['00', '15', '30', '45'].map(x => renderPill(':' + x, 'hset|m|' + x, x == b)).join('')}</div><div class="go">${m.h ? renderPill('Sans heure', 'hset|x') : ''}${renderPill('Fermer', 'popx', !!m.h)}</div>`;
+    )}</div>${G(6)}${renderPill('−5', 'hset|s|-5')}${['00', '15', '30', '45'].map(x => renderPill(':' + x, 'hset|m|' + x, x == b)).join('')}${renderPill('+5', 'hset|s|5')}</div><div class="go">${m.h ? renderPill('Sans heure', 'hset|x') : ''}${renderPill('Fermer', 'popx', !!m.h)}</div>`;
 };
 
 export const calendarsPopup = () => {

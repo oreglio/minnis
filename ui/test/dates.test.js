@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addDays, addMonths, isRealDate, mondayOf, periodEnd } from '../src/lib/dates.js';
+import { addDays, addMonths, isRealDate, mondayOf, periodEnd, shiftTime } from '../src/lib/dates.js';
 import { shortDate, weekLabel } from '../src/state/date-labels.js';
 import { setLanguage } from '../src/i18n/language.js';
 import { newNotebook } from './state.js';
@@ -39,4 +39,12 @@ test('le mois n’est écrit que s’il n’est pas celui d’aujourd’hui', ()
   newNotebook();
   assert.equal(shortDate('2026-12-31'), 'jeu. 31');
   assert.equal(shortDate('2027-01-01'), 'ven. 1 janvier');
+});
+
+test('five minutes earlier or later crosses the hour, but not the day', () => {
+  assert.equal(shiftTime('09:00', -5), '08:55');
+  assert.equal(shiftTime('09:55', 5), '10:00');
+  assert.equal(shiftTime('09:07', 5), '09:12');
+  assert.equal(shiftTime('00:00', -5), '00:00');
+  assert.equal(shiftTime('23:55', 5), '23:55');
 });

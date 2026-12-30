@@ -1,6 +1,8 @@
 import { app } from '../app.js';
 import { addDays, mondayOf } from '../../lib/dates.js';
 import { escapeHtml } from '../../lib/text.js';
+import { can } from '../permissions.js';
+import { placeReference } from '../requests.js';
 import { sendRequest } from '../sync/queue.js';
 import { dialogButtons, openDialog } from './dialog.js';
 
@@ -12,11 +14,30 @@ const openNotebookForm = () =>
     form => sendRequest({ a: 'book', t: form.elements.t.value.trim() }),
   );
 
-// kind: t task, d decision, n note, b notebook. when: a day, 'W' + a Monday, or nothing
+// kind: B list, P project. Opens it at once, so it can be filled right away
+const openPlaceForm = kind => {
+  if (!can.createPlace) return;
+  const { book } = app.state;
+  return openDialog(
+    `<h2>${kind == 'B' ? 'Nouvelle liste' : 'Nouveau projet'}</h2><input name="t" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="Nom" placeholder="Nom" required>${dialogButtons('Créer')}`,
+    async form => {
+      const id = await sendRequest({ a: 'place', b: book, k: kind, t: form.elements.t.value.trim() });
+      if (!id) return false;
+      const code = app.allPlaces(kind).find(k => app.state.names[k].o == id);
+      if (code) {
+        app.actions.go(kind == 'B' ? 'bl' : 'proj', code);
+        app.render();
+      }
+    },
+  );
+};
+
+// kind: t task, d decision, n note, b notebook, B list, P project. when: a day, 'W' + a Monday, or nothing
 export const openAddForm = (kind, when = '', place) => {
   if (kind == 'b') return openNotebookForm();
+  if (kind == 'B' || kind == 'P') return openPlaceForm(kind);
   const { state } = app,
-    { today, book } = state,
+    { today, book, names } = state,
     k = TITLES[kind] ? kind : 't',
     choices = [
       [today, 'Aujourd’hui'],
@@ -38,7 +59,7 @@ export const openAddForm = (kind, when = '', place) => {
         k,
         t: elements.t.value.trim(),
         q: elements.q.value,
-        p: elements.p.value,
+        ...placeReference(elements.p.value, names),
       }),
   );
 };

@@ -37,3 +37,35 @@ test('une demande trop vieille, mal formée ou pour un carnet inconnu ne fait ri
   applyOperation({ ...add, b: 'c1' });
   assert.equal(state.items.length, 0);
 });
+
+test('a list created on the phone keeps its tasks, even if the tablet took its number meanwhile', () => {
+  const state = newNotebook();
+  const list = request('a', { a: 'place', k: 'B', t: 'Courses' });
+  const add = request('b', { a: 'add', k: 't', t: 'Pain', q: '', p: 'B02', po: id('a') });
+  state.names = { ...state.names, B02: { t: 'Tablette' } };
+  assert.equal(applyOperation(add), 'waiting');
+  assert.equal(applyOperation(list), 'done');
+  assert.equal(applyOperation(list), 'duplicate');
+  assert.equal(applyOperation(add), 'done');
+  assert.equal(state.names.B03.t, 'Courses');
+  assert.equal(state.names.B02.t, 'Tablette');
+  assert.equal(state.items[0].place, 'B03');
+});
+
+test('a list deleted on the tablet since: its task goes to the first list, a move changes nothing', () => {
+  const state = newNotebook();
+  applyOperation(request('a', { a: 'place', k: 'P', t: 'Site' }));
+  delete state.names.P01;
+  applyOperation(request('b', { a: 'add', k: 't', t: 'Pain', q: '', p: 'P01', po: id('a') }));
+  assert.equal(state.items[0].place, 'B01');
+  applyOperation(request('c', { a: 'move', i: state.items[0].id, w: ['', 'B01'], p: 'P01', po: id('a') }));
+  assert.equal(state.items[0].place, 'B01');
+});
+
+test('a list needs a name and a known kind', () => {
+  const state = newNotebook();
+  const before = Object.keys(state.names).length;
+  applyOperation(request('a', { a: 'place', k: 'B', t: '  ' }));
+  applyOperation(request('b', { a: 'place', k: '"><b>', t: 'Non' }));
+  assert.equal(Object.keys(state.names).length, before);
+});

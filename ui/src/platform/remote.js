@@ -63,6 +63,15 @@ import {
 import { goTo, renderPill } from '../ui/components.js';
 import { render } from '../ui/refresh.js';
 
+const PLACE_VIEWS = { bl: 'B', proj: 'P' };
+// The list on screen may have received another number from the tablet, or have been deleted there
+const followPlace = createdBy => {
+  const [name, code] = state.view,
+    kind = PLACE_VIEWS[name];
+  if (!kind || (createdBy ? state.names[code]?.o == createdBy : state.names[code])) return;
+  const same = createdBy && Object.keys(state.names).find(k => state.names[k].o == createdBy);
+  state.view = same ? [name, same] : ['hub', kind];
+};
 export function connectRemote() {
   if (remote) {
     remote.connect({
@@ -156,7 +165,8 @@ export function connectRemote() {
       load(l) {
         const v = state.view,
           b = state.book,
-          k = state.back;
+          k = state.back,
+          createdBy = PLACE_VIEWS[v[0]] && state.names[v[1]]?.o;
         replaceState(remote.prepareState(unpackRecords(l) || createEmptyState(), currentDate()));
         fillMissingFields();
         applyPendingOperations();
@@ -164,6 +174,7 @@ export function connectRemote() {
         if (state.book == b) {
           state.view = v;
           state.back = k;
+          followPlace(createdBy);
         }
         state.view[0] == 'find' ? refreshSearch() : render();
       },

@@ -1,4 +1,5 @@
 import { app } from '../../app.js';
+import { can } from '../../permissions.js';
 import {
   backButton,
   count,
@@ -29,11 +30,14 @@ export const placePages = {
           state.items.filter(i => i.place == code && i.k == 't' && !i.done),
           'pl|' + code,
         );
-        return `<button class="cd" data-a="${app.goTo(isBacklog ? 'bl' : 'proj', code)}"><span><b>${app.placeLabel(code, 15)}</b><small>${count(open.length, 'ouverte')}</small></span>${open[0] ? app.renderInk(open[0], 17) : ''}</button>`;
+        return `<button class="cd" data-a="${app.goTo(isBacklog ? 'bl' : 'proj', code)}"><span><b>${app.placeLabel(code, 15)}</b><small>${state.names[code].pend ? 'en attente' : count(open.length, 'ouverte')}</small></span>${open[0] ? app.renderInk(open[0], 17) : ''}</button>`;
       };
     return (
       pageTitle(archived ? (isBacklog ? 'Listes archivées' : 'Projets archivés') : name) +
       (places.map(card).join('') || emptyText()) +
+      (!archived && can.createPlace
+        ? `<button class="lk" data-a="radd|${kind}">${isBacklog ? '+ Nouvelle liste' : '+ Nouveau projet'}</button>`
+        : '') +
       (archived
         ? `<button class="lk" data-a="hub|${kind}">‹ ${name}</button>`
         : archivedCount

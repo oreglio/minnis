@@ -51,6 +51,7 @@ const replaceQuickCapture = page => {
 const requestFor = ([name, ...args]) => {
   if (name == 'set' && args[1] == 'pri' && can.prioritize && isEditable(findTask(args[0])))
     return 'rpri|' + args[0];
+  if (name == 'name' && ['+B', '+P'].includes(args[0]) && can.createPlace) return 'radd|' + args[0][1];
   const id = args.at(-1);
   if ((name == 'when' || (name == 'pick' && args[0] == 'item')) && can.move && isEditable(findTask(id)))
     return 'rmove|' + id;

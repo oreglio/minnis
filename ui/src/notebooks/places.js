@@ -5,8 +5,18 @@ export const allPlaces = c =>
   Object.keys(state.names)
     .filter(k => k[0] == c)
     .sort();
+// Next free number: kind is B (list) or P (project)
+export const nextPlaceCode = (names, kind) =>
+  kind +
+  String(
+    Math.max(
+      0,
+      ...Object.keys(names)
+        .filter(k => k[0] == kind)
+        .map(k => +k.slice(1)),
+    ) + 1,
+  ).padStart(2, '0');
 export const activePlaces = c => allPlaces(c).filter(k => !state.names[k].arch);
-// Reads any notebook, open or not
 export const activeNotebooks = () => state.books.filter(b => !b.arch);
 export const hasDates = b => isRealDate(b.from) && isRealDate(b.to) && b.from <= b.to;
 export const notebookWeeks = () => {

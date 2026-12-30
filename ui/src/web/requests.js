@@ -9,6 +9,13 @@ export const isEditable = task => !!task && !task.done && task.pend != 2;
 // How the tablet will find the task: its number, and the request that created it if it came from the web
 export const taskReference = task => ({ i: task.id, ...(task.o ? { o: task.o } : {}) });
 
+// The list or project chosen. One created here is also named by its request: the tablet may give it another number
+// names: the ones shown when the choice was offered, as numbers may change while a form is open
+export const placeReference = (code, names) => {
+  const createdBy = names[code]?.o;
+  return { p: code, ...(createdBy ? { po: createdBy } : {}) };
+};
+
 export const tickTask = (book, id) => {
   const task = app.notebookData(book)?.items.find(i => i.id == id);
   if (!task || task.pend == 2) return;

@@ -2,6 +2,14 @@
 // (npm run changelog). The first one must be the version in app/build.gradle.kts.
 export const versions = [
   {
+    v: '0.38',
+    fr: [
+      'Créer une liste ou un projet depuis le téléphone ou l’ordinateur',
+      'Heure d’une réunion : −5 et +5 pour ajuster',
+    ],
+    en: ['Create a list or a project from the phone or the computer', 'Meeting time: −5 and +5 to adjust'],
+  },
+  {
     v: '0.37',
     fr: ['Mettre une habitude en pause : elle passe en bas de la grille, sa série est gardée'],
     en: ['Pause a habit: it moves to the bottom of the grid and keeps its streak'],

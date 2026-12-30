@@ -2,6 +2,11 @@
 
 Written by `npm run changelog` from `ui/src/news/versions.js`. Do not edit by hand.
 
+## 0.38
+
+- Create a list or a project from the phone or the computer
+- Meeting time: −5 and +5 to adjust
+
 ## 0.37
 
 - Pause a habit: it moves to the bottom of the grid and keeps its streak
