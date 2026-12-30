@@ -86,6 +86,61 @@ const openLocalCopy = async () => {
   return true;
 };
 
+const openKnown = async code => {
+  vault.keys = await deriveKeys(code);
+  if (!(await openLocalCopy())) linkWith(code);
+};
+
+// Is there really a vault behind this code? Asked before leaving the current one
+const checkCode = async code => {
+  const { space, read } = await deriveKeys(code),
+    response = await fetch(`/api/pull/${space}?e=&since=`, {
+      headers: { Authorization: 'Bearer ' + read },
+      cache: 'no-store',
+    });
+  if (!response.ok && response.status != 404) throw Error('network');
+  return response.ok;
+};
+
+// A link alone never replaces the notebooks of a linked device: anyone can send one. The person decides
+const askBeforeSwitching = async (known, next) => {
+  const waiting = (await readLocalCopy().catch(() => null))?.queue?.length,
+    box = document.createElement('div');
+  box.className = 'choix';
+  box.innerHTML = `<p>Cet appareil affiche déjà des carnets. Ce lien veut les remplacer par d’autres.</p>
+    <p>Continue seulement si ce code vient de ta tablette.${waiting ? ' Ce que tu as ajouté ici et qui n’est pas encore envoyé serait perdu.' : ''}</p>
+    <button class="garde">Garder mes carnets</button><button class="autre">Relier aux autres carnets</button>`;
+  const [keep, change] = box.querySelectorAll('button');
+  $('#lien > p').hidden = $('#lien form').hidden = true;
+  $('#lien form').before(box);
+  showLinkScreen();
+  const close = () => {
+    box.remove();
+    $('#lien > p').hidden = $('#lien form').hidden = false;
+    $('#lien').hidden = true;
+  };
+  keep.onclick = () => {
+    clearAddress();
+    close();
+    openKnown(known);
+  };
+  change.onclick = async () => {
+    keep.disabled = change.disabled = true;
+    showLinkScreen('Ouverture…');
+    try {
+      if (await checkCode(next)) {
+        await forgetVault();
+        close();
+        return linkWith(next);
+      }
+      showLinkScreen('Ce code n’existe pas ou plus. Tes carnets n’ont pas bougé.');
+    } catch {
+      showLinkScreen('Pas de réseau. Tes carnets n’ont pas bougé.');
+    }
+    keep.disabled = change.disabled = false;
+  };
+};
+
 export const linkDevice = async () => {
   $('#lien form').addEventListener('submit', e => {
     e.preventDefault();
@@ -102,6 +157,7 @@ export const linkDevice = async () => {
   // A link already used here does not link a second time: the device may have been unlinked,
   // or linked since with a new code
   if (fromLink && fromLink != known && (await deriveKeys(fromLink)).space != local.get('vu')) {
+    if (known) return askBeforeSwitching(known, fromLink);
     await forgetVault();
     return linkWith(fromLink);
   }
@@ -109,6 +165,5 @@ export const linkDevice = async () => {
     if (fromLink) $('#code').value = formatCode(fromLink);
     return showLinkScreen();
   }
-  vault.keys = await deriveKeys(known);
-  if (!(await openLocalCopy())) linkWith(known);
+  openKnown(known);
 };

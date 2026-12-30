@@ -55,6 +55,14 @@
   margin-top: 16px;
   font-weight: 600;
 }
+#lien .autre {
+  background: #fff;
+  color: #1f1f1f;
+  border: 1.5px solid #1f1f1f;
+}
+#lien button:disabled {
+  opacity: 0.5;
+}
 /* Computer: the tablet's page */
 .ro .fixe {
   cursor: default;
