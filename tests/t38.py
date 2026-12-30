@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright as P
 FK="""window.Folio=new Proxy({load:()=>'[]',save:()=>'',fast:()=>true,lastBackup:()=>'2026-12-28',status:()=>'Minnis 0.6 / AiPaper, Android 13 / WebView 120 / Encre rapide active, 34 traits / Bouton du stylet vu (outil 2, boutons 32)',agenda:()=>true,calendars:()=>'[{"id":"1","name":"Perso","account":"x"}]',events:()=>'[]',reader:()=>'missing',rubbing:()=>false,inking:()=>false},{get:(o,k)=>o[k]||(()=>'')})"""
 ACT="a=>{const b=document.createElement('button');b.dataset.a=a;document.body.append(b);b.click();b.remove()}"
 with P() as p:
-    b=p.chromium.launch(channel='chrome'); g=b.new_context(viewport={'width':1240,'height':1000}).new_page(); g.set_default_timeout(4000); err=[]; g.on('pageerror',lambda e:err.append(str(e))); g.goto(sys.argv[1]); g.wait_for_timeout(600)
+    b=p.chromium.launch(channel='chrome'); g=b.new_context(locale='fr-FR',viewport={'width':1240,'height':1000}).new_page(); g.set_default_timeout(4000); err=[]; g.on('pageerror',lambda e:err.append(str(e))); g.goto(sys.argv[1]); g.wait_for_timeout(600)
     ok=lambda n,v,d='':print('OK ' if v else 'ECHEC',n,'' if v else d); act=lambda a:g.evaluate(ACT,a); tx=lambda:g.evaluate("()=>document.querySelector('#dev').innerText")
     T='2026-12-28'; fr0=(act(f'go|day|{T}'),tx())[1]
     FR=re.compile(r"\b(le|la|les|des|une|pour|dans|avec|sans|tâches?|réunions?|carnets?|aujourd|semaine|lundi|mardi|choisis|touche|rien|aucune?|ouvertes?|faites?|sur|ta|tes|ton|mes|mon|ma|lun|mar|mer|jeu|ven|sam|dim|décembre|janvier)\b|’hui",re.I)
@@ -39,7 +39,7 @@ with P() as p:
     act('go|find|'); g.fill('#q','zzzz'); g.wait_for_timeout(100); ok('recherche en direct',not left() and 'Nothing found' in tx(),left())
     g.reload(); g.wait_for_timeout(500); act('go|day|'+T); ok('gardé après fermeture','Today' in tx()); g.evaluate("s=>localStorage.setItem('folio-maquette-1',s)",hw); g.reload(); g.wait_for_timeout(400); act('go|day|'+T); ok('retour au français, identique',tx()==fr0)
     # dans l’app : réglages complets, fond manquant compris
-    g=b.new_context(viewport={'width':1000,'height':1340}).new_page(); g.on('pageerror',lambda e:err.append(str(e))); g.add_init_script(FK); g.goto(sys.argv[1]); g.wait_for_timeout(500); act('go|cfg|')
+    g=b.new_context(locale='fr-FR',viewport={'width':1000,'height':1340}).new_page(); g.on('pageerror',lambda e:err.append(str(e))); g.add_init_script(FK); g.goto(sys.argv[1]); g.wait_for_timeout(500); act('go|cfg|')
     for l in ('fr','en'):
         act('cfg|lang|'+l)
         for rh in (22,28): act(f'cfg|rh|{rh}'); act('blen|24'); o=fit(); ok(f'app, réglages {l} {rh} : tient',max(o)<=1,o)

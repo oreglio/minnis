@@ -8,7 +8,7 @@ try:
   with P() as p:
     b = p.chromium.launch(channel='chrome')
     def new(w, h, init=None, **k):
-        g = b.new_context(viewport={'width': w, 'height': h}, **k).new_page(); g.set_default_timeout(5000); init and g.add_init_script(init); g.on('pageerror', lambda e: err.append(str(e))); g.on('dialog', lambda d: (err.append('ALERTE'), d.dismiss())); return g
+        g = b.new_context(locale='fr-FR',viewport={'width': w, 'height': h}, **k).new_page(); g.set_default_timeout(5000); init and g.add_init_script(init); g.on('pageerror', lambda e: err.append(str(e))); g.on('dialog', lambda d: (err.append('ALERTE'), d.dismiss())); return g
     tab = new(1240, 1000, STUB); tab.goto(sys.argv[2]); tab.wait_for_timeout(300)
     db = lambda: tab.evaluate("()=>[...DB].map(([k,v])=>[k,JSON.parse(v)])"); items = lambda bk='c1': {v['id']: v for k, v in db() if k.startswith(bk + '/i/')}; tact = lambda a: tab.evaluate(ACT, a)
     it = lambda id, **k: [f'c1/i/{id}', {'id': id, 'k': 't', 'due': T, 'first': T, 'place': 'B01', 'e': [{'t': f'Ligne {id}', 'x': 0, 'y': 15, 's': 17}], **k}]

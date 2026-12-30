@@ -294,3 +294,17 @@ export const createEmptyState = () => ({
     },
   },
 });
+
+// The very first start: in the language of the device, French or else English. Its names are then the
+// person's: changing the language later does not touch them
+export const createFirstState = deviceLanguage => {
+  const state = createEmptyState(),
+    [work, home] = state.books;
+  state.lang = /^fr\b/i.test(deviceLanguage || '') ? 'fr' : 'en';
+  work.n.t = 'Work ' + state.today.slice(0, 4);
+  if (state.lang == 'en') {
+    home.n.t = 'Personal';
+    for (const { names } of [state, ...Object.values(state.shelf)]) names.B01.t = 'To sort';
+  }
+  return state;
+};

@@ -3,7 +3,7 @@ import sys, json; from playwright.sync_api import sync_playwright as P
 X='"><img src=x onerror=window.pirate=1>'+"'><b class=pirate>"
 STUB="""window.Folio=new Proxy({load:()=>JSON.stringify(JSON.parse(localStorage.k||'[]').map(([k,v])=>[k,JSON.parse(v)])),save:j=>{const m=new Map(JSON.parse(localStorage.k||'[]')),c=JSON.parse(j);for(const k of c.del||[])m.delete(k);for(const[k,v]of c.put||[])m.set(k,v);localStorage.k=JSON.stringify([...m]);return''},onTrial:()=>false},{get:(t,k)=>k in t?t[k]:()=>''})"""
 with P() as p:
-    err=[]; g=p.chromium.launch(channel='chrome').new_context(viewport={'width':1240,'height':1654}).new_page(); g.set_default_timeout(4000); g.on('pageerror',lambda e:err.append(str(e))); g.add_init_script(STUB); g.goto(sys.argv[1]); g.wait_for_timeout(400)
+    err=[]; g=p.chromium.launch(channel='chrome').new_context(locale='fr-FR',viewport={'width':1240,'height':1654}).new_page(); g.set_default_timeout(4000); g.on('pageerror',lambda e:err.append(str(e))); g.add_init_script(STUB); g.goto(sys.argv[1]); g.wait_for_timeout(400)
     ok=lambda n,c,x='':print('OK' if c else 'ECHEC',n,'' if c else x); T=g.evaluate("new Date().toLocaleDateString('sv')"); M=g.evaluate("()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toLocaleDateString('sv')}")
     g.evaluate("""([X,d,M])=>{const m=new Map(JSON.parse(localStorage.k)),e=[{i:1,t:X,x:0,y:15,s:17}],q=JSON.parse(m.get('meta')),S=(k,v)=>m.set(k,JSON.stringify(v));
       q.books=[{id:'c1',n:{t:X}},{id:'c2',n:{t:X}},{id:'c3',n:{t:X},arch:d}];q.inbox=[{id:800,e,d,b:'c1'}];q.n=2000;S('meta',q);

@@ -37,17 +37,24 @@ Then open `app/src/main/assets/index.html`: it is the whole app, with sample dat
 
 ## Install it on a tablet
 
+1. **[Download the APK](https://github.com/oreglio/minnis/releases/latest)**, from the tablet or from a computer. From a computer, copy it to the tablet over USB.
+2. Open it from the tablet's file manager, and allow apps from this source.
+3. If Play Protect blocks it, turn it off for the install, then back on.
+
+No `adb` needed: some Viwoods firmware seems to block it (`not support command`).
+
+This APK has no sync and does not update itself: download the new version and install it over the old one, your notes stay. For sync with your phone, build your own.
+
+### Build it yourself
+
 You need JDK 21 and the Android SDK.
 
 ```sh
 (cd ui && npm ci)
 ./gradlew assembleDebug
-adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
-**`adb install` refused, for example with `not support command`?** Some Viwoods firmware seems to block it. Install without adb: copy the APK to the tablet over USB, open it from the tablet's file manager, and allow apps from this source. If Play Protect blocks it, turn it off for the install, then back on.
-
-This debug build is for trying things out: it installs as a separate app. **For daily use, build a signed release**: see [Building a release](docs/BUILDING.md).
+The APK is in `app/build/outputs/apk/debug/`. This debug build is for trying things out: it installs as a separate app. **For daily use, build a signed release**: see [Building a release](docs/BUILDING.md). An app you signed cannot replace the downloaded one, or the other way round: save a backup in Settings, uninstall, then restore it.
 
 | Device | Status |
 |---|---|
@@ -60,7 +67,7 @@ Sync is off unless you build Minnis with the address of your own server. It take
 
 ## How it is made
 
-One page in plain JavaScript with no runtime dependency (`ui/`), a small Android app around it (`app/`, Kotlin), and a one-file Python server (`web/`). [Contributing](CONTRIBUTING.md) explains where things are and how to run the tests. The code comments are in French for now.
+One page in plain JavaScript with no runtime dependency (`ui/`), a small Android app around it (`app/`, Kotlin), and a one-file Python server (`web/`). [Contributing](CONTRIBUTING.md) explains where things are and how to run the tests.
 
 ## Fork it with your agents
 

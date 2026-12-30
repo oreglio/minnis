@@ -2,7 +2,7 @@
 import sys, json; from playwright.sync_api import sync_playwright as P
 STUB="""window.Folio=new Proxy({load:()=>JSON.stringify(JSON.parse(localStorage.k||'[]').map(([k,v])=>[k,JSON.parse(v)])),save:j=>{if(window.FULL)return'plein';const m=new Map(JSON.parse(localStorage.k||'[]')),c=JSON.parse(j);for(const k of c.del||[])m.delete(k);for(const[k,v]of c.put||[])m.set(k,v);localStorage.k=JSON.stringify([...m]);return''},onTrial:()=>!!localStorage.trial,accept:()=>{localStorage.removeItem('trial');localStorage.accepted=1},reject:w=>{localStorage.removeItem('trial');localStorage.rejected=w}},{get:(t,k)=>k in t?t[k]:()=>''})"""
 with P() as p:
-    err=[]; g=p.chromium.launch(channel='chrome').new_context(viewport={'width':1240,'height':1654}).new_page(); g.set_default_timeout(4000); g.on('pageerror',lambda e:err.append(str(e))); g.add_init_script(STUB); g.goto(sys.argv[1]); g.wait_for_timeout(400)
+    err=[]; g=p.chromium.launch(channel='chrome').new_context(locale='fr-FR',viewport={'width':1240,'height':1654}).new_page(); g.set_default_timeout(4000); g.on('pageerror',lambda e:err.append(str(e))); g.add_init_script(STUB); g.goto(sys.argv[1]); g.wait_for_timeout(400)
     ok=lambda n,c,x='':print('OK' if c else 'ECHEC',n,'' if c else x)
     act=lambda a:g.evaluate("a=>{const b=document.createElement('button');b.dataset.a=a;document.body.append(b);b.click();b.remove()}",a)
     db=lambda:{k:json.loads(v) for k,v in json.loads(g.evaluate("localStorage.k||'[]'"))}; T=g.evaluate("new Date().toLocaleDateString('sv')")

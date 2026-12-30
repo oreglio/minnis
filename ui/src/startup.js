@@ -4,7 +4,7 @@ import { recoverDrafts } from './input/drafts.js';
 import { DEMO_STORAGE_KEY, currentDate, native, remote, root } from './platform/env.js';
 import { startAutoReading } from './reading/convert.js';
 import { findDamage } from './state/integrity.js';
-import { createDemoState, createEmptyState } from './state/schema.js';
+import { createDemoState, createEmptyState, createFirstState } from './state/schema.js';
 import { session } from './state/session.js';
 import { fillMissingFields, replaceState, save, state, unpackRecords } from './state/store.js';
 import { render } from './ui/refresh.js';
@@ -16,7 +16,7 @@ export function loadState() {
     const records = JSON.parse(native.load()),
       damage = native.onTrial?.() && findDamage(records);
     if (damage) throw Error(damage);
-    replaceState(unpackRecords(records) || createEmptyState());
+    replaceState(unpackRecords(records) || createFirstState(navigator.language));
     if (state.today != currentDate()) {
       state.today = currentDate();
       state.view = ['home', ''];

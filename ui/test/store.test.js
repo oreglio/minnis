@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { createFirstState } from '../src/state/schema.js';
 import { sanitize, unpackRecords } from '../src/state/store.js';
 
 test('un texte écrit reste entier, le reste ne peut pas devenir du code', () => {
@@ -29,3 +30,11 @@ test('les enregistrements se rassemblent par carnet, l’encre dans l’ordre', 
 });
 
 test('une base vide n’est pas un carnet', () => assert.equal(unpackRecords([]), null));
+
+test('the first start follows the language of the device', () => {
+  const [en, fr, de, none] = ['en-US', 'fr-CA', 'de', undefined].map(createFirstState);
+  assert.deepEqual([en.lang, fr.lang, de.lang, none.lang], ['en', 'fr', 'en', 'en']);
+  assert.equal(en.names.B01.t, 'To sort');
+  assert.equal(en.shelf.c2.names.B01.t, 'To sort');
+  assert.equal(fr.names.B01.t, 'À trier');
+});

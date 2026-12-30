@@ -2,6 +2,10 @@
 
 Written by `npm run changelog` from `ui/src/news/versions.js`. Do not edit by hand.
 
+## 0.40
+
+- On first start, the app uses the language of the tablet
+
 ## 0.39
 
 - Tasks: tapping a line opens it, the circle selects it

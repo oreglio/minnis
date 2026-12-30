@@ -8,7 +8,7 @@ try:
   with P() as p:
     b = p.chromium.launch(channel='chrome')
     def new(w, h, init=None, **k):
-        g = b.new_context(viewport={'width': w, 'height': h}, **k).new_page(); g.set_default_timeout(5000); init and g.add_init_script(init); g.on('pageerror', lambda e: err.append(str(e))); g.on('dialog', lambda d: (err.append('ALERTE'), d.dismiss())); return g
+        g = b.new_context(locale='fr-FR',viewport={'width': w, 'height': h}, **k).new_page(); g.set_default_timeout(5000); init and g.add_init_script(init); g.on('pageerror', lambda e: err.append(str(e))); g.on('dialog', lambda d: (err.append('ALERTE'), d.dismiss())); return g
     tab = new(1240, 1000, STUB); tab.goto(sys.argv[2]); tab.wait_for_timeout(300)
     db = lambda: tab.evaluate("()=>[...DB].map(([k,v])=>[k,JSON.parse(v)])"); items = lambda bk='c1': {v['id']: v for k, v in db() if k.startswith(bk + '/i/')}; tact = lambda a: tab.evaluate(ACT, a)
     it = lambda id, **k: [f'c1/i/{id}', {'id': id, 'k': 't', 'due': T, 'first': T, 'place': 'B01', 'e': [{'t': f'Ligne {id}', 'x': 0, 'y': 15, 's': 17}], **k}]
@@ -16,7 +16,7 @@ try:
     def up(door=True):  # ce que fait Sync.kt : envoyer l'état et les demandes faites
         full = [[k, {a: c for a, c in v.items() if a not in ('view', 'back', 'tool', 'today')} if k == 'meta' else v] for k, v in db()]; ack = tab.evaluate("()=>DONE.splice(0)"); return t.push(full, full=True, ack=ack, **({'p': t.door()} if door else {}))[0]
     tact('fnt|literata'); up(); ff = lambda g: g.evaluate("getComputedStyle(document.querySelector('#dev button')).fontFamily").split(',')[0]; act = lambda g, a: (g.evaluate(ACT, a), g.wait_for_timeout(300)); poke = lambda g: (g.evaluate("()=>document.dispatchEvent(new Event('visibilitychange'))"), g.wait_for_timeout(700))
-    for n, g in (('ordinateur', new(1240, 1000)), ('téléphone', b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2).new_page())):
+    for n, g in (('ordinateur', new(1240, 1000)), ('téléphone', b.new_context(locale='fr-FR',viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2).new_page())):
         g.on('pageerror', lambda e: err.append(str(e))); g.on('console', lambda m: m.type == 'error' and err.append(m.text)); tact('fnt|literata'); up(); g.goto(s.url + '/#' + t.code); g.wait_for_selector('.ph,.pg'); g.wait_for_timeout(600)
         ok(n + ' : police de la tablette', ff(g) == 'F-literata' and g.evaluate("document.fonts.check('20px F-literata')"), ff(g)); act(g, 'go|item|1'); ok(n + ' : tâche en texte, original visible', 'Relancer Paul' in g.inner_text('#dev') and g.locator('.orig svg path').count() == 1 and g.locator('[data-a^=txm],[data-a^=txe]').count() == 0, g.inner_text('#dev')[:300]); g.screenshot(path=n[0] + '1.png')
         act(g, 'go|cfg|'); g.click('text=Police' if n[0] == 'o' else '.ps [data-a="go|pol|"]') if n[0] != 'o' else act(g, 'go|pol|'); ok(n + ' : page Police', g.locator('.ftl button').count() == 17 and g.locator('.fcd').count() == 2 and g.evaluate('document.documentElement.scrollWidth<=innerWidth') and g.evaluate("[...document.querySelectorAll('.fcd strong,.fcd i,.ftl button')].every(e=>e.scrollWidth<=e.clientWidth+1)")); g.wait_for_timeout(500); g.screenshot(path=n[0] + '2.png')

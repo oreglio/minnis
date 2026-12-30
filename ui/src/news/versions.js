@@ -2,6 +2,11 @@
 // (npm run changelog). The first one must be the version in app/build.gradle.kts.
 export const versions = [
   {
+    v: '0.40',
+    fr: ['Au premier lancement, l’app prend la langue de la tablette'],
+    en: ['On first start, the app uses the language of the tablet'],
+  },
+  {
     v: '0.39',
     fr: [
       'Tâches : toucher une ligne ouvre sa fiche, le rond la sélectionne',

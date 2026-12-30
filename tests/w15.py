@@ -9,12 +9,12 @@ try:
   with P() as p:
     b=p.chromium.launch(channel='chrome')
     for n,v in (('téléphone',{'viewport':{'width':320,'height':844},'is_mobile':True,'has_touch':True}),('ordinateur',{'viewport':{'width':1240,'height':1000}})):
-        t=Tablette(s.url); t.open(); tc=b.new_context(viewport={'width':1240,'height':1000}); tab=tc.new_page(); tab.add_init_script(STUB); tab.on('pageerror',lambda x:err.append('tablette '+str(x))); tab.goto(sys.argv[2]); tab.wait_for_timeout(300)
+        t=Tablette(s.url); t.open(); tc=b.new_context(locale='fr-FR',viewport={'width':1240,'height':1000}); tab=tc.new_page(); tab.add_init_script(STUB); tab.on('pageerror',lambda x:err.append('tablette '+str(x))); tab.goto(sys.argv[2]); tab.wait_for_timeout(300)
         db=lambda:dict(tab.evaluate("()=>[...DB].map(([k,v])=>[k,JSON.parse(v)])")); names=lambda:db()['c1/x/names']; tasks=lambda:{x['e'][0].get('t'):x.get('place') for k,x in db().items() if k.startswith('c1/i/')}
         def up(cap=None):
             full=[[k,{a:c for a,c in x.items() if a not in ('view','back','tool','today')}|({'cap':cap} if cap else {}) if k=='meta' else x] for k,x in db().items()]; t.push(full,full=True,ack=tab.evaluate("()=>DONE.splice(0)"),p=t.door())
         def give(): l=t.ops(); l and tab.evaluate("l=>folio.ops(l)",l); return l
-        c=b.new_context(service_workers='block',**v); g=c.new_page(); g.set_default_timeout(6000); g.on('pageerror',lambda x:err.append(str(x))); act=lambda a:g.evaluate(ACT,a); poke=lambda:(g.evaluate("()=>document.dispatchEvent(new Event('visibilitychange'))"),g.wait_for_timeout(500)); txt=lambda:g.inner_text('#dev'); view=lambda:g.evaluate("()=>FolioRO.app.state.view")
+        c=b.new_context(locale='fr-FR',service_workers='block',**v); g=c.new_page(); g.set_default_timeout(6000); g.on('pageerror',lambda x:err.append(str(x))); act=lambda a:g.evaluate(ACT,a); poke=lambda:(g.evaluate("()=>document.dispatchEvent(new Event('visibilitychange'))"),g.wait_for_timeout(500)); txt=lambda:g.inner_text('#dev'); view=lambda:g.evaluate("()=>FolioRO.app.state.view")
         tab.evaluate(ACT,'cfg|lang|fr'); ok(n+' : la tablette dit savoir faire',db()['meta']['cap']==5); up(4); g.goto(s.url+'/#'+t.code); g.wait_for_selector('.ph,.pg'); g.wait_for_timeout(400); act('go|hub|B'); ok(n+' : tablette pas à jour, pas de bouton',g.locator('[data-a="radd|B"]').count()==0 and 'Nouvelle liste' not in txt()); act('radd|B'); ok(n+' : … ni de fenêtre',g.locator('.add').count()==0)
         up(); poke(); act('go|hub|B'); ok(n+' : rien ne couvre la page',g.evaluate("()=>[...document.querySelectorAll('.p')].every(e=>e.getBoundingClientRect().width<innerWidth*.9)")); O and g.screenshot(path=f'{O}/liste-{n[:3]}.png'); before=len([k for k in names() if k[0]=='B']); code=f'B{before+1:02}'
         # created without a network, then filled

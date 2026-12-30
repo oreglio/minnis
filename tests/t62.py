@@ -4,7 +4,7 @@ D=sys.argv[2] if len(sys.argv)>2 else '.'
 V=__import__('re').search(r'versionName = "([^"]+)"',open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../app/build.gradle.kts').read())[1]
 STUB="""window.CALLS=[];window.M={st:'none',on:true,v:'0.36'};window.Folio=new Proxy({load:()=>'[]',save:j=>'',sync:()=>JSON.stringify({on:true,at:Date.now(),off:[]}),maj:()=>JSON.stringify(M),majDo:w=>{CALLS.push(w)},reader:()=>'ready',lastBackup:()=>'',status:()=>'Minnis',calendars:()=>'[]',fast:()=>true,agenda:()=>false},{get:(t,k)=>k in t?t[k]:()=>''})"""
 with P() as p:
-    g=p.chromium.launch(channel='chrome').new_context(viewport={'width':1240,'height':1654}).new_page(); g.set_default_timeout(4000); err=[]; g.on('pageerror',lambda e:err.append(str(e))); g.add_init_script(STUB+";window.folioMiss=new Set()"); g.goto(sys.argv[1]); g.wait_for_timeout(400)
+    g=p.chromium.launch(channel='chrome').new_context(locale='fr-FR',viewport={'width':1240,'height':1654}).new_page(); g.set_default_timeout(4000); err=[]; g.on('pageerror',lambda e:err.append(str(e))); g.add_init_script(STUB+";window.folioMiss=new Set()"); g.goto(sys.argv[1]); g.wait_for_timeout(400)
     ok=lambda n,v,d='':print('OK ' if v else 'ECHEC',n,'' if v else str(d)[:400]); act=lambda a:g.evaluate("a=>{const b=document.createElement('button');b.dataset.a=a;document.body.append(b);b.click();b.remove()}",a)
     fit=lambda:g.evaluate("()=>{const c=document.querySelector('.col');return c.scrollHeight-c.clientHeight}"); T=lambda s:g.inner_text(s)
     for L,news,old,new,first in (('fr','Toutes les nouveautés','Plus anciennes','Plus récentes','Les nouveautés de chaque version'),('en','See all changes','Older','Newer','What changed in each version')):

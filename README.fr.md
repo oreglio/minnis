@@ -37,17 +37,24 @@ Ouvre ensuite `app/src/main/assets/index.html` : c'est toute l'app, avec des exe
 
 ## L'installer sur une tablette
 
+1. **[Télécharge l'APK](https://github.com/oreglio/minnis/releases/latest)**, depuis la tablette ou un ordinateur. Depuis un ordinateur, copie-le sur la tablette en USB.
+2. Ouvre-le depuis le gestionnaire de fichiers de la tablette, et autorise les apps de cette source.
+3. Si Play Protect bloque, coupe-le le temps d'installer, puis réactive-le.
+
+Pas besoin d'`adb` : certains firmwares Viwoods semblent le bloquer (`not support command`).
+
+Cet APK n'a pas de synchro et ne se met pas à jour seul : télécharge la nouvelle version et installe-la par-dessus, tes notes restent. Pour la synchro avec ton téléphone, construis la tienne.
+
+### La construire soi-même
+
 Il faut JDK 21 et le SDK Android.
 
 ```sh
 (cd ui && npm ci)
 ./gradlew assembleDebug
-adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
-**`adb install` refusé, par exemple avec `not support command` ?** Certains firmwares Viwoods semblent le bloquer. Installe sans adb : copie l'APK sur la tablette en USB, ouvre-le depuis son gestionnaire de fichiers, et autorise les apps de cette source. Si Play Protect bloque, coupe-le le temps d'installer, puis réactive-le.
-
-Cette version debug sert à essayer : elle s'installe comme une app à part. **Pour t'en servir tous les jours, construis une version signée** : voir [Building a release](docs/BUILDING.md) (en anglais).
+L'APK est dans `app/build/outputs/apk/debug/`. Cette version debug sert à essayer : elle s'installe comme une app à part. **Pour t'en servir tous les jours, construis une version signée** : voir [Building a release](docs/BUILDING.md) (en anglais). Une app que tu as signée ne peut pas remplacer celle téléchargée, ni l'inverse : fais une sauvegarde dans Réglages, désinstalle, puis restaure-la.
 
 | Appareil | État |
 |---|---|
