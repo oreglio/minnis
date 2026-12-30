@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Minnis, le carnet qui n’oublie rien</title>
+<html lang="en"><head><meta charset="utf-8"><title>Minnis, the notebook that never forgets</title>
 <meta name="claude:search" content="Site vitrine de Minnis, un carnet manuscrit pour tablettes à encre électronique. On écrit une ligne à la main et elle apparaît dans les écrans de l'app ; on passe de l'écriture au texte et on fait le tour de dix écrans, plus la version téléphone. Noir sur gris papier, en français et en anglais. Landing page, handwritten planner, e-ink.">
-<meta name="description" content="Minnis, un carnet manuscrit libre pour tablettes à encre électronique.">
+<meta name="description" content="Minnis, a free, open source handwriting planner for e-ink tablets.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:url" content="https://oreglio.github.io/minnis/"><meta property="og:image" content="https://oreglio.github.io/minnis/share.png">
 <meta property="og:title" content="Minnis, the notebook that never forgets"><meta property="og:description" content="A free, open source handwriting planner for e-ink tablets.">
@@ -197,7 +197,7 @@ $('#clear').onclick=()=>{clearTimeout(timer);sample()};
 const say=l=>{document.documentElement.lang=l;document.title=l=='fr'?'Minnis, le carnet qui n’oublie rien':'Minnis, the notebook that never forgets';strokes.length?spread():sample()};
 $('#lang').onclick=()=>{const l=document.documentElement.lang=='fr'?'en':'fr';try{localStorage.lang=l}catch{}say(l)};
 let l;try{l=localStorage.lang}catch{}
-say(l||(/^fr/.test(navigator.language)?'fr':'en'));
+say(l=='fr'?'fr':'en');
 document.fonts.load('600 60px Caveat').then(()=>strokes.length||spread());
 }
 </script></body></html>
