@@ -1,3 +1,4 @@
+import { setFocus, ultrafocusItems } from '../focus/focus.js';
 import { boundsOf, orderStrokes } from '../ink/strokes.js';
 import { extraLines } from '../ink/zones.js';
 import { native } from '../platform/env.js';
@@ -27,7 +28,12 @@ export const flushDrafts = () => {
     if (l && extraLines(l) > 0) state.ln[l]--;
     const [t, due, place] = to.split('|'),
       id = ++state.n;
-    if (t == 'q') {
+    // Barre d’Ultrafocus : tâche du jour, et en plus à la fin de la liste si l’œil est allumé
+    if (t == 'q' && state.view[0] == 'ult' && session.quickNoteTo) {
+      state.items.push({ id, ...newDates('t', state.today), place: null, e, ...autoReadFlag() });
+      if (session.quickNoteTo == 'focus') setFocus([...ultrafocusItems().map(i => String(i.id)), String(id)]);
+      session.quickNoteKept = id;
+    } else if (t == 'q') {
       (state.inbox ??= []).push({
         id,
         e,

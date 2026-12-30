@@ -53,8 +53,8 @@ export const session = {
   showWholeDay: false,
   showAllNow: false,
   quickNoteKept: 0,
-  // Ultrafocus : où la note vient d’être rangée ('' : à ranger, 'day', 'focus')
-  quickNotePlace: '',
+  // Ultrafocus, les deux interrupteurs : '' (à ranger), 'day' (aujourd’hui) ou 'focus' (aujourd’hui et focus)
+  quickNoteTo: '',
   // Ultrafocus : 0, ou le cadre « Noter vite » ouvert ('open'), ou ouvert et encore vide après « Garder » ('empty')
   quickNote: 0,
   inboxChoice: {

@@ -17,6 +17,11 @@ export function listenForClicks() {
     session.eraseNotice = null;
     const [f, ...r] = t.dataset.a.split('|');
     if (remote && !remote.may(f, r, session.popup)) return;
+    // Un interrupteur n’enregistre rien : seul « Garder » le fait
+    if (f == 'ulto') {
+      actions.ulto(...r);
+      return;
+    }
     if (f == 'line' && !currentNotebook().arch && Object.keys(session.drafts).length) {
       flushDrafts();
       render();

@@ -1,4 +1,3 @@
-import { setFocus, ultrafocusItems } from '../focus/focus.js';
 import { autoReadFlag } from '../input/drafts.js';
 import { addDays } from '../lib/dates.js';
 import { notebookName } from '../notebooks/names.js';
@@ -9,27 +8,10 @@ import { notebookData, state } from '../state/store.js';
 import { newDates } from '../tasks/schedule.js';
 
 export const inboxActions = {
-  // Ultrafocus range en gardant : 'day', tâche d’aujourd’hui ; 'focus', en plus à la fin de la liste. Un seul Annuler défait tout.
-  keepq(place = '') {
+  keepq() {
+    // Ultrafocus : le crayon dit où c’est rangé. Rien d’écrit : la barre se referme.
     if (state.view[0] == 'ult') {
-      const note = state.inbox?.find(e => e.id == session.quickNoteKept);
-      // Rien d’écrit : « Garder » referme, les deux autres le disent
-      if (!note) {
-        session.quickNote = place ? 'empty' : 0;
-        return;
-      }
-      session.quickNotePlace = place;
-      if (!place) return;
-      state.inbox = state.inbox.filter(e => e != note);
-      state.items.push({
-        id: note.id,
-        ...newDates('t', state.today),
-        place: null,
-        e: note.e,
-        ...autoReadFlag(),
-      });
-      setTimeout(startAutoReading);
-      if (place == 'focus') setFocus([...ultrafocusItems().map(i => String(i.id)), String(note.id)]);
+      session.quickNote = 0;
       return;
     }
     session.message = session.quickNoteKept

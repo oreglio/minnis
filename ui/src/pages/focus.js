@@ -1,4 +1,4 @@
-import { ultrafocusItems, ultrafocusOrder } from '../focus/focus.js';
+import { isQuickNoteOn, ultrafocusItems, ultrafocusOrder } from '../focus/focus.js';
 import { dayNames, longDayNames, monthNames } from '../i18n/language.js';
 import { applyCase, inkOf, readTextOf, renderInk } from '../ink/strokes.js';
 import { parseDate } from '../lib/dates.js';
@@ -42,12 +42,11 @@ export const focusPages = {
       big = H > 280 ? 1.25 : 1;
     // Une idée qui passe se note sans quitter la page. Écrite puis oubliée, elle est gardée quand même.
     const note = session.quickNoteKept ? 'kept' : session.quickNote;
-    const kept = { day: 'Aujourd’hui', focus: 'Focus' }[session.quickNotePlace] || 'Gardé';
+    const kept = { day: 'Aujourd’hui', focus: 'Focus' }[session.quickNoteTo] || 'Gardé';
     if (note == 'kept') session.quickNote = session.quickNoteKept = 0;
-    session.quickNotePlace = '';
-    const open = note == 'open' || note == 'empty',
+    const open = note == 'open',
       foot = open
-        ? `<div class="ulw"><div class="qk ulq"><svg class="zone" data-new="q||" viewBox="0 0 ${PAGE_WIDTH - 158} 34" role="img" aria-label="Écrire une note rapide"><rect width="${PAGE_WIDTH - 158}" height="34" fill="#fff" fill-opacity="0"/></svg><button class="p on" data-a="keepq">Garder</button>${note == 'empty' ? '<em>Écris d’abord quelque chose</em>' : ''}</div><button class="ulto" data-a="keepq|day" aria-label="Garder dans Aujourd’hui"><small>${dayNames[parseDate(d).getDay()]}</small><b>${parseDate(d).getDate()}</b></button><button class="ulto" data-a="keepq|focus" aria-label="Garder dans le Focus"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1.500v8M8.500 6.500l3.500 3.500 3.500-3.500M2 20s3.700-6 10-6 10 6 10 6-3.700 6-10 6-10-6-10-6z"/><circle cx="12" cy="20" r="2.600"/></svg></button></div>`
+        ? `<div class="ulw"><div class="qk ulq"><svg class="zone" data-new="q||" viewBox="0 0 ${PAGE_WIDTH - 158} 34" role="img" aria-label="Écrire une note rapide"><rect width="${PAGE_WIDTH - 158}" height="34" fill="#fff" fill-opacity="0"/></svg><button class="p on" data-a="keepq">Garder</button></div><button class="ulto" data-a="ulto|day" aria-pressed="${isQuickNoteOn('day')}" aria-label="Ranger dans Aujourd’hui"><small>${dayNames[parseDate(d).getDay()]}</small><b>${parseDate(d).getDate()}</b></button><button class="ulto" data-a="ulto|focus" aria-pressed="${isQuickNoteOn('focus')}" aria-label="Ajouter au Focus"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1.500v8M8.500 6.500l3.500 3.500 3.500-3.500M2 20s3.700-6 10-6 10 6 10 6-3.700 6-10 6-10-6-10-6z"/><circle cx="12" cy="20" r="2.600"/></svg></button></div>`
         : `<div class="ulp">${t.length > 1 ? `<span role="img" aria-label="${dn.length} faite${dn.length > 1 ? 's' : ''} sur ${t.length}">${t.map((_, k) => `<i class="${k < dn.length ? 'on' : ''}"></i>`).join('')}</span>` : ''}<button class="uln2" data-a="ulq" aria-label="Noter vite">${note == 'kept' ? `<b>✓ <span>${kept}</span></b>` : ''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5 16l1-4L16.500 1.500l3 3L9 15z"/></svg></button></div>`;
     return (
       `<div class="ulh"><span>${longDayNames[parseDate(d).getDay()]} ${parseDate(d).getDate()} ${monthNames[parseDate(d).getMonth()]}</span><button data-a="back">Quitter</button></div>` +

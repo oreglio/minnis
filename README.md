@@ -56,7 +56,7 @@ Sync is off unless you build Minnis with the address of your own server. It take
 
 ## How it is made
 
-One page in plain JavaScript with no runtime dependency (`ui/`), a small Android app around it (`app/`, Kotlin), and a one-file Python server (`web/`). [Contributing](CONTRIBUTING.md) explains where things are and how to run the tests. The code comments and the architecture notes are in French for now.
+One page in plain JavaScript with no runtime dependency (`ui/`), a small Android app around it (`app/`, Kotlin), and a one-file Python server (`web/`). [Contributing](CONTRIBUTING.md) explains where things are and how to run the tests. The code comments are in French for now.
 
 ## License
 

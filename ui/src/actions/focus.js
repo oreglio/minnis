@@ -1,5 +1,11 @@
 import { actions } from './registry.js';
-import { setFocus, setUltrafocusOrder, ultrafocusItems, ultrafocusOrder } from '../focus/focus.js';
+import {
+  paintQuickNote,
+  setFocus,
+  setUltrafocusOrder,
+  ultrafocusItems,
+  ultrafocusOrder,
+} from '../focus/focus.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
 
@@ -25,8 +31,15 @@ export const focusActions = {
     session.quickNoteKept = 0;
     state.tool = 'pen';
   },
+  // Une ligne du focus est une tâche du jour : l’œil allume la date, éteindre la date éteint l’œil
+  ulto(k) {
+    const to = session.quickNoteTo;
+    session.quickNoteTo = k == 'focus' ? (to == 'focus' ? 'day' : 'focus') : to ? '' : 'day';
+    paintQuickNote();
+  },
   ulgo() {
     session.quickNote = session.quickNoteKept = 0;
+    session.quickNoteTo = '';
     session.choosingFocus = false;
     actions.go('ult', '');
   },

@@ -89,3 +89,9 @@ export const paintFocus = () => {
       .querySelector('.sub')
       ?.insertAdjacentHTML('beforeend', '<button class="ulb" data-a="ulgo"><b>Ultrafocus ›</b></button>');
 };
+// Les interrupteurs changent sans redessiner : ce qui est écrit dans la barre reste à l’écran, pas encore gardé
+export const isQuickNoteOn = k => session.quickNoteTo == 'focus' || session.quickNoteTo == k;
+export const paintQuickNote = () => {
+  for (const b of root.querySelectorAll('.ulto'))
+    b.setAttribute('aria-pressed', isQuickNoteOn(b.dataset.a.split('|')[1]));
+};

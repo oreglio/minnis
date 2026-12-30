@@ -13,7 +13,7 @@ For anything bigger than a fix, open an issue first, so we can agree on it befor
 | `web/` | The same page in a browser, and the server that relays encrypted data |
 | `tests/` | Browser and emulator tests |
 
-`app/src/main/assets/index.html` is generated: never edit it. [Architecture](docs/ARCHITECTURE.md) and [data model](docs/DATA-MODEL.md) go further (in French for now).
+`app/src/main/assets/index.html` is generated: never edit it. [Architecture](docs/ARCHITECTURE.md) and [data model](docs/DATA-MODEL.md) go further.
 
 ## Before you send a change
 

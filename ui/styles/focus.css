@@ -277,11 +277,14 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.ulq em {
-  position: absolute;
-  left: calc(10 * var(--u));
-  bottom: 100%;
-  background: #fff;
-  font-style: normal;
-  font-size: calc(8 * var(--u));
+.ulto[aria-pressed='true'] {
+  color: #fff;
+  background: #1f1f1f;
+  border-color: #1f1f1f;
+}
+.ulto[aria-pressed='true'] small {
+  color: #fff;
+}
+.ulto[aria-pressed='true'] svg {
+  stroke: #fff;
 }

@@ -53,7 +53,7 @@ Cette version debug sert à essayer : elle s'installe comme une app à part. **P
 ## La suite
 
 - [Héberger la synchro](docs/SELF-HOSTING.md) (en anglais)
-- [Contribuer](CONTRIBUTING.md) (en anglais), [architecture](docs/ARCHITECTURE.md) et [format des données](docs/DATA-MODEL.md) (en français)
+- [Contribuer](CONTRIBUTING.md), [architecture](docs/ARCHITECTURE.md) et [format des données](docs/DATA-MODEL.md) (en anglais)
 
 ## Licence
 
