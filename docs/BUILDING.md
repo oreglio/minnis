@@ -25,6 +25,8 @@ password=your-password
 adb install app/build/outputs/apk/release/app-release.apk
 ```
 
+If the tablet refuses `adb install`, see [Install it on a tablet](../README.md#install-it-on-a-tablet).
+
 An APK signed with your key cannot update one signed by someone else.
 
 ## 3. Sync, optional

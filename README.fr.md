@@ -45,6 +45,8 @@ Il faut JDK 21 et le SDK Android.
 adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
+**`adb install` refusé, par exemple avec `not support command` ?** Certains firmwares Viwoods semblent le bloquer. Installe sans adb : copie l'APK sur la tablette en USB, ouvre-le depuis son gestionnaire de fichiers, et autorise les apps de cette source. Si Play Protect bloque, coupe-le le temps d'installer, puis réactive-le.
+
 Cette version debug sert à essayer : elle s'installe comme une app à part. **Pour t'en servir tous les jours, construis une version signée** : voir [Building a release](docs/BUILDING.md) (en anglais).
 
 | Appareil | État |
