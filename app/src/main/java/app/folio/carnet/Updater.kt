@@ -1,0 +1,140 @@
+package app.folio.carnet
+
+import android.app.Activity
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageInstaller
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import android.util.Log
+import java.io.File
+import java.io.IOException
+import java.security.MessageDigest
+import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** Mise à jour depuis le serveur de synchro. Rien ne se télécharge sans un geste ; Android refuse de lui-même un fichier signé avec une autre clé. */
+class Updater(private val act: Activity, private val sync: Sync, private val before: () -> Unit, private val changed: () -> Unit) {
+    private val prefs = act.getSharedPreferences("maj", Context.MODE_PRIVATE)
+    private val line = Executors.newSingleThreadExecutor()
+    private val dir = File(act.cacheDir, "maj")
+    /** "", ask (question posée), none, new, down, wait (à Android de jouer), allow (autorisation à donner), err */
+    @Volatile private var st = ""
+    @Volatile private var pct = 0
+    @Volatile private var err = ""
+    @Volatile private var found: JSONObject? = null
+    @Volatile private var busy = false
+    private var asked = false
+    /** Demande en cours : la réponse d'une plus ancienne ne compte pas. */
+    @Volatile private var turn = 0
+
+    private val ear = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            if (i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, 0) != turn) return
+            when (val s = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
+                PackageInstaller.STATUS_PENDING_USER_ACTION -> {
+                    @Suppress("DEPRECATION") val ask = i.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+                    try { act.startActivity(ask!!) } catch (e: Exception) { fail("Android n’a pas ouvert la confirmation.", e) }
+                }
+                PackageInstaller.STATUS_SUCCESS -> set("none")
+                PackageInstaller.STATUS_FAILURE_ABORTED -> set("new")
+                else -> { Log.w("Folio", "mise à jour $s ${i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
+                    fail(when (s) { PackageInstaller.STATUS_FAILURE_BLOCKED -> "Android a bloqué l’installation, sans doute Play Protect."; PackageInstaller.STATUS_FAILURE_STORAGE -> "Pas assez de place sur la tablette."
+                        PackageInstaller.STATUS_FAILURE_CONFLICT, PackageInstaller.STATUS_FAILURE_INVALID, PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "Android refuse ce fichier."; else -> "L’installation a échoué." }) }
+            }
+        }
+    }
+
+    init {
+        val f = IntentFilter(DONE)
+        if (Build.VERSION.SDK_INT >= 33) act.registerReceiver(ear, f, Context.RECEIVER_NOT_EXPORTED) else @Suppress("UnspecifiedRegisterReceiverFlag") act.registerReceiver(ear, f, "${act.packageName}.MAJ", null)
+        // Reste d'une mise à jour faite ou abandonnée
+        line.execute { val i = act.packageManager.packageInstaller; for (s in i.mySessions) try { i.abandonSession(s.sessionId) } catch (e: Exception) { Unit }; dir.deleteRecursively() }
+    }
+
+    fun state(): String = JSONObject().put("st", st).put("pct", pct).put("err", err).put("on", sync.linked).put("v", BuildConfig.VERSION_NAME)
+        .apply { found?.let { put("name", it.optString("name")).put("notes", it.optJSONArray("notes") ?: JSONArray()).put("size", it.optLong("size")) } }.toString()
+
+    private fun set(s: String) { st = s; changed() }
+    private fun fail(m: String, e: Exception? = null) { if (e != null) Log.w("Folio", "mise à jour", e); err = m; set("err") }
+    private fun run(f: () -> Unit) { try { busy = true; line.execute { try { f() } finally { busy = false } } } catch (e: RejectedExecutionException) { busy = false } }
+
+    /** À l'ouverture : une question toutes les six heures au plus, et muette si le réseau manque. */
+    fun wake() {
+        if (st == "allow" && act.packageManager.canRequestPackageInstalls()) return go()
+        if (!sync.linked || busy || st == "wait" || asked && System.currentTimeMillis() - prefs.getLong("at", 0) < 6 * 3600_000L) return
+        check(true)
+    }
+
+    fun check(quiet: Boolean = false) = run {
+        if (!sync.linked) return@run
+        if (!quiet) set("ask")
+        try {
+            val j = sync.asker().json("/api/minnis/"); asked = true; prefs.edit().putLong("at", System.currentTimeMillis()).apply()
+            if (j.optInt("code") > BuildConfig.VERSION_CODE) { found = j; set("new") } else { found = null; set("none") }
+        } catch (e: Exception) { if (quiet) Log.i("Folio", "mise à jour : ${e.javaClass.simpleName}") else fail(if (e is Courier.Refused) "Le serveur ne répond pas comme prévu (${e.status})." else "Pas de réseau.", e) }
+    }
+
+    fun go() {
+        if (busy || found == null) return
+        if (!act.packageManager.canRequestPackageInstalls()) {
+            set("allow")
+            act.runOnUiThread { try { act.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${act.packageName}"))) } catch (e: Exception) { fail("Autorise Minnis dans les réglages Android, à Installer des applis inconnues.", e) } }
+            return
+        }
+        run {
+            val j = found ?: return@run; val f = File(dir, "folio.apk")
+            try {
+                if (!f.exists() || sum(f) != j.getString("sha")) {
+                    pct = 0; set("down"); dir.mkdirs()
+                    val size = j.getLong("size"); if (size !in 1..MOST) throw IOException("taille $size")
+                    sync.asker().file("/api/minnis/", "/apk", f, size) { n -> val p = (n * 10 / size).toInt() * 10; if (p != pct) { pct = p; changed() } }
+                    if (sum(f) != j.getString("sha")) { f.delete(); return@run fail("Le téléchargement est abîmé. Réessaie.") }
+                }
+                same(f, j.getInt("code"))?.let { f.delete(); return@run fail(it) }
+                try { before() } catch (e: Exception) { return@run fail("La copie de sécurité a échoué : rien n’a été installé. Libère de la place, puis réessaie.", e) }
+                set("wait"); install(f)
+            } catch (e: Exception) { fail(if (e is IOException) "Téléchargement interrompu. Réessaie." else "Mise à jour impossible : ${e.javaClass.simpleName}", e) }
+        }
+    }
+
+    private fun sum(f: File): String { val d = MessageDigest.getInstance("SHA-256"); f.inputStream().use { i -> val b = ByteArray(65536); while (true) { val n = i.read(b); if (n < 0) break; d.update(b, 0, n) } }; return Vault.hex(d.digest()) }
+
+    /** Android le vérifie aussi ; ici, c'est pour le dire clairement avant de lui passer la main. */
+    private fun same(f: File, code: Int): String? {
+        val pm = act.packageManager; val k = PackageManager.GET_SIGNING_CERTIFICATES
+        val a = pm.getPackageArchiveInfo(f.path, k) ?: return "Ce fichier n’est pas une application."
+        val mine = pm.getPackageInfo(act.packageName, k)
+        if (a.packageName != act.packageName || a.longVersionCode != code.toLong() || code <= BuildConfig.VERSION_CODE) return "Ce fichier n’est pas la bonne version de Minnis."
+        if (a.signingInfo == null || a.signingInfo?.apkContentsSigners?.toSet() != mine.signingInfo?.apkContentsSigners?.toSet()) return "Ce fichier n’est pas signé par Minnis : refusé."
+        return null
+    }
+
+    private fun install(f: File) {
+        val i = act.packageManager.packageInstaller
+        val p = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
+            setAppPackageName(act.packageName); setSize(f.length())
+            if (Build.VERSION.SDK_INT >= 31) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+        }
+        val old = turn; val id = i.createSession(p); turn = id
+        if (old != 0) try { i.abandonSession(old) } catch (e: Exception) { Unit }
+        try {
+            i.openSession(id).use { s ->
+                s.openWrite("folio", 0, f.length()).use { o -> f.inputStream().use { it.copyTo(o) }; s.fsync(o) }
+                val back = PendingIntent.getBroadcast(act, id, Intent(DONE).setPackage(act.packageName), PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0))
+                s.commit(back.intentSender)
+            }
+        } catch (e: Exception) { try { i.abandonSession(id) } catch (x: Exception) { Unit }; throw e }
+    }
+
+    fun close() { act.unregisterReceiver(ear); line.shutdown() }
+
+    private companion object { const val DONE = "app.folio.carnet.MAJ"; const val MOST = 200L shl 20 }
+}

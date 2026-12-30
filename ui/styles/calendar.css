@@ -1,0 +1,55 @@
+.cal {
+  display: grid;
+  grid-template-columns: calc(26 * var(--u)) repeat(7, minmax(0, 1fr));
+  gap: calc(3 * var(--u));
+  margin-top: calc(16 * var(--u));
+}
+.cal > span {
+  text-align: center;
+  font-size: calc(7 * var(--u));
+  font-weight: 600;
+}
+.cal .c {
+  height: calc(62 * var(--u));
+  border: 1px solid #b5b5b5;
+  border-radius: calc(3 * var(--u));
+  padding: calc(5 * var(--u));
+  display: flex;
+  flex-direction: column;
+  font-size: calc(11 * var(--u));
+}
+.cal .c.we {
+  background: #f3f3f3;
+}
+.cal .c.out {
+  color: #8a8a8a;
+  border-color: #dedede;
+}
+.cal .c.now {
+  border: 2.4px solid #1f1f1f;
+  font-weight: 600;
+}
+.cal .c small {
+  font-size: calc(6.8 * var(--u));
+  line-height: 1.35;
+  margin-top: auto;
+  font-weight: 600;
+}
+.dg {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: calc(4 * var(--u));
+  margin-top: calc(8 * var(--u));
+  text-align: center;
+  font-weight: 600;
+}
+.dg i {
+  font-style: normal;
+  font-weight: 400;
+  color: #9a9a9a;
+  align-self: center;
+}
+.dg .p {
+  padding: 0;
+  min-height: calc(24 * var(--u));
+}

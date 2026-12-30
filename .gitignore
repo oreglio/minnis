@@ -1,0 +1,15 @@
+.gradle/
+build/
+local.properties
+keystore/
+*.apk
+tests/*.log
+tests/*.png
+tests/r/
+web/dist/
+ui/node_modules/
+# Assemblée par ui/build.mjs
+app/src/main/assets/index.html
+__pycache__/
+web/.env
+web/maj/

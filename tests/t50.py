@@ -1,0 +1,24 @@
+# Tout voir : toutes les tâches du jour d’un coup, sans quitter la page
+import sys, json; from playwright.sync_api import sync_playwright as P
+STUB="""window.READS=[];window.Folio=new Proxy({load:()=>JSON.stringify(JSON.parse(localStorage.k||'[]').map(([k,v])=>[k,JSON.parse(v)])),save:j=>{const m=new Map(JSON.parse(localStorage.k||'[]')),c=JSON.parse(j);for(const k of c.del||[])m.delete(k);for(const[k,v]of c.put||[])m.set(k,v);localStorage.k=JSON.stringify([...m]);return ''},reader:()=>window.RS||'ready',read:j=>{READS.push(JSON.parse(j))},lastBackup:()=>'',status:()=>'Folio',calendars:()=>'[]',fast:()=>true,agenda:()=>false},{get:(t,k)=>k in t?t[k]:()=>''})"""
+with P() as p:
+    g=p.chromium.launch(channel='chrome').new_context(viewport={'width':1240,'height':1654}).new_page(); g.set_default_timeout(4000); err=[]; g.on('pageerror',lambda e:err.append(str(e))); g.add_init_script(STUB); g.goto(sys.argv[1]); g.wait_for_timeout(400); g.evaluate("localStorage.k0=localStorage.k"); ok=lambda n,v,d='':print('OK ' if v else 'ECHEC',n,'' if v else str(d)[:500])
+    act=lambda a:g.evaluate("a=>{const b=document.createElement('button');b.dataset.a=a;document.body.append(b);b.click();b.remove()}",a); T=g.evaluate("new Date().toLocaleDateString('sv')"); day=lambda v='day':act(f'go|{v}|{T}')
+    ids=lambda:g.evaluate("[...document.querySelectorAll('.col .row [data-a^=\"chk|\"]')].map(b=>+b.dataset.a.slice(4))"); fit=lambda:g.evaluate("()=>{const c=document.querySelector('.col'),k=c.getBoundingClientRect();return c.scrollHeight<=c.clientHeight+1&&[...c.querySelectorAll('.row')].every(r=>r.getBoundingClientRect().right<=k.right+1)}")
+    def put(n,late=0,done=0,pri=0,rh=22):
+        g.evaluate("""([n,late,done,pri,rh,d])=>{const m=new Map(JSON.parse(localStorage.k0));for(let i=0;i<n;i++){const id=1000+i,q=i<late?'2026-01-05':d;m.set('c1/i/'+id,JSON.stringify({id,k:'t',due:q,first:q,place:i%2?'B01':null,...(i>=n-done?{done:d}:{}),...(i>=late&&i<late+pri?{pri:true}:{}),e:[{t:'Tâche numéro '+i,x:0,y:15,s:17}]}))}const M=JSON.parse(m.get('meta'));M.rh=rh;m.set('meta',JSON.stringify(M));localStorage.k=JSON.stringify([...m])}""",[n,late,done,pri,rh,T]); g.reload(); g.wait_for_timeout(400)
+    put(3); day(); ok('peu de tâches : pas de bouton',g.locator('text=Tout voir').count()==0)
+    for rh in (22,28):
+        for v in ('day','list'):
+            put(26,6,3,2,rh); day(v); n0=len(ids()); g.locator('text=Tout voir').first.click(); ok(f'{v}, {rh} : toutes, une seule fois, sans défiler',sorted(ids())==list(range(1000,1026)) and n0<26 and fit(),(len(ids()),fit())); g.screenshot(path=f'tv_{v}{rh}.png')
+            ok('toujours sur Aujourd’hui','Aujourd’hui' in g.inner_text('h2') and g.locator('.tabs >> text=Focus').count()==1); g.click('text=Réduire'); ok('réduire : comme avant',len(ids())==n0 and g.locator('.dal').count()==0)
+    put(26,6,3,2); day(); act('dallon'); h=g.evaluate("[...document.querySelectorAll('.dag')].map(e=>e.textContent)"); ok('groupes et comptes',h==['Mes priorités 2','Reportées 6','Aujourd’hui 15','Faites 3'],h); g.click('[data-a="chk|1010"]'); ok('cocher : reste sur tout voir',g.locator('.dal').count()==1 and g.locator('.dag').last.text_content()=='Faites 4',g.locator('.dag').last.text_content()); g.click('.row [data-a="go|item|1012"]'); ok('fiche',g.locator('.bigink').count()==1); g.click('text=‹ Retour'); ok('retour à tout voir',g.locator('.dal').count()==1 and len(ids())==26); g.evaluate('folio.back()'); ok('retour Android : réduit',g.locator('.dal').count()==0 and g.locator('.strip').count()==1)
+    act('dallon'); z=g.locator('.dau svg[data-new]').bounding_box(); g.mouse.move(z['x']+20,z['y']+10); g.mouse.down(); [g.mouse.move(z['x']+20+k*12,z['y']+(16 if k%2 else 6)) for k in range(1,8)]; g.mouse.up(); g.wait_for_timeout(1700); ok('écrire une tâche ici',len(ids())==27 and g.locator('.dal').count()==1,len(ids()))
+    act('foc'); act('fot|1012'); act('foe'); ok('Focus dans tout voir',g.locator('.fcon .fin').count()==1 and g.locator('.dal').count()==1); act('foc'); act('fox'); act('go|all|'); day(); ok('une autre page le ferme',g.locator('.dal').count()==0)
+    put(12,0,0,0); day(); act('dallon'); ok('peu : une colonne, avec les détails',g.locator('.dau').count()==0 and len(ids())==12 and fit()); g.screenshot(path='tv12.png')
+    for rh in (22,28):
+        put(60,20,5,3,rh); day(); act('dallon'); s=set(ids()); k=0; f=fit()
+        while g.locator('.mr >> text=de plus').count() and k<9: g.locator('.mr >> text=de plus').click(); s|=set(ids()); f=f and fit(); k+=1
+        ok(f'60 tâches, {rh} : par pages, aucune perdue',s==set(range(1000,1060)) and f and k>=1,(len(s),f,k))
+    act('cfg|lang|en'); day(); x=g.inner_text('.col'); act('dallon'); y=g.inner_text('.col'); ok('anglais','See all, ' in x and 'All tasks' in y and 'Show less' in y and 'Toutes' not in y,y[:200])
+    print('erreurs',err)

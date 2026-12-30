@@ -1,0 +1,166 @@
+import { actions } from '../actions/registry.js';
+import { flushDrafts } from '../input/drafts.js';
+import { endStroke } from '../input/pen.js';
+import { syncCalendar } from '../meetings/meetings.js';
+import { currentDate, native, root } from './env.js';
+import { readNext, receiveReading } from '../reading/convert.js';
+import { refreshSearch } from '../reading/search.js';
+import { session } from '../state/session.js';
+import { currentNotebook, save, saveError, state, watchSaves } from '../state/store.js';
+import { appliedOperations, applyOperation } from '../sync/operations.js';
+import { updateStatus } from '../sync/status.js';
+import { isDayView } from '../tasks/rows.js';
+import { render } from '../ui/refresh.js';
+
+// Zones d’écriture visibles, en pixels de l’écran, pour l’encre rapide
+export const reportZones = () => {
+  if (!native) return;
+  const k = devicePixelRatio,
+    R = r => [r.left * k, r.top * k, r.right * k, r.bottom * k],
+    cut = (a, b) => [Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.min(a[2], b[2]), Math.min(a[3], b[3])];
+  const c = R(root.querySelector('.col').getBoundingClientRect()),
+    l = [],
+    meet = state.view[0] == 'meet' || state.view[0] == 'note';
+  if (!(session.lassoDraft && !session.popup))
+    for (const z of root.querySelectorAll(session.popup ? '.pop svg.zone' : '.col svg.zone')) {
+      const d = z.dataset;
+      if (
+        (currentNotebook().arch && !d.name && d.new != 'q||') ||
+        (!session.popup && state.tool == 'lasso' && d.z != 'cfg') ||
+        (d.z && meet && state.tool != 'pen')
+      )
+        continue;
+      const r = R(z.getBoundingClientRect()),
+        a = session.popup ? r : cut(r, c);
+      if (a[2] <= a[0] || a[3] <= a[1]) continue;
+      const m = z.getScreenCTM();
+      l.push({
+        r: a,
+        c: d.z || d.name ? a : session.popup ? R(root.getBoundingClientRect()) : c,
+        w: state.pw * (state.bold ? 2.2 : 1) * m.a * k,
+        h: [...z.querySelectorAll('[data-a]'), ...(z.closest('.qk')?.querySelectorAll('button') || [])].map(
+          e => R(e.getBoundingClientRect()),
+        ),
+      });
+    }
+  native.zones(JSON.stringify(l));
+};
+export function connectAndroid() {
+  if (native) {
+    const wait = (() => {
+      let t;
+      return () => {
+        clearTimeout(t);
+        t = setTimeout(() => {
+          reportZones();
+          native.painted(true);
+        }, 80);
+      };
+    })();
+    root.addEventListener('scroll', wait, true);
+    addEventListener('resize', wait);
+    const day = () => {
+      const d = currentDate();
+      if (session.stroke || d == state.today) return;
+      flushDrafts();
+      const v = state.view;
+      state.today = d;
+      session.history = [];
+      session.recenter = true;
+      if (['home', 'day', 'list'].includes(v[0])) state.view = ['home', ''];
+      render();
+    };
+    setInterval(day, 30000);
+    const sync = () => {
+      if (session.popup || session.lassoDraft) return;
+      if (syncCalendar()) state.view[0] == 'meet' || state.view[0] == 'note' ? save() : render();
+    };
+    setTimeout(sync, 1200);
+    setInterval(() => document.hidden || sync(), 300000);
+    const show = () => {
+      if (state.view[0] == 'meet' || state.view[0] == 'note') return;
+      session.stroke || session.popup || session.lassoDraft || Object.keys(session.drafts).length
+        ? setTimeout(show, 2000)
+        : render();
+    };
+    // Hors de la page, pour qu’aucun rendu ni aucun geste ne l’efface. Nouvel essai tout seul.
+    watchSaves(error => {
+      const alert = document.getElementById('unsaved');
+      if (!error) return alert?.remove();
+      (
+        alert ||
+        document.body.appendChild(
+          Object.assign(document.createElement('div'), { id: 'unsaved', role: 'alert' }),
+        )
+      ).textContent = 'Pas enregistré : ' + error + '. Garde Minnis ouvert et libère de la place.';
+    });
+    setInterval(() => saveError && !session.stroke && save(), 5000);
+    session.updateAvailable = !!updateStatus()?.name;
+    window.folio = {
+      ops(l) {
+        // Une demande dont la cible n’est pas encore arrivée reste sur le serveur : elle reviendra
+        const settled = l.filter(o => applyOperation(o) != 'waiting');
+        appliedOperations.push(...settled);
+        save();
+        if (saveError) return;
+        if (settled.length) native.opsDone(JSON.stringify(settled.map(o => o.id)));
+        show();
+      },
+      sync() {
+        session.updateAvailable = !!updateStatus()?.name;
+        if (state.view[0] == 'cfg' && !session.stroke) render();
+      },
+      read: receiveReading,
+      reader(e) {
+        session.readingError = e || '';
+        readNext();
+        refreshSearch();
+      },
+      wake() {
+        day();
+        sync();
+      },
+      agenda() {
+        actions.ag();
+        render();
+      },
+      sleep() {
+        if (session.stroke) endStroke();
+        if (flushDrafts()) render();
+        else save();
+      },
+      tell(t) {
+        session.dataNotice = t;
+        if (state.view[0] == 'cfg') render();
+      },
+      back() {
+        if (session.popup || session.lassoDraft) {
+          session.popup = session.lassoDraft = null;
+          render();
+          return true;
+        }
+        if (session.habitSelection) {
+          session.habitSelection = null;
+          render();
+          return true;
+        }
+        if (session.moveMode) {
+          session.moveMode = false;
+          render();
+          return true;
+        }
+        if (session.showWholeDay && isDayView()) {
+          session.showWholeDay = false;
+          render();
+          return true;
+        }
+        if (state.view[0] == 'home') return false;
+        flushDrafts();
+        if (state.back.length) actions.back();
+        else state.view = ['home', ''];
+        render();
+        return true;
+      },
+    };
+  }
+}

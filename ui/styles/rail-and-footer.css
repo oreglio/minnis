@@ -1,0 +1,74 @@
+.rail::before {
+  content: '';
+  position: absolute;
+  left: calc(-6 * var(--u));
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid #d5d5d5;
+}
+.L .rail {
+  right: auto;
+  left: calc(6 * var(--u));
+}
+.L .rail::before {
+  left: auto;
+  right: calc(-6 * var(--u));
+}
+.rail b {
+  font-size: calc(5.4 * var(--u));
+  font-weight: 600;
+  text-align: center;
+  margin-top: calc(5 * var(--u));
+  margin-inline: calc(-3 * var(--u));
+}
+.rail .p {
+  padding: 0;
+  min-height: calc(23.5 * var(--u));
+}
+.ft {
+  position: absolute;
+  bottom: calc(8 * var(--u));
+  left: calc(24 * var(--u));
+  width: calc(387.8 * var(--u));
+  border-top: 1px solid #8c8c8c;
+  display: flex;
+  gap: calc(17 * var(--u));
+  font-weight: 600;
+}
+.L .ft {
+  left: calc(49 * var(--u));
+}
+.ft.dd {
+  gap: calc(4 * var(--u));
+  align-items: center;
+  padding-top: calc(4 * var(--u));
+}
+.dl {
+  display: flex;
+  gap: calc(4 * var(--u));
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dl::-webkit-scrollbar {
+  display: none;
+}
+.dk {
+  flex: none;
+  min-height: calc(26 * var(--u)) !important;
+  border: 1.6px solid #1f1f1f;
+}
+.dl .p {
+  flex: none;
+  min-width: calc(51 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  white-space: nowrap;
+  min-height: calc(26 * var(--u)) !important;
+}
+.ft button {
+  min-height: calc(30 * var(--u));
+}
+.ft .r {
+  margin-left: auto;
+}

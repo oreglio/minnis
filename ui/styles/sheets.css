@@ -1,0 +1,39 @@
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(14 * var(--u));
+}
+.bigink {
+  height: calc(50 * var(--u));
+  border-bottom: 1px solid #8c8c8c;
+  display: flex;
+  align-items: center;
+  margin-top: calc(6 * var(--u));
+}
+.lab {
+  color: #5e5e5e;
+  margin: calc(10 * var(--u)) 0 calc(5 * var(--u));
+}
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-top: 2px solid #1f1f1f;
+  padding: calc(12 * var(--u)) calc(24 * var(--u)) calc(16 * var(--u));
+}
+.sheet .go {
+  display: flex;
+  gap: calc(6 * var(--u));
+  margin-top: calc(14 * var(--u));
+}
+.sheet .go .p {
+  min-height: calc(30 * var(--u));
+  flex: 1;
+  font-size: calc(9.5 * var(--u));
+}
+.empty {
+  color: #5e5e5e;
+  padding: calc(7 * var(--u)) 0;
+}

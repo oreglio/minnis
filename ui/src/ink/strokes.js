@@ -1,0 +1,170 @@
+import { escapeHtml } from '../lib/text.js';
+import { currentFont, fontFamily, fontKey, isUppercaseFont } from '../settings/fonts.js';
+import { session } from '../state/session.js';
+import { state } from '../state/store.js';
+import { render } from '../ui/refresh.js';
+
+// Encre : un élément est soit un tracé {p:[x,y,…]}, soit une écriture de démonstration {t,x,y,s}
+// Police des textes tapés, et sa taille : Caveat est bien plus petite que les autres à taille égale
+export let inkFont = 'Caveat';
+export let inkScale = 1;
+export let inkUppercase = false;
+export const applyCase = t => (inkUppercase ? t.toUpperCase() : t);
+export const measureContext = document.createElement('canvas').getContext('2d');
+// Le cadre d’un tracé posé ne change pas. La longueur protège celui qui serait encore en cours.
+const extents = new WeakMap();
+const extentOf = p => {
+  const known = extents.get(p);
+  if (known?.[4] == p.length) return known;
+  const r = [1e9, 1e9, -1e9, -1e9, p.length];
+  for (let i = 0; i < p.length; i += 2) {
+    r[0] = Math.min(r[0], p[i]);
+    r[1] = Math.min(r[1], p[i + 1]);
+    r[2] = Math.max(r[2], p[i]);
+    r[3] = Math.max(r[3], p[i + 1]);
+  }
+  extents.set(p, r);
+  return r;
+};
+export const boundsOf = es => {
+  let a = 1e9,
+    b = 1e9,
+    c = -1e9,
+    d = -1e9;
+  const g = (x, y) => {
+    a = Math.min(a, x);
+    b = Math.min(b, y);
+    c = Math.max(c, x);
+    d = Math.max(d, y);
+  };
+  for (const e of es)
+    if (e.t) {
+      measureContext.font = '500 ' + e.s * 4 * inkScale + 'px ' + inkFont + ',Caveat';
+      g(e.x, e.y - e.s * 0.75);
+      g(e.x + measureContext.measureText(applyCase(e.t)).width / 4, e.y + e.s * 0.3);
+    } else {
+      const r = extentOf(e.p);
+      g(r[0], r[1]);
+      g(r[2], r[3]);
+    }
+  return [a - 2, b - 2, c - a + 4, d - b + 4];
+};
+export const strokePath = p =>
+  'M' +
+  p[0] +
+  ' ' +
+  p[1] +
+  (p.length > 2
+    ? 'L' +
+      p
+        .slice(2)
+        .map(v => v.toFixed(1))
+        .join(' ')
+    : 'l.1 0');
+export const renderStroke = e =>
+  e.t
+    ? `<text class="hw" data-e="${e.i || ''}" x="${e.x}" y="${e.y}" font-size="${e.s * inkScale}">${escapeHtml(applyCase(e.t))}</text>`
+    : `<path class="ink${e.b ? ' b' : ''}" data-e="${e.i || ''}" d="${strokePath(e.p)}"/>`;
+// Une note rangée ailleurs lit l’encre de sa réunion : une seule source, plusieurs endroits
+export const inkOf = o => {
+  if (o.src) {
+    const l = (state.zones[o.src.z] || []).filter(e => o.src.ids.includes(e.i));
+    if (l.length) return l;
+  }
+  return o.e || [];
+};
+// Une tâche peut s’afficher en texte : la lecture est gardée à côté de l’encre, jamais à sa place. Si l’encre change, elle revient.
+// Un trait posé ne change pas : son empreinte, sur tous ses points, ne se calcule qu’une fois
+const strokeHashes = new WeakMap();
+const hashOf = y => {
+  let h = strokeHashes.get(y);
+  if (h === undefined) {
+    h = 0;
+    for (const v of y.p) h = (Math.imul(h, 31) + Math.round(v * 10)) | 0;
+    strokeHashes.set(y, h);
+  }
+  return h;
+};
+export const signatureOf = l => {
+  const ink = l.filter(y => !y.t);
+  if (!ink.length) return '';
+  let h = 0;
+  for (const y of ink) h = (Math.imul(h, 33) + hashOf(y)) | 0;
+  return (
+    ink.map(y => y.p.length + '.' + Math.round(y.p[0]) + '.' + Math.round(y.p.at(-1))).join() +
+    '#' +
+    (h >>> 0).toString(36)
+  );
+};
+// Les lectures d’avant la 0.31 n’ont pas l’empreinte après le « # » : elles restent valables
+export const isSameInk = (saved, signature) =>
+  saved === signature || (!!saved && !saved.includes('#') && saved === signature.split('#')[0]);
+export const readTextOf = o => (o.tv && o.tx && isSameInk(o.tx.s, signatureOf(inkOf(o))) ? o.tx.t : '');
+// Une ligne d’un autre carnet, ou lue hors de son carnet : son encre résolue, et son texte s’il y en a un
+export const resolveInk = (x, i) => ({
+  e: inkInNotebook(x, i),
+  tx: i.tx,
+  tv: i.tv,
+});
+// Une ligne tapée au clavier s’affiche comme une ligne passée en « Aa » : même taille, même bord gauche
+export const typedTextOf = o => {
+  const l = inkOf(o);
+  return (l.length == 1 && l[0].t) || '';
+};
+export const renderInk = (o, max = 18) => {
+  const w = readTextOf(o) || typedTextOf(o);
+  if (w)
+    return `<span class="tw raw" style="font-size:calc(${max > 21 ? max * 0.5 * (max > 28 && w.length > 24 ? 0.7 : 1) : Math.min(12, max * 0.68)}*var(--tz,1.3)*var(--u))">${escapeHtml(applyCase(w))}</span>`;
+  const es = inkOf(o);
+  if (!es.length) return '';
+  const b = boundsOf(es),
+    H = Math.min(max, Math.max(b[3], 9) * (max > 20 ? 1.7 : 1));
+  return `<svg viewBox="${b.join(' ')}" preserveAspectRatio="xMinYMid meet" style="height:calc(${H}*var(--u));width:calc(${(H * b[2]) / b[3]}*var(--u))" aria-hidden="true">${es.map(renderStroke).join('')}</svg>`;
+};
+// La lecture suit l’ordre des traits. Ce qu’on ajoute après avoir gommé (k : ce qui était resté) se range à sa place dans la ligne, pas à la fin
+export const orderStrokes = (l, k) => {
+  if (!k?.length) return l;
+  const c = e => {
+      const b = boundsOf([e]);
+      return {
+        x: b[0] + b[2] / 2,
+        y: b[1],
+        z: b[1] + b[3],
+      };
+    },
+    old = l.filter(e => k.includes(e)),
+    at = old.map(c),
+    g = old.map(() => []),
+    end = [];
+  for (const e of l)
+    if (!k.includes(e)) {
+      const q = c(e),
+        n = at.findIndex(o => o.x > q.x && o.y < q.z && o.z > q.y);
+      (n < 0 ? end : g[n]).push(e);
+    }
+  return [...old.flatMap((e, n) => [...g[n], e]), ...end];
+};
+export const inkInNotebook = (x, i) => {
+  const z = i.src && (x.zones[i.src.z] || []).filter(e => i.src.ids.includes(e.i));
+  return z?.length ? z : i.e || [];
+};
+export const applyFonts = () => {
+  const r = document.documentElement.style,
+    k = currentFont(1),
+    q = fontFamily(k, 1);
+  r.setProperty('--f', fontFamily(currentFont()));
+  r.setProperty('--tf', q);
+  r.setProperty('--tz', (fontKey(k) ? 1 : 1.3) * (isUppercaseFont(k) ? 0.82 : 1));
+  r.setProperty('--tt', isUppercaseFont(currentFont()) ? 'uppercase' : 'none');
+  if (q == inkFont && inkUppercase == isUppercaseFont(k)) return;
+  inkFont = q;
+  inkUppercase = isUppercaseFont(k);
+  inkScale = (fontKey(k) ? 0.74 : 1) * (inkUppercase ? 0.8 : 1);
+  // Le texte se mesure pour être cadré : on redessine quand la police est là
+  document.fonts
+    ?.load(`500 40px ${q}`, 'Aé')
+    .then(() => {
+      if (inkFont == q && !session.stroke && !session.popup && !Object.keys(session.drafts).length) render();
+    })
+    .catch(() => {});
+};

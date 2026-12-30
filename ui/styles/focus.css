@@ -1,0 +1,287 @@
+.fcon .col :is(.strip, h3, .hbl, .pj, .late > header, .row:not(.new, .fin)) {
+  opacity: 0.3;
+}
+.ulx .rail > :not(.nb),
+.ulx .ft {
+  display: none;
+}
+.ulx .col {
+  bottom: calc(20 * var(--u));
+}
+.ull .rail {
+  display: none;
+}
+.sub:has(.ulb) {
+  position: relative;
+}
+.ulb {
+  position: absolute;
+  right: 0;
+  top: calc(-6 * var(--u));
+  height: calc(24 * var(--u));
+  padding-left: calc(20 * var(--u));
+  color: #1f1f1f;
+} /* Ultrafocus, comme une affiche : la tâche en cours en grand sur fond noir, les suivantes numérotées, un ruban qui se remplit */
+.ull .col {
+  left: calc(26 * var(--u));
+  display: flex;
+  flex-direction: column;
+}
+.ulh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  height: calc(26 * var(--u));
+  font-size: calc(11 * var(--u));
+  font-weight: 600;
+}
+.ulh button {
+  height: 100%;
+  padding-left: calc(24 * var(--u));
+  color: #5e5e5e;
+  font-weight: 500;
+}
+.ulz {
+  flex: none;
+  height: var(--h);
+  margin-top: calc(10 * var(--u));
+  padding: calc(20 * var(--u)) calc(22 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: #1f1f1f;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.ulz > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: calc(9.5 * var(--u));
+  color: #c9c9c9;
+  min-height: calc(14 * var(--u));
+}
+.ulz .ulk {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  color: #fff;
+}
+.ulz .ulk svg {
+  width: 100% !important;
+  height: min(100%, calc(66 * var(--u))) !important;
+}
+.ulz .ulk .tw {
+  font-size: calc(var(--z) * var(--tz, 1.3) * var(--u)) !important;
+  line-height: 1.12;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-height: 100%;
+}
+.ulz .ink {
+  stroke: #fff;
+}
+.ulz .hw {
+  fill: #fff;
+}
+.ulz > div:last-child {
+  min-height: calc(32 * var(--u));
+}
+.ulf {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  height: calc(32 * var(--u));
+  padding: 0 calc(17 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: #fff;
+  color: #1f1f1f;
+  font-size: calc(11 * var(--u));
+  font-weight: 600;
+}
+.uls {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ulr {
+  display: grid;
+  grid-template-columns: calc(50 * var(--u)) minmax(0, 1fr) calc(34 * var(--u)) calc(34 * var(--u));
+  align-items: center;
+  height: var(--r);
+  flex: none;
+}
+.ulr > button {
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  overflow: hidden;
+}
+.ulr > .uln {
+  font-size: var(--m);
+  font-weight: 400;
+  color: #8c8c8c;
+  padding-left: calc(4 * var(--u));
+}
+.ulr > b {
+  padding-left: calc(4 * var(--u));
+}
+.ulr > .ulu {
+  justify-content: center;
+  font-size: calc(12 * var(--u));
+  color: #8c8c8c;
+}
+.ulr > b.hr {
+  font-size: calc(11 * var(--u));
+  font-weight: 600;
+  color: #1f1f1f;
+}
+.ulr > button:last-child {
+  justify-content: flex-end;
+}
+.ulr .bx {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  font-size: calc(11 * var(--u));
+  border-radius: 50%;
+}
+.ulr.done .uln {
+  text-decoration: line-through;
+  text-decoration-thickness: calc(1.2 * var(--u));
+  opacity: 0.7;
+}
+.ulr.done .ulk svg {
+  background: linear-gradient(#1f1f1f, #1f1f1f) center/100% calc(1.2 * var(--u)) no-repeat;
+}
+.ulr.done .ulk {
+  opacity: 0.38;
+  text-decoration: line-through;
+}
+.ulp {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(30 * var(--u));
+}
+.ulp i {
+  position: relative;
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  margin: 0 calc(5 * var(--u));
+  border: 1.4px solid #8c8c8c;
+  border-radius: 50%;
+}
+.ulp i.on {
+  background: #1f1f1f;
+  border-color: #1f1f1f;
+}
+.ulp i.on + i.on::before {
+  content: '';
+  position: absolute;
+  right: 50%;
+  top: -1.4px;
+  bottom: -1.4px;
+  width: calc(22 * var(--u));
+  background: #1f1f1f;
+}
+.ule {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: calc(58 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.ulp {
+  position: relative;
+}
+.ulp > span {
+  display: flex;
+}
+.uln2 {
+  position: absolute;
+  right: calc(-6 * var(--u));
+  bottom: 0;
+  height: calc(32 * var(--u));
+  min-width: calc(32 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(5 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  font-size: calc(9 * var(--u));
+}
+.uln2 svg {
+  width: calc(17 * var(--u));
+  height: calc(17 * var(--u));
+  fill: none;
+  stroke: #1f1f1f;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ulw {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: calc(5 * var(--u));
+  height: calc(40 * var(--u));
+  margin-top: calc(6 * var(--u));
+}
+/* « Garder » : la même marge en haut, en bas et à droite */
+.qk.ulq {
+  margin: 0;
+  padding-right: calc(7 * var(--u));
+}
+.ulq .p {
+  align-self: stretch;
+  height: auto;
+  min-height: 0;
+  margin: calc(7 * var(--u)) 0;
+}
+.ulto {
+  width: calc(40 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 1px solid #8a8a8a;
+  border-radius: calc(4 * var(--u));
+}
+.ulto small {
+  margin-bottom: calc(2.5 * var(--u));
+  font-size: calc(8 * var(--u));
+  color: #5e5e5e;
+}
+.ulto b {
+  font-size: calc(15 * var(--u));
+  font-weight: 600;
+}
+.ulto svg {
+  width: calc(24 * var(--u));
+  height: calc(28 * var(--u));
+  fill: none;
+  stroke: #1f1f1f;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ulq em {
+  position: absolute;
+  left: calc(10 * var(--u));
+  bottom: 100%;
+  background: #fff;
+  font-style: normal;
+  font-size: calc(8 * var(--u));
+}

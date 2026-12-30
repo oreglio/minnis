@@ -1,0 +1,126 @@
+.app {
+  --bg: #fff;
+  --ink: #1f1f1f;
+  --line: #9a9a9a;
+  background: #fff;
+}
+.app body {
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.app .wrap {
+  overflow: hidden;
+}
+.app main {
+  padding: 0;
+  display: block;
+}
+.app aside {
+  display: none;
+}
+.app .dev {
+  --w: min(100vw, 75vh);
+  margin: auto;
+}
+/* La page : mêmes mesures que planner_layout.py, 460,8 × 614,4 pt */
+.dev {
+  --w: clamp(620px, calc((100vh - 40px) * 0.75), 900px);
+  width: var(--w);
+  aspect-ratio: 3/4;
+  container-type: inline-size;
+  background: #fff;
+  color: #1f1f1f;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pg {
+  --u: calc(var(--w)/460.8);
+  position: absolute;
+  inset: 0;
+  font-size: calc(8 * var(--u));
+  line-height: 1.25;
+}
+.col {
+  position: absolute;
+  left: calc(24 * var(--u));
+  width: calc(387.8 * var(--u));
+  top: calc(20 * var(--u));
+  padding-top: calc(6 * var(--u));
+  bottom: calc(48 * var(--u));
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.L .col {
+  left: calc(49 * var(--u));
+}
+.eye {
+  font-weight: 600;
+  color: #5e5e5e;
+  height: calc(12 * var(--u));
+  white-space: nowrap;
+}
+.pg h2 {
+  font-size: calc(29 * var(--u));
+  line-height: 1.1;
+  margin: calc(4 * var(--u)) 0 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.sub {
+  color: #5e5e5e;
+  height: calc(12 * var(--u));
+  margin-top: calc(2 * var(--u));
+}
+.pg h3 {
+  font-size: calc(13.5 * var(--u));
+  font-weight: 600;
+  margin: calc(9 * var(--u)) 0 0;
+  height: calc(18 * var(--u));
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.pg h3 span {
+  font-size: calc(7.5 * var(--u));
+  font-weight: 400;
+  color: #5e5e5e;
+}
+.tabs {
+  position: absolute;
+  right: 0;
+  top: calc(3 * var(--u));
+  display: flex;
+  gap: calc(4 * var(--u));
+}
+.p {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #9a9a9a;
+  border-radius: calc(4 * var(--u));
+  background: #fff;
+  font-weight: 600;
+  font-size: calc(8 * var(--u));
+  min-height: calc(22 * var(--u));
+  padding: 0 calc(8 * var(--u));
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.15;
+}
+.p.on {
+  background: #1f1f1f;
+  color: #fff;
+  border-color: #1f1f1f;
+}
+.p.dim {
+  color: #777;
+}
+.ps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(5 * var(--u));
+}

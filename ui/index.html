@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minnis</title>
+<style>/* styles */</style></head><body>
+<main>
+<div class="wrap"><div class="dev" id="dev"></div></div>
+<aside>
+<h1>Minnis en app</h1>
+<p>Écris dans la page avec le stylet, le doigt ou la souris.</p>
+<div class="desk">
+<button class="main" data-a="next">Passer au lendemain</button>
+<button data-a="undo">Annuler</button><button data-a="full">Plein écran</button>
+<button data-a="reset" style="grid-column:1/-1">Recommencer la démo</button>
+</div>
+<ol>
+<li>Touche <b>Passer au lendemain</b> : les tâches non faites sont déjà là. <b>Trier</b> ne demande que les exceptions.</li>
+<li>Écris sur une ligne vide : après une seconde, c’est une tâche.</li>
+<li>Ouvre <b>Tâches</b> en bas : sélectionne-en plusieurs, puis mets-les à aujourd’hui.</li>
+<li>Touche une tâche pour lui écrire une note. <b>Notes</b>, en bas, les rassemble toutes.</li>
+<li>Ouvre <b>Accueil</b> : note une idée dans le cadre, touche <b>Garder</b>, puis <b>À ranger</b>.</li>
+<li>Dans une fiche ou une réunion, <b>Pleine page</b> ouvre la note en grand, jusqu’à 15 pages.</li>
+<li>Touche un <b>+</b> pour ajouter une ligne, touche <b>Déplacer</b> en haut, ou reste appuyé 2 secondes sur une ligne, pour passer en <b>−</b> : supprimer, ou toucher une ligne puis sa destination.</li>
+<li>Écris de vraies lignes, puis ouvre <b>Chercher</b> et touche <b>Lire mon écriture</b>.</li>
+<li>Touche <b>Work 2026 ▾</b> en haut : change de carnet, crée la suite, retrouve les archives.</li>
+<li>Ouvre la réunion <b>Comité site</b>, choisis <b>Entourer</b>, puis entoure une ligne.</li>
+<li>Ouvre <b>Ranger dans</b> : choisis un projet ou crée-en un.</li>
+<li>Fais défiler les semaines dans la barre. Le <b>+</b> ajoute une liste ou un projet.</li>
+</ol>
+<small>Contenu inventé. Tes essais restent dans ce navigateur.</small>
+</aside>
+</main>
+<script>
+// Filet : si le carnet ne s’ouvre pas, dire que rien n’est perdu et laisser sauvegarder ou restaurer
+addEventListener('error',e=>{if(!window.Folio||document.querySelector('#dev .pg'))return;if(Folio.onTrial&&Folio.onTrial())return Folio.reject(e.error?e.error.message:e.message);const t=s=>document.createTextNode(s),b=(l,f)=>{const x=document.createElement('button');x.append(t(l));x.style.cssText='border:2px solid;border-radius:8px;padding:16px 24px;margin:12px 12px 0 0;font-size:20px';x.onclick=f;return x},d=document.createElement('div'),h=document.createElement('h1'),p=document.createElement('p');
+ h.append(t('Minnis n’a pas pu s’ouvrir'));p.append(t('Tes notes sont toujours sur la tablette. Fais une sauvegarde, puis envoie ce message : '+e.message+' ('+e.lineno+')'));d.style.cssText='padding:60px;font-size:20px';d.append(h,p,b('Sauvegarder',()=>Folio.backup()),b('Réessayer',()=>location.reload()),b('Restaurer une sauvegarde',()=>Folio.restore()));document.body.replaceChildren(d)});
+</script>
+<script>/* app */</script></body></html>

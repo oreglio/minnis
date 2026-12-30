@@ -1,0 +1,77 @@
+.row {
+  display: grid;
+  grid-template-columns: calc(20 * var(--u)) minmax(0, 1fr) auto;
+  align-items: center;
+  height: calc(var(--rh) * var(--u));
+  border-bottom: 1px solid #b3b3b3;
+}
+.row > button:first-child {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.bx {
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+  border: 1.4px solid #1f1f1f;
+  border-radius: calc(2 * var(--u));
+  display: grid;
+  place-items: center;
+  font-size: calc(9 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+}
+.bx.n {
+  border-radius: 50%;
+}
+.bx.on {
+  background: #1f1f1f;
+  color: #fff;
+}
+.ik {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.ik svg {
+  display: block;
+  max-width: 100%;
+  flex: none;
+}
+.done .ik svg {
+  opacity: 0.55;
+  background: linear-gradient(#1f1f1f, #1f1f1f) center/100% 1.5px no-repeat;
+}
+.mt {
+  display: flex;
+  gap: calc(5 * var(--u));
+  align-items: center;
+  font-size: calc(7.5 * var(--u));
+  color: #4a4a4a;
+  padding-left: calc(6 * var(--u));
+  white-space: nowrap;
+  height: 100%;
+}
+.mt button {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.tag {
+  border: 1px solid #9a9a9a;
+  border-radius: calc(3 * var(--u));
+  padding: calc(1 * var(--u)) calc(4 * var(--u));
+  height: auto !important;
+  font-weight: 600;
+}
+.hr {
+  font-weight: 400;
+  font-size: calc(7.5 * var(--u));
+  color: #4a4a4a;
+}
+.re {
+  font-weight: 600;
+  color: #1f1f1f;
+}

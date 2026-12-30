@@ -1,0 +1,45 @@
+import { session } from '../state/session.js';
+import { renderSyncPopup, renderUpdatePopup } from '../sync/status.js';
+import { calendarsPopup, dayPopup, notebookDatePopup, timePopup } from './popups/dates.js';
+import { habitPopup, habitTargetPopup, habitsPlacePopup, moveHabitPopup } from './popups/habits.js';
+import { duplicatePopup, moveToNotebookPopup, notebooksPopup } from './popups/notebooks.js';
+import { archivePlacePopup, deletePlacesPopup, namePopup, placePickerPopup } from './popups/places.js';
+import {
+  editTextPopup,
+  kindPopup,
+  repeatPopup,
+  rewritePopup,
+  showAsTextPopup,
+  taskPickerPopup,
+} from './popups/tasks.js';
+
+// Une fenêtre par valeur de session.popup.t ; à défaut, celle qui demande un nom.
+const popups = {
+  kind: kindPopup,
+  rew: rewritePopup,
+  rep: repeatPopup,
+  task: taskPickerPopup,
+  txe: editTextPopup,
+  txn: showAsTextPopup,
+  day: dayPopup,
+  time: timePopup,
+  date: notebookDatePopup,
+  ag: calendarsPopup,
+  hbv: habitsPlacePopup,
+  hab: habitPopup,
+  dup: duplicatePopup,
+  mv: moveToNotebookPopup,
+  bks: notebooksPopup,
+  arch: archivePlacePopup,
+  hdel: deletePlacesPopup,
+  pick: placePickerPopup,
+  hbto: () => (session.popup.how ? moveHabitPopup() : habitTargetPopup()),
+  sync: renderSyncPopup,
+  maj: renderUpdatePopup,
+};
+
+export const renderPopup = () => {
+  const { t } = session.popup;
+  const content = (popups[t] ?? namePopup)();
+  return `<button class="veil" data-a="popx" aria-label="Fermer"></button><div class="pop ${t == 'bks' ? 'mnu' : ''}" role="dialog">${content}</div>`;
+};

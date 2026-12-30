@@ -1,0 +1,60 @@
+.rail {
+  position: absolute;
+  right: calc(6 * var(--u));
+  width: calc(27 * var(--u));
+  top: calc(30 * var(--u));
+  bottom: calc(48 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+}
+.rl {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  overflow-y: auto;
+  scrollbar-width: none;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.rl::-webkit-scrollbar {
+  display: none;
+}
+.rl .p {
+  flex: none;
+  width: 100%;
+}
+.nb {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+}
+.nb .p {
+  width: 100%;
+}
+.nb svg {
+  width: calc(17 * var(--u));
+  height: calc(17 * var(--u));
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ls {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+.ls path {
+  fill: none;
+  stroke: #1f1f1f;
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+.lso,
+.lso * {
+  touch-action: none !important;
+}

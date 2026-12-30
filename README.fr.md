@@ -1,0 +1,62 @@
+# Minnis
+
+**Le carnet manuscrit qui se souvient.** Pour tablettes à encre électronique, à commencer par la Viwoods AiPaper.
+
+[English](README.md)
+
+<p>
+<img src="docs/images/day-fr.png" width="32%" alt="Aujourd’hui : reportées, priorités, à faire, réunions, notes et projets, tout à la main">
+<img src="docs/images/ultrafocus-fr.png" width="32%" alt="Ultrafocus : une tâche sur un bloc noir, les deux suivantes dessous, et un cadre pour noter vite">
+<img src="docs/images/tasks-fr.png" width="32%" alt="Toutes les tâches, par reportées, aujourd’hui, cette semaine et plus tard">
+</p>
+
+Tu écris au stylet, comme sur du papier. Minnis fait ce que le papier ne sait pas faire : une ligne écrite une fois se retrouve partout où elle doit être, et ce qui n'est pas fini aujourd'hui t'attend demain.
+
+- **Jour, semaine, calendrier.** Tâches, réunions, décisions et notes, de ta main.
+- **Rien ne se perd.** Les tâches non faites se reportent toutes seules.
+- **Ultrafocus.** Une tâche à l'écran, les suivantes dessous. Une idée passe ? Tu la notes sans quitter la page.
+- **Projets, listes, habitudes, plusieurs carnets.**
+- **Lecture de l'écriture sur la tablette**, pour chercher dans tes notes. Tes tracés ne partent nulle part pour être lus.
+- **Marche sans internet.** Une sauvegarde par jour dans Téléchargements.
+- **Synchro en option** vers ton téléphone ou ton navigateur, chiffrée de bout en bout, par un serveur que tu héberges.
+- Interface en français et en anglais.
+
+## L'essayer dans un navigateur
+
+Il faut Node 22 ou plus récent.
+
+```sh
+cd ui
+npm ci
+npm run build
+```
+
+Ouvre ensuite `app/src/main/assets/index.html` : c'est toute l'app, avec des exemples gardés dans ton navigateur.
+
+## L'installer sur une tablette
+
+Il faut JDK 21 et le SDK Android.
+
+```sh
+(cd ui && npm ci)
+./gradlew assembleDebug
+adb install app/build/outputs/apk/debug/app-debug.apk
+```
+
+Cette version debug sert à essayer : elle s'installe comme une app à part. **Pour t'en servir tous les jours, construis une version signée** : voir [Building a release](docs/BUILDING.md) (en anglais).
+
+| Appareil | État |
+|---|---|
+| Viwoods AiPaper 10,65″, Android 13 | Utilisé tous les jours, avec l'encre rapide |
+| Autres tablettes Android 10 ou plus (ARM 64 bits) | Devrait marcher avec l'encre ordinaire. Pas essayé : dis-nous |
+
+## La suite
+
+- [Héberger la synchro](docs/SELF-HOSTING.md) (en anglais)
+- [Contribuer](CONTRIBUTING.md) (en anglais), [architecture](docs/ARCHITECTURE.md) et [format des données](docs/DATA-MODEL.md) (en français)
+
+## Licence
+
+[Apache 2.0](LICENSE). Les polices sont sous SIL Open Font License. La lecture de l'écriture utilise Google ML Kit, qui n'est pas open source : voir [NOTICE](NOTICE).
+
+Minnis est un projet indépendant, sans lien avec Viwoods.

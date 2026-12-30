@@ -1,0 +1,24 @@
+# Minnis server + automatic HTTPS (Caddy). See docs/SELF-HOSTING.md
+services:
+  app:
+    build: .
+    image: minnis:latest
+    restart: unless-stopped
+    environment:
+      FOLIO_CODE_HASH: ${FOLIO_CODE_HASH:?run the command in docs/SELF-HOSTING.md first}
+    volumes: ["data:/data", "./maj:/maj:ro"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=64m"]
+    mem_limit: 256m
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    command: caddy reverse-proxy --from ${MINNIS_DOMAIN:?set your domain in .env} --to app:8080
+    ports: ["${HTTP_PORT:-80}:80", "${HTTPS_PORT:-443}:443"]
+    volumes: ["caddy:/data"]
+volumes:
+  data:
+  caddy:

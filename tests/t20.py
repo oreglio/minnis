@@ -1,0 +1,12 @@
+import sys,json
+from playwright.sync_api import sync_playwright as P
+with P() as p:
+    g=p.chromium.launch(channel='chrome').new_context(viewport={'width':1240,'height':1000}).new_page(); g.set_default_timeout(4000); err=[]; g.on('pageerror',lambda e:err.append(str(e))); g.goto(sys.argv[1]); g.wait_for_timeout(600)
+    ok=lambda n,v:print('OK ' if v else 'ECHEC',n); st=lambda:json.loads(g.evaluate("localStorage.getItem('folio-maquette-1')")); it=lambda i:next(x for x in st()['items'] if x['id']==i)
+    def nav(*a): g.evaluate("a=>{const b=document.createElement('button');b.dataset.a='go|'+a.join('|');document.body.append(b);b.click();b.remove()}",list(a))
+    g.evaluate("()=>{const k='folio-maquette-1',s=JSON.parse(localStorage.getItem(k));for(const i of s.items)if([1,2].includes(i.id)){i.due=null;i.w=i.first='2026-12-28'}for(const i of s.items)if(i.id==7){i.due=null;i.w='2026-12-21'}localStorage.setItem(k,JSON.stringify(s))}"); g.reload(); g.wait_for_timeout(300); nav('week','2026-12-28'); g.locator('#dev').screenshot(path='e1.png'); g.click('.tabs >> text=Déplacer'); ids=g.locator('.row[data-pk^="i|"]').evaluate_all("l=>l.map(e=>+e.dataset.pk.split('|')[2])"); n=len(ids); ok(f'semaine : {n} lignes',n>=2)
+    for _ in ids: g.locator('.row[data-pk^="i|"]').nth(_ and ids.index(_)).locator('.ik').click()
+    g.locator('#dev').screenshot(path='e2.png'); ok('sept jours encadres',g.locator('.col .dst').count()==7 and g.locator('#rw .dst').count()>5); g.click('#rw >> text=S01'); ok('tout part en S01',all(it(i)['w']=='2027-01-04' for i in ids)); done=[i for i in ids if it(i).get('done')]; ok(f'elles quittent la semaine, sauf {len(done)} deja faite',g.locator('.row[data-pk^="i|"]').count()==len(done)==0); g.click('.mb >> text=Annuler'); ok('annuler',g.locator('.row[data-pk^="i|"]').count()==n)
+    g.locator('.row[data-pk^="i|"] .ik').first.click(); g.click('#rw >> text=S53'); ok('S53 = la semaine, sans jour',it(ids[0])['w']=='2026-12-28' and it(ids[0])['due'] is None); g.click('.mb >> text=Terminé'); nav('week','2027-01-04')
+    for v,x in ((('home',''),1),(('all',''),1),(('bl','B02'),1),(('meet','m1'),1),(('notes',''),0),(('find',''),0),(('cfg',''),0),(('note','m1~1'),0)): nav(*v); ok(f'{v[0]} : Déplacer {"present" if x else "absent"}',g.locator('.tabs >> text=Déplacer').count()==x)
+    nav('home',''); g.locator('#dev').screenshot(path='e3.png'); nav('meet','m1'); g.locator('#dev').screenshot(path='e4.png'); print('erreurs',err)

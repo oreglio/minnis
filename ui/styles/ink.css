@@ -1,0 +1,15 @@
+.ink {
+  fill: none;
+  stroke: #1f1f1f;
+  stroke-width: var(--pw, 1.25);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ink.b {
+  stroke-width: calc(var(--pw, 1.25) * 2.2px);
+}
+.hw {
+  font-family: var(--tf, Caveat), Caveat, cursive;
+  font-weight: 500;
+  fill: #1f1f1f;
+}

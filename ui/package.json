@@ -1,0 +1,25 @@
+{
+  "name": "folio-ui",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@babel/parser": "^8.1.9",
+    "@babel/traverse": "^8.1.8",
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "test": "node --import ./test/browser.js --test \"test/*.test.js\"",
+    "lint": "eslint . && prettier --check src styles test \"*.{js,mjs,json}\"",
+    "format": "prettier --write src styles test \"*.{js,mjs,json}\"",
+    "check": "npm run lint && npm test && npm run build"
+  }
+}

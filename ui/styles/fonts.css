@@ -1,0 +1,420 @@
+@font-face {
+  font-family: Manrope;
+  font-weight: 400 600;
+  src: url(../fonts/manrope.woff2);
+}
+@font-face {
+  font-family: F-outfit;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 101%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/outfit.woff2);
+}
+@font-face {
+  font-family: F-playwrite;
+  font-weight: 100 700;
+  font-display: swap;
+  size-adjust: 80%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/playwrite.woff2);
+}
+@font-face {
+  font-family: F-average;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 106%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/average.woff2);
+}
+@font-face {
+  font-family: F-alata;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 100%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/alata.woff2);
+}
+@font-face {
+  font-family: F-actor;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 106%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/actor.woff2);
+}
+@font-face {
+  font-family: F-carrois;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 94%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/carrois.woff2);
+}
+@font-face {
+  font-family: F-alegreya;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 102%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/alegreya.woff2);
+}
+@font-face {
+  font-family: F-momo;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 88%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/momo.woff2);
+}
+@font-face {
+  font-family: F-cal;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 102%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/cal.woff2);
+}
+@font-face {
+  font-family: F-atkinson;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 97%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/atkinson.woff2);
+}
+@font-face {
+  font-family: F-literata;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 92%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/literata.woff2);
+}
+@font-face {
+  font-family: F-plexmono;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 76%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/plexmono.woff2);
+}
+@font-face {
+  font-family: F-alegreya;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 102%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/alegreya-gras.woff2);
+}
+@font-face {
+  font-family: F-plexmono;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 76%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/plexmono-gras.woff2);
+}
+@font-face {
+  font-family: F-schibsted;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 99%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/schibsted.woff2);
+}
+@font-face {
+  font-family: F-inter;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 93%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/inter.woff2);
+}
+@font-face {
+  font-family: F-barlow;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 106%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/barlow.woff2);
+}
+@font-face {
+  font-family: F-barlow;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 106%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/barlow-gras.woff2);
+}
+@font-face {
+  font-family: F-plexcond;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 102%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/plexcond.woff2);
+}
+@font-face {
+  font-family: F-plexcond;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 102%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/plexcond-gras.woff2);
+}
+@font-face {
+  font-family: C-manrope;
+  font-weight: 400 600;
+  font-display: swap;
+  size-adjust: 83%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/manrope.woff2);
+}
+@font-face {
+  font-family: C-outfit;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 78%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/outfit.woff2);
+}
+@font-face {
+  font-family: C-atkinson;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 76%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/atkinson.woff2);
+}
+@font-face {
+  font-family: C-average;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 80%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/average.woff2);
+}
+@font-face {
+  font-family: C-alata;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 81%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/alata.woff2);
+}
+@font-face {
+  font-family: C-actor;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 81%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/actor.woff2);
+}
+@font-face {
+  font-family: C-cal;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 85%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/cal.woff2);
+}
+@font-face {
+  font-family: C-momo;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 70%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/momo.woff2);
+}
+@font-face {
+  font-family: C-literata;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 71%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/literata.woff2);
+}
+@font-face {
+  font-family: C-plexmono;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 76%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/plexmono.woff2);
+}
+@font-face {
+  font-family: C-plexmono;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 76%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/plexmono-gras.woff2);
+}
+@font-face {
+  font-family: C-playwrite;
+  font-weight: 100 700;
+  font-display: swap;
+  size-adjust: 60%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/playwrite.woff2);
+}
+@font-face {
+  font-family: C-carrois;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 91%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/carrois.woff2);
+}
+@font-face {
+  font-family: C-alegreya;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 91%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/alegreya.woff2);
+}
+@font-face {
+  font-family: C-alegreya;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 91%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/alegreya-gras.woff2);
+}
+@font-face {
+  font-family: C-schibsted;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 80%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/schibsted.woff2);
+}
+@font-face {
+  font-family: C-inter;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 76%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/inter.woff2);
+}
+@font-face {
+  font-family: C-barlow;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 90%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/barlow.woff2);
+}
+@font-face {
+  font-family: C-barlow;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 90%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/barlow-gras.woff2);
+}
+@font-face {
+  font-family: C-plexcond;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 84%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/plexcond.woff2);
+}
+@font-face {
+  font-family: C-plexcond;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 84%;
+  ascent-override: 106%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  src: url(fonts/plexcond-gras.woff2);
+}
+@font-face {
+  font-family: Caveat;
+  font-weight: 500;
+  src: url(../fonts/caveat.woff2);
+}

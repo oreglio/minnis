@@ -1,0 +1,17 @@
+Minnis
+Copyright 2026 The Minnis authors
+
+The calls to the Viwoods fast ink layer (Enote.kt, FastInk.kt) follow the documentation and the
+method of ForestNote, Copyright 2026 jdkruzr, Apache License 2.0
+(https://github.com/jdkruzr/ForestNote).
+
+Fonts: SIL Open Font License 1.1. Copyright notices and full text in
+app/src/main/assets/fonts/LICENCES.txt
+
+QR codes: ZXing, Apache License 2.0 (https://github.com/zxing/zxing).
+
+Handwriting recognition: Google ML Kit Digital Ink Recognition. This library is NOT open source;
+it is downloaded at build time and subject to the ML Kit terms
+(https://developers.google.com/ml-kit/terms).
+
+Minnis is an independent project. It is not affiliated with or endorsed by Viwoods.

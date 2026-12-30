@@ -1,0 +1,74 @@
+.row.ml {
+  white-space: nowrap;
+  grid-template-columns: calc(76 * var(--u)) calc(34 * var(--u)) minmax(0, 1fr) auto;
+}
+.row.all {
+  grid-template-columns: calc(20 * var(--u)) minmax(0, 1fr) auto;
+}
+.dot {
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+  border-radius: 50%;
+  border: 1px solid #9a9a9a;
+  margin: 0 calc(3 * var(--u)) 0 calc(4 * var(--u));
+}
+:is(.sel, .pk) .dot {
+  border: calc(3.5 * var(--u)) solid #1f1f1f;
+}
+.gh {
+  height: calc(var(--rh) * var(--u));
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: calc(3 * var(--u));
+  font-weight: 600;
+  font-size: calc(9.5 * var(--u));
+}
+.gh button {
+  margin-left: auto;
+  margin-bottom: calc(-3 * var(--u));
+  padding: calc(9 * var(--u)) calc(4 * var(--u)) calc(3 * var(--u)) calc(24 * var(--u));
+  font-weight: 600;
+  font-size: calc(9 * var(--u));
+}
+.gh small {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: calc(8.5 * var(--u));
+}
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(6 * var(--u));
+  height: calc(54 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(6 * var(--u));
+}
+.bar .ct {
+  align-self: center;
+  margin-right: calc(6 * var(--u));
+  font-size: calc(9 * var(--u));
+}
+.pgn {
+  position: absolute;
+  right: 0;
+  top: calc(4 * var(--u));
+  align-items: center;
+}
+.pgn .p {
+  width: calc(28 * var(--u));
+}
+.nic {
+  width: calc(9 * var(--u));
+  height: calc(10.5 * var(--u));
+  fill: none;
+  stroke: #b0b0b0;
+  stroke-width: 1.1;
+  flex: none;
+}
+.nic.on {
+  stroke: #1f1f1f;
+  stroke-width: 1.3;
+}
