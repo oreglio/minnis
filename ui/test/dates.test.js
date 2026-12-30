@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addDays, addMonths, isRealDate, mondayOf, periodEnd, shiftTime } from '../src/lib/dates.js';
-import { shortDate, weekLabel } from '../src/state/date-labels.js';
+import { shortDate, weekLabel, weekYear } from '../src/state/date-labels.js';
 import { setLanguage } from '../src/i18n/language.js';
 import { newNotebook } from './state.js';
 
@@ -47,4 +47,24 @@ test('five minutes earlier or later crosses the hour, but not the day', () => {
   assert.equal(shiftTime('09:07', 5), '09:12');
   assert.equal(shiftTime('00:00', -5), '00:00');
   assert.equal(shiftTime('23:55', 5), '23:55');
+});
+
+test('week numbers: ISO, or the week of January 1 is always number 1', () => {
+  const state = newNotebook();
+  // Monday, ISO number, number when January 1 is in week 1, then the year of each
+  const weeks = [
+    ['2026-12-28', 'S53', 'S01', 2026, 2027],
+    ['2026-12-21', 'S52', 'S52', 2026, 2026],
+    ['2027-01-04', 'S01', 'S02', 2027, 2027],
+    ['2025-12-29', 'S01', 'S01', 2026, 2026],
+    ['2027-12-27', 'S52', 'S01', 2027, 2028],
+    ['2024-01-01', 'S01', 'S01', 2024, 2024],
+  ];
+  for (const [monday, iso, first, isoYear, firstYear] of weeks)
+    for (const day of [monday, addDays(monday, 6)]) {
+      state.wn = '';
+      assert.deepEqual([weekLabel(day), weekYear(day)], [iso, isoYear], day);
+      state.wn = 'jan1';
+      assert.deepEqual([weekLabel(day), weekYear(day)], [first, firstYear], day);
+    }
 });

@@ -186,7 +186,11 @@ export const paintPage = () => {
   if (!('rw' in session.railScroll)) {
     const j = ws.findIndex(m => m >= mondayOf(state.today)),
       i = j < 0 ? ws.length - 1 : j;
-    rw.scrollTop = rw.children[i].offsetTop - rw.children[0].offsetTop;
+    const place = () => (rw.scrollTop = rw.children[i].offsetTop - rw.children[0].offsetTop);
+    place();
+    // On the very first start the page is drawn before it has its width: again once it does
+    const width = innerWidth;
+    addEventListener('resize', () => innerWidth != width && rw.isConnected && place(), { once: true });
   }
   session.justAdded = 0;
   save();

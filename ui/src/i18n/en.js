@@ -335,6 +335,8 @@ export const EN_PHRASES = {
   'Nouveau carnet, mêmes projets': 'New notebook, same projects',
   'Nouveau projet': 'New project',
   'Nouvelle liste': 'New list',
+  'Semaine 1 : ISO': 'Week 1: ISO',
+  'Semaine 1 : 1er janvier': 'Week 1: January 1',
   'Nouvelle tâche': 'New task',
   'Sans projet': 'No project',
   Ouvert: 'Open',

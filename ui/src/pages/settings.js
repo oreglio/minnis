@@ -77,7 +77,9 @@ export const settingsPages = {
           (native
             ? L(
                 'Encre',
-                renderPill('Encre rapide', 'nfast|1', f) + renderPill('Encre standard', 'nfast|', !f),
+                renderPill('Encre rapide', 'nfast|1', f) +
+                  renderPill('Encre standard', 'nfast|', !f) +
+                  renderPill('Nettoyer l’écran', 'nclean', 0, 'end'),
               )
             : '') +
           L('Essai', renderZone('cfg', native ? 30 : 80)),
@@ -112,7 +114,12 @@ export const settingsPages = {
                 '<span>Police :</span>&nbsp;<span class="raw">' + fontName(currentFont()) + '</span>&nbsp;›',
                 goTo('pol', ''),
               ) +
-              (native ? renderPill('Nettoyer l’écran', 'nclean', 0, 'end') : ''),
+              renderPill(
+                state.wn == 'jan1' ? 'Semaine 1 : 1er janvier' : 'Semaine 1 : ISO',
+                'cfg|wn|' + (state.wn == 'jan1' ? '' : 'jan1'),
+                0,
+                'end',
+              ),
           ),
       ) +
       renderNotebookDates(

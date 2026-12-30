@@ -1,7 +1,7 @@
 import { dayNames, monthNames } from '../i18n/language.js';
 import { fullPageLink, renderZone } from '../ink/zones.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
-import { shortDay, weekLabel } from '../state/date-labels.js';
+import { shortDay, weekLabel, weekYear } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
 import { openPlaceTasks, sortTasks, tasksOfDay, tasksOfWeek } from '../tasks/queries.js';
@@ -26,7 +26,7 @@ export const weekPages = {
         });
     return (
       renderHeader(
-        `${weekLabel(m)} / ${parseDate(addDays(m, 3)).getFullYear()} / TÂCHES`,
+        `${weekLabel(m)} / ${weekYear(m)} / TÂCHES`,
         'Ma semaine',
         session.message
           ? session.message + ' &nbsp;<button data-a="undo"><b>Annuler</b></button>'
@@ -62,7 +62,7 @@ export const weekPages = {
       z = (l, x) => renderPaged(l, 5, i => renderTaskRow(i)) || `<div class="empty">${x}</div>`;
     return (
       renderHeader(
-        `${weekLabel(m)} / ${parseDate(addDays(m, 3)).getFullYear()} / BILAN`,
+        `${weekLabel(m)} / ${weekYear(m)} / BILAN`,
         'Mon bilan',
         `${shortDay(m)} au ${shortDay(e)} ${monthNames[parseDate(e).getMonth()]}`,
         weekTabs(m, 'rev'),

@@ -2,6 +2,11 @@
 // (npm run changelog). The first one must be the version in app/build.gradle.kts.
 export const versions = [
   {
+    v: '0.41',
+    fr: ['Réglages : numéros de semaine ISO, ou 1er janvier en semaine 1'],
+    en: ['Settings: ISO week numbers, or January 1 in week 1'],
+  },
+  {
     v: '0.40',
     fr: ['Au premier lancement, l’app prend la langue de la tablette'],
     en: ['On first start, the app uses the language of the tablet'],
