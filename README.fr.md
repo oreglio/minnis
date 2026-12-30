@@ -12,6 +12,8 @@
 
 Tu écris au stylet, comme sur du papier. Minnis fait ce que le papier ne sait pas faire : une ligne écrite une fois se retrouve partout où elle doit être, et ce qui n'est pas fini aujourd'hui t'attend demain.
 
+**[Voir la vidéo d’une minute](https://oreglio.github.io/minnis/#film)** (en anglais, sous-titrée)
+
 **Développé avec l’IA, et fait pour être forké.** Ouvre-le avec ton propre agent de code et fais-en ton carnet : [comment faire](#fais-en-ta-version-avec-tes-agents).
 
 - **Jour, semaine, calendrier.** Tâches, réunions, décisions et notes, de ta main.

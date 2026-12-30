@@ -48,6 +48,12 @@ figure{margin:0}
 @keyframes refresh{0%{background:#1f1f1f}50%{background:#fff}}
 figcaption{margin-top:32px;font-size:18px;color:var(--soft);max-width:25em}
 figcaption b{display:block;color:var(--ink);font-size:27px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
+/* la vidéo */
+.film .lead{color:#d0d0cc}
+.play{position:relative;margin-top:clamp(36px,5vw,64px)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#e7e8e6;scroll-margin-top:min(200px,20vh)}
+.play button{position:absolute;left:5.6%;bottom:9%;min-height:0;width:clamp(48px,8vw,96px);height:clamp(48px,8vw,96px);border-radius:50%;background:#1c1c1c;color:#fff;justify-content:center;outline-color:#1c1c1c}
+.play button svg{width:46%;fill:currentColor}
 /* les parties : un bénéfice, un vrai écran, un geste */
 .band{padding-block:clamp(100px,14vw,210px)}
 .key{display:inline-block;border:1.5px solid var(--ink);border-radius:9px;background:#fff;color:var(--ink);font-size:.82em;font-weight:600;line-height:1;padding:.32em .5em;margin-inline:.08em;vertical-align:.06em}
@@ -106,6 +112,9 @@ footer{background:#1c1c1c;color:#b5b5b1;padding-block:0 40px;font-size:15px}
 <div class="under" data-mine="0"><span><span lang="fr">Essaie : écris une tâche sur la ligne, et regarde où elle va.</span><span lang="en">Try it: write a task on the line, and watch where it goes.</span></span><button id="clear" type="button"><span lang="fr">Effacer</span><span lang="en">Clear</span></button></div>
 </section>
 <section class="pages" id="pages"></section>
+<section class="band black film"><h2><span lang="fr">Une journée avec Minnis.</span><span lang="en">One day with Minnis.</span></h2>
+<p class="lead"><span lang="fr">Du backlog à la semaine, puis à la journée. Une minute, en anglais sous‑titré.</span><span lang="en">From backlog to week to day, in one minute.</span></p>
+<div class="play"><video id="film" controls playsinline preload="none" poster="video.webp" width="1920" height="1080" aria-label="One day with Minnis"><source src="minnis.mp4" type="video/mp4"><track kind="subtitles" src="minnis-fr.vtt" srclang="fr" label="Français"></video><button type="button" aria-label="Lire la vidéo / Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></section>
 <section class="band white">
 <div class="split"><div class="say"><h2><span lang="fr">Ton écriture devient du texte.</span><span lang="en">Your handwriting becomes text.</span></h2>
 <p><span lang="fr">Un appui sur <span class="key">Aa</span> et la page est au propre. Un autre, et ton écriture revient : elle est toujours gardée.</span><span lang="en">One tap on <span class="key">Aa</span> and the page is typed up. Another, and your handwriting is back: it is always kept.</span></p>
@@ -196,7 +205,8 @@ pad.addEventListener('pointermove',e=>{if(!cur)return;for(const q of e.getCoales
 const up=()=>{if(!cur)return;cur=null;clearTimeout(timer);timer=setTimeout(()=>spread(true),650)};
 pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up);
 $('#clear').onclick=()=>{clearTimeout(timer);sample()};
-const say=l=>{document.documentElement.lang=l;document.title=l=='fr'?'Minnis, le carnet qui n’oublie rien':'Minnis, the notebook that never forgets';strokes.length?spread():sample()};
+const say=l=>{document.documentElement.lang=l;$('#film').textTracks[0].mode=l=='fr'?'showing':'disabled';document.title=l=='fr'?'Minnis, le carnet qui n’oublie rien':'Minnis, the notebook that never forgets';strokes.length?spread():sample()};
+const film=$('#film');film.nextElementSibling.onclick=()=>film.play();film.controls=false;film.onclick=()=>film.controls||film.play();film.addEventListener('play',()=>{film.controls=true;film.nextElementSibling.remove()},{once:true});
 $('#lang').onclick=()=>{const l=document.documentElement.lang=='fr'?'en':'fr';try{localStorage.lang=l}catch{}say(l)};
 let l;try{l=localStorage.lang}catch{}
 say(l=='fr'?'fr':'en');

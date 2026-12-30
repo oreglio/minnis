@@ -12,6 +12,8 @@
 
 You write with the pen, as on paper. Minnis does what paper cannot: a line written once shows up everywhere it belongs, and what you did not finish today is waiting tomorrow.
 
+**[Watch the one-minute video](https://oreglio.github.io/minnis/#film)**
+
 **AI-driven, and made to be forked.** Open it with your own coding agent and turn it into your planner: [how it works](#fork-it-with-your-agents).
 
 - **Day, week, calendar.** Tasks, meetings, decisions and notes, in your own handwriting.
