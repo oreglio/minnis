@@ -6,14 +6,17 @@ import {
   habitsBetween,
   habitsForGrid,
   hasHabitTab,
+  isPausedBy,
   nextHabitLabel,
 } from '../habits/habits.js';
 import {
   habitBox,
   habitCell,
   habitMonth,
+  habitPauseNote,
   habitSchedule,
   habitStatsRow,
+  habitWeek,
   habitWeekHead,
 } from '../habits/view.js';
 import { addTranslations, dayNames, longDayNames, monthNames, translateTree } from '../i18n/language.js';
@@ -128,6 +131,9 @@ export function connectRemote() {
       hCell: habitCell,
       hMonth: habitMonth,
       hHead: habitWeekHead,
+      hWeek: habitWeek,
+      hPause: habitPauseNote,
+      hPaused: isPausedBy,
       hSum: habitTotals,
       hStats: habitStatsRow,
       hPlan: habitSchedule,

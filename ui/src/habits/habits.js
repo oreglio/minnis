@@ -8,8 +8,20 @@ import { state } from '../state/store.js';
 export const hasHabitTab = () => !!state.hbv && !!(remote ? remote.htab() : state.hbt);
 // Habitudes : un carnet les garde dans hab, chacune avec ses jours (days, 0 = dimanche), son début, sa fin, et la liste des jours cochés (log).
 // Rien n'est copié ni reporté : un jour passé sans la faire reste une case vide.
+// Pauses : h.off = [[premier jour, dernier jour]], le dernier vide tant qu’elle dure.
+// Aucun jour n’y est attendu : la série reprend où elle en était, et les chiffres n’en souffrent pas.
+export const isPausedOn = (h, d) => !!h.off?.some(([a, b]) => d >= a && (!b || d <= b));
+export const pausedSince = h => h.off?.find(([, b]) => !b)?.[0] || '';
+// Une habitude déjà faite aujourd’hui garde sa journée : la pause commence demain
+export const togglePause = h => {
+  const T = state.today,
+    since = pausedSince(h),
+    closed = (h.off || []).filter(([, b]) => b);
+  if (!since) return [...closed, [h.log[T] ? addDays(T, 1) : T, null]];
+  return since < T ? [...closed, [since, addDays(T, -1)]] : closed;
+};
 export const isHabitDay = (h, d) =>
-  d >= h.from && (!h.to || d <= h.to) && h.days.includes(parseDate(d).getDay());
+  d >= h.from && (!h.to || d <= h.to) && h.days.includes(parseDate(d).getDay()) && !isPausedOn(h, d);
 export const habitsBetween = (a, b = a) =>
   Object.values(state.hab || {})
     .filter(h => {
@@ -41,12 +53,14 @@ export const editHabit = (id, o) => {
     },
   };
 };
+// Encore en pause à la fin de la période montrée : elle passe tout en bas. Avant sa pause, elle garde sa place.
+export const isPausedBy = (h, end) => !!pausedSince(h) && pausedSince(h) <= end;
 // Dans la grille, une habitude pas finie reste visible même sans jour prévu sur la période : sinon elle disparaît dès qu'on règle « lundi » un mardi.
 export const habitsForGrid = (a, b) => {
   const l = new Set(habitsBetween(a, b).map(h => h.id));
   return Object.values(state.hab || {})
-    .filter(h => l.has(h.id) || (b >= state.today && (!h.to || h.to >= a)))
-    .sort((x, y) => x.id.slice(1) - y.id.slice(1));
+    .filter(h => l.has(h.id) || (b >= state.today && (!h.to || h.to >= a)) || isPausedOn(h, a))
+    .sort((x, y) => isPausedBy(x, b) - isPausedBy(y, b) || x.id.slice(1) - y.id.slice(1));
 };
 export const nextHabitDay = h => {
   for (

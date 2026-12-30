@@ -5,9 +5,13 @@ import {
   habitStats,
   habitStreak,
   habitTotals,
+  habitsForGrid,
   isHabitDay,
+  pausedSince,
   setHabitDay,
+  togglePause,
 } from '../src/habits/habits.js';
+import { state } from '../src/state/store.js';
 import { TODAY, newNotebook } from './state.js';
 
 const habit = fields => ({
@@ -71,4 +75,36 @@ test('les mois montrés ne remontent pas avant le début, ni après aujourd’hu
     before: '2026-11-01',
     after: '',
   });
+});
+
+test('en pause, rien n’est attendu et la série reprend où elle en était', () => {
+  newNotebook();
+  const log = { '2026-12-24': 1, '2026-12-25': 1, '2026-12-28': 1 },
+    paused = habit({ log, off: [['2026-12-29', null]] });
+  assert.equal(pausedSince(paused), '2026-12-29');
+  assert.ok(!isHabitDay(paused, TODAY));
+  assert.equal(habitStreak(paused), 3);
+  const back = habit({ log: { ...log, [TODAY]: 1 }, off: [['2026-12-29', '2026-12-29']] });
+  assert.ok(isHabitDay(back, TODAY));
+  assert.equal(habitStreak(back), 4);
+  assert.deepEqual(habitTotals(back, '2026-12-28', '2026-12-30'), [2, 2]);
+});
+
+test('mettre en pause puis reprendre : aujourd’hui déjà fait compte, une pause annulée ne laisse rien', () => {
+  newNotebook();
+  assert.deepEqual(togglePause(habit()), [[TODAY, null]]);
+  assert.deepEqual(togglePause(habit({ log: { [TODAY]: 1 } })), [['2026-12-31', null]]);
+  assert.deepEqual(togglePause(habit({ off: [[TODAY, null]] })), []);
+  assert.deepEqual(togglePause(habit({ off: [['2026-12-20', null]] })), [['2026-12-20', '2026-12-29']]);
+});
+
+test('en pause, elle passe en bas à partir de sa pause, pas dans les semaines d’avant', () => {
+  newNotebook();
+  state.hab = {
+    h1: habit({ off: [['2026-12-28', null]] }),
+    h2: habit({ id: 'h2' }),
+  };
+  const ids = (a, b) => habitsForGrid(a, b).map(h => h.id);
+  assert.deepEqual(ids('2026-12-28', '2027-01-03'), ['h2', 'h1']);
+  assert.deepEqual(ids('2026-12-21', '2026-12-27'), ['h1', 'h2']);
 });

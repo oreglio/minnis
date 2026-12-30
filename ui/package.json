@@ -16,6 +16,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
+    "changelog": "node changelog.mjs",
     "watch": "node build.mjs --watch",
     "test": "node --import ./test/browser.js --test \"test/*.test.js\"",
     "lint": "eslint . && prettier --check src styles test \"*.{js,mjs,json}\"",

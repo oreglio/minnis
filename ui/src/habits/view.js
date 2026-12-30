@@ -1,7 +1,16 @@
-import { habitStats, habitsOfDay, isHabitDay, visibleHabits } from './habits.js';
+import {
+  habitStats,
+  habitsOfDay,
+  isHabitDay,
+  isPausedBy,
+  isPausedOn,
+  pausedSince,
+  visibleHabits,
+} from './habits.js';
 import { dayNames } from '../i18n/language.js';
 import { renderInk } from '../ink/strokes.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
+import { remote } from '../platform/env.js';
 import { longDate, shortDate, shortDay } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
@@ -21,11 +30,33 @@ export const habitCell = (h, d, num, fixed) => {
     jn = on && h.log[y] && parseDate(d).getDay() != 1 && (!num || y.slice(0, 7) == d.slice(0, 7)),
     c = `${num ? 'hbm' : 'hbc'} ${on ? 'on' : ''} ${jn ? 'jn' : ''} ${d == state.today ? 'now' : ''} ${state.hbf == 'c' ? 'hbq' : ''}`,
     x = num ? '' : '<b></b>';
-  if (!on && !isHabitDay(h, d)) return `<i class="${c} hbx">${x}</i>`;
+  if (!on && !isHabitDay(h, d)) return `<i class="${c} hbx ${isPausedOn(h, d) ? 'hbz' : ''}">${x}</i>`;
   if (fixed && d <= state.today) return `<span class="${c}">${x}</span>`;
   return d > state.today
     ? `<span class="${c} hbf">${x}</span>`
     : `<button class="${c}" data-a="hck|${h.id}|${d}" role="checkbox" aria-checked="${on}" aria-label="${shortDay(d)}">${x}</button>`;
+};
+const pauseIcon =
+  '<svg class="pzi" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6"/><path d="M7.8 6.8v6.4M12.2 6.8v6.4"/></svg>';
+// Les sept jours d’une habitude. En pause, les jours restants deviennent une seule bande
+export const habitWeek = (h, f) => {
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(f, i));
+  if (!isPausedBy(h, days[6])) return days.map(d => habitCell(h, d)).join('');
+  const since = pausedSince(h),
+    n = days.filter(d => d >= since).length;
+  return (
+    days
+      .slice(0, 7 - n)
+      .map(d => habitCell(h, d))
+      .join('') +
+    `<button class="hpz" style="grid-column:span ${n}" data-a="hbe|${h.id}" aria-label="En pause">${pauseIcon}${n > 2 ? '<b>En pause</b>' : ''}${n > 5 ? `<span>depuis le ${shortDate(since)}</span>` : ''}</button>`
+  );
+};
+export const habitPauseNote = h => {
+  const since = pausedSince(h);
+  return since
+    ? `<div class="hpn">${pauseIcon}<p><b>En pause</b> <span>${since > state.today ? 'à partir du' : 'depuis le'} ${longDate(since)}</span><small>Rien n’est attendu, ta série est gardée.</small></p>${remote ? '' : renderPill('Reprendre', 'hpz|' + h.id, 1)}</div>`
+    : '';
 };
 export const habitWeekHead = f =>
   [0, 1, 2, 3, 4, 5, 6]

@@ -4,17 +4,21 @@ import {
   habitsBetween,
   habitsForGrid,
   hasHabitTab,
+  isPausedBy,
+  isPausedOn,
   nextHabitDay,
   nextHabitLabel,
   nextMonth,
+  pausedSince,
 } from '../habits/habits.js';
 import {
-  habitCell,
   habitMonth,
   habitNameButton,
+  habitPauseNote,
   habitSchedule,
   habitSettings,
   habitStatsRow,
+  habitWeek,
   habitWeekHead,
 } from '../habits/view.js';
 import { monthNames } from '../i18n/language.js';
@@ -51,14 +55,14 @@ export const habitsPages = {
         : isBeingRead(h)
           ? '<div class="orig">Lecture…</div>'
           : ''
-    }${remote ? `<div class="empty">${habitSchedule(h)}</div>` : ''}${habitStatsRow(h)}<h3 class="air">Jour par jour <span class="mo2 hmv">${before ? `<button class="more" data-a="hbmo|${id}|${before}" aria-label="Mois précédent">‹</button>` : ''}${after ? `<button class="more" data-a="hbmo|${id}|${after}" aria-label="Mois suivant">›</button>` : ''}</span></h3><div class="hbs">${months
+    }${remote ? `<div class="empty">${habitSchedule(h)}</div>` : ''}${habitPauseNote(h)}${habitStatsRow(h)}<h3 class="air">Jour par jour <span class="mo2 hmv">${before ? `<button class="more" data-a="hbmo|${id}|${before}" aria-label="Mois précédent">‹</button>` : ''}${after ? `<button class="more" data-a="hbmo|${id}|${after}" aria-label="Mois suivant">›</button>` : ''}</span></h3><div class="hbs">${months
       .map(m => {
         const [x, t] = habitTotals(h, m, addDays(nextMonth(m), -1));
         return `<section><div class="hmt"><b>${monthTitle(m)}</b><span>${t ? x + ' / ' + t : ''}</span></div>${habitMonth(h, m, !!remote)}</section>`;
       })
       .join(
         '',
-      )}</div>${remote ? '' : `<h3 class="air">Réglages</h3>${habitSettings(h)}<div class="ps hfin">${activeNotebooks().length > 1 ? renderPill('Autre carnet ▾', 'hbto|' + id) : ''}${renderPill('Supprimer', 'hbdel|' + id)}</div>`}`;
+      )}</div>${remote ? '' : `<h3 class="air">Réglages</h3>${habitSettings(h)}<div class="ps hfin">${pausedSince(h) ? '' : renderPill('Mettre en pause', 'hpz|' + id)}${activeNotebooks().length > 1 ? renderPill('Autre carnet ▾', 'hbto|' + id) : ''}${renderPill('Supprimer', 'hbdel|' + id)}</div>`}`;
   },
   hab(a) {
     const T = state.today,
@@ -69,14 +73,16 @@ export const habitsPages = {
       ed = !remote && !currentNotebook().arch,
       can = !currentNotebook().arch && !session.habitSelection,
       n = wk0 ? 10 : 6,
-      pg = Math.max(1, Math.ceil((l.length + (wk0 && can ? 1 : 0)) / n)),
+      // La ligne où écrire (null) reste sous les habitudes actives, au-dessus de celles en pause
+      active = l.filter(h => !isPausedBy(h, end)).length,
+      rows = wk0 && can ? [...l.slice(0, active), null, ...l.slice(active)] : l,
+      pg = Math.max(1, Math.ceil(rows.length / n)),
       p = Math.min(session.habitPage, pg - 1),
-      q = l.slice(p * n, p * n + n),
+      q = rows.slice(p * n, p * n + n),
       td = habitsBetween(T),
       dn = td.filter(h => h.log[T]).length,
       mv = k =>
         goTo('hab', wk0 ? 'w' + addDays(f, 7 * k) : 'm' + addDays(f, k > 0 ? 32 : -1).slice(0, 8) + '01');
-    const D7 = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(f, i));
     return (
       renderHeader(
         state.hbv && !hasHabitTab() ? '' : 'TOUT AU MÊME ENDROIT',
@@ -98,17 +104,20 @@ export const habitsPages = {
       (wk0
         ? `<div class="hwk ${session.habitSelection ? 'hsl' : ''}">${l.length ? `<div class="hbh7 hbr"><span></span>${habitWeekHead(f)}<span></span></div>` : ''}${q
             .map(h => {
-              const [x, t] = habitTotals(h, f, end);
-              return `<div class="hbr ${session.habitSelection?.has(h.id) ? 'sel' : ''}">${habitNameButton(h)}${renderInk(h, 18)}</button>${t ? D7.map(d => habitCell(h, d)).join('') + `<span>${x} / ${t}</span>` : `<span class="hnx">${nextHabitDay(h) ? `Prochaine fois <b>${shortDate(nextHabitDay(h))}</b>` : 'Aucun jour prévu'}</span>`}</div>`;
+              if (!h) return renderEmptyLine('h', '', '');
+              const [x, t] = habitTotals(h, f, end),
+                paused = isPausedBy(h, end);
+              return `<div class="hbr ${paused ? 'hpd' : ''} ${session.habitSelection?.has(h.id) ? 'sel' : ''}">${habitNameButton(h)}${renderInk(h, 18)}</button>${t || paused || isPausedOn(h, f) ? habitWeek(h, f) + `<span>${t ? x + ' / ' + t : ''}</span>` : `<span class="hnx">${nextHabitDay(h) ? `Prochaine fois <b>${shortDate(nextHabitDay(h))}</b>` : 'Aucun jour prévu'}</span>`}</div>`;
             })
             .join(
               '',
-            )}${can && p == pg - 1 ? renderEmptyLine('h', '', '') : ''}</div>${!l.length ? '<div class="empty">Écris une habitude sur la ligne, puis choisis ses jours.</div>' : ''}`
+            )}</div>${!l.length ? '<div class="empty">Écris une habitude sur la ligne, puis choisis ses jours.</div>' : ''}`
         : `<div class="hbs ${session.habitSelection ? 'hsl' : ''}">${
             q
               .map(h => {
                 const [x, t] = habitTotals(h, f, end);
-                return `<section class="${session.habitSelection?.has(h.id) ? 'sel' : ''}">${habitNameButton(h)}${renderInk(h, 15)}<span>${t ? x + ' / ' + t : nextHabitLabel(h)}</span></button>${habitMonth(h, f)}</section>`;
+                const paused = isPausedBy(h, end);
+                return `<section class="${paused ? 'hpd' : ''} ${session.habitSelection?.has(h.id) ? 'sel' : ''}">${habitNameButton(h)}${renderInk(h, 15)}<span>${paused ? 'En pause' : t ? x + ' / ' + t : nextHabitLabel(h)}</span></button>${habitMonth(h, f)}</section>`;
               })
               .join('') || '<div class="empty">Aucune habitude ce mois-ci.</div>'
           }</div>`) +

@@ -66,6 +66,8 @@ Minnis is AI-driven: the code, the tests and these docs are written by AI agents
 
 Fork it and make it yours. Open the repository with your own coding agent, tell it what you want your planner to do, and let it work. [AGENTS.md](AGENTS.md) tells it where things are, how to run the tests and which rules to keep. If you self-host, your version then reaches your tablet [over the air](docs/SELF-HOSTING.md#update-the-tablet-over-the-air).
 
+The history of versions is in the [changelog](CHANGELOG.md).
+
 ## License
 
 [Apache 2.0](LICENSE). Fonts are under the SIL Open Font License. Handwriting recognition uses Google ML Kit, which is not open source: see [NOTICE](NOTICE).

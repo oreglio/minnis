@@ -79,7 +79,7 @@ if True:
         for c in range(3): P[f'{b}/z/m1/{c}'] = long[c*100:c*100+100]
         P[f'{b}/z/i1/0'] = [trait(1), texte('note tapée', 2)]; P[f'{b}/z/P01/0'] = [trait(1), {'i': 2, 'p': [5, 900, 50, 905]}]; P[f'{b}/z/B01/0'] = [trait(1)]; P[f'{b}/z/rev{L}/0'] = [trait(1)]
         X = {'names': {'B01': {'t': 'À trier'}, 'B02': {'e': [trait(1)]}, 'P01': {'e': [trait(1)], 'tx': {'s': '8.0.24', 't': 'Site'}, 'tv': 1}, 'P02': {'t': 'Fini', 'arch': J(-10)}}, 'zt': {'m1': T, 'i1': T, 'P01': J(-2)}, 'ocr': {'x1': {'sig': '8.0.24,8.30.54', 't': 'acheter du pain', 'a': 'acheter du bain'}, 'zm1': {'sig': '8.1.25', 't': 'compte rendu'}},
-            'ln': {'d|' + T: 2}, 'zp': {'m1': 3}, 'ord': {'d|' + T: [9, 1, 2]}, 'hab': {'h90': {'id': 'h90', 'e': [trait(1)], 'days': [1, 2, 3, 4, 5], 'from': J(-30), 'to': None, 'log': {J(-1): 1, T: 1}}, 'h91': {'id': 'h91', 'e': [texte('Lire')], 'days': [0, 6], 'from': J(-60), 'to': J(-5), 'log': {}}}}
+            'ln': {'d|' + T: 2}, 'zp': {'m1': 3}, 'ord': {'d|' + T: [9, 1, 2]}, 'hab': {'h90': {'id': 'h90', 'e': [trait(1)], 'days': [1, 2, 3, 4, 5], 'from': J(-30), 'to': None, 'log': {J(-1): 1, T: 1}}, 'h91': {'id': 'h91', 'e': [texte('Lire')], 'days': [0, 6], 'from': J(-60), 'to': J(-5), 'log': {}, 'off': [[J(-50), J(-40)], [J(-20), None]]}}}
         for f, v in X.items(): P[f'{b}/x/{f}'] = v
     [carnet(b) for b in ('c1', 'c2', 'c3')]
     champs = re.findall(r"'(\w+)'", re.search(r'NOTEBOOK_FIELDS = \[(.*?)\]', open(__file__.rsplit('/', 1)[0] + '/../ui/src/state/schema.js').read())[1]); genre = {'items': '/i/', 'meets': '/m/', 'zones': '/z/'}

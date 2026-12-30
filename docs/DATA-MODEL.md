@@ -25,7 +25,7 @@ In memory, the open notebook sits directly in `state`; the others are in `state.
 | `zones` | Ink of the pages, by zone (`m1`: notes of meeting `m1`) |
 | `zt` | Last day each zone was written in |
 | `names` | Names of projects (`P01`…) and lists (`B01`…) |
-| `hab` | Habits |
+| `hab` | Habits. `off` lists the pauses, `[first day, last day]`, the last day empty while it lasts |
 | `ord` | Order chosen by hand |
 | `ocr` | Text read from the handwriting |
 | `ln` | Empty lines added or removed, by block |

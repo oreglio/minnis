@@ -32,7 +32,14 @@ const checks = {
     (field != 'names' || Object.values(v).every(isNamed)) &&
     (field != 'hab' ||
       Object.values(v).every(
-        h => isInk(h?.e) && isRealDate(h.from) && isDay(h.to) && Array.isArray(h.days) && isObject(h.log),
+        h =>
+          isInk(h?.e) &&
+          isRealDate(h.from) &&
+          isDay(h.to) &&
+          Array.isArray(h.days) &&
+          isObject(h.log) &&
+          (h.off == null ||
+            (Array.isArray(h.off) && h.off.every(p => Array.isArray(p) && isRealDate(p[0]) && isDay(p[1])))),
       )),
 };
 

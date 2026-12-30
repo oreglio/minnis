@@ -22,6 +22,7 @@ Minnis is a handwritten planner for e-ink tablets. Read [CONTRIBUTING.md](CONTRI
 
 ## Keep in mind
 
+- A new version starts with its line at the top of `ui/src/news/versions.js`, then `npm run changelog`.
 - A new kind of data must survive a backup and a restore: extend `tests/tablette7.py`.
 - `tests/tablette*.py` erase the app's data. Run them on an emulator, never on a real tablet.
 - An older phone page can talk to a newer tablet, and the other way round. Do not change the meaning of an existing request: add a new one.

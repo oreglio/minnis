@@ -1,5 +1,5 @@
 import { actions } from './registry.js';
-import { editHabit, setHabitDay } from '../habits/habits.js';
+import { editHabit, pausedSince, setHabitDay, togglePause } from '../habits/habits.js';
 import { remote } from '../platform/env.js';
 import { saveUndoPoint } from '../state/history.js';
 import { session } from '../state/session.js';
@@ -59,13 +59,14 @@ export const habitsActions = {
     to.ocr ??= {};
     for (const k of l) {
       const h = from[k],
+        { off: _, ...fresh } = h,
         // Un carnet dupliqué a les mêmes numéros : prendre celui-ci écraserait l’habitude qui y est déjà
         n = how == 'm' && !add2[k] ? k : 'h' + ++state.n;
       add2[n] =
         how == 'm'
           ? { ...h, id: n }
           : {
-              ...h,
+              ...fresh,
               id: n,
               log: {},
               from: h.from > state.today ? h.from : state.today,
@@ -113,6 +114,13 @@ export const habitsActions = {
     editHabit(id, {
       to: null,
     });
+  },
+  hpz(id) {
+    const h = state.hab[id];
+    if (!h) return;
+    saveUndoPoint();
+    editHabit(id, { off: togglePause(h) });
+    session.eraseNotice = { t: pausedSince(h) ? 'Habitude reprise' : 'Habitude en pause', u: 1 };
   },
   hbs() {
     session.habitSelection = session.habitSelection ? null : new Set();

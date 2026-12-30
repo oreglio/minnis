@@ -1,0 +1,145 @@
+// Les nouveautés, de la plus récente à la plus ancienne. La page « Nouveautés » et CHANGELOG.md viennent d’ici
+// (npm run changelog). La première doit être la version de app/build.gradle.kts.
+export const versions = [
+  {
+    v: '0.37',
+    fr: ['Mettre une habitude en pause : elle passe en bas de la grille, sa série est gardée'],
+    en: ['Pause a habit: it moves to the bottom of the grid and keeps its streak'],
+  },
+  {
+    v: '0.36',
+    fr: ['Les nouveautés de chaque version, depuis la fenêtre des mises à jour'],
+    en: ['What changed in each version, from the updates window'],
+  },
+  {
+    v: '0.35',
+    fr: [
+      'Une page par habitude : série, record, 30 derniers jours et historique',
+      'Noms d’habitudes entiers au téléphone',
+    ],
+    en: ['A page for each habit: streak, record, last 30 days and history', 'Full habit names on the phone'],
+  },
+  { v: '0.34', fr: ['Semaine plus aérée'], en: ['A roomier week'] },
+  {
+    v: '0.33',
+    fr: ['Note en Ultrafocus : la date et l’œil se choisissent, seul Garder enregistre'],
+    en: ['Ultrafocus note: pick the date and the eye, only Keep saves it'],
+  },
+  {
+    v: '0.32',
+    fr: ['Ultrafocus : garder une note et la ranger d’un seul appui'],
+    en: ['Ultrafocus: keep a note and file it with one tap'],
+  },
+  {
+    v: '0.31',
+    fr: [
+      'L’app s’appelle Minnis',
+      'Restauration plus sûre, avec retour en arrière',
+      'Alerte quand le stockage est plein',
+    ],
+    en: ['The app is now called Minnis', 'Safer restore, with a way back', 'A warning when storage is full'],
+  },
+  {
+    v: '0.30',
+    fr: ['« Aa » sur les noms de carnets', 'Nouvelle icône'],
+    en: ['“Aa” on notebook names', 'New icon'],
+  },
+  {
+    v: '0.29',
+    fr: ['La barre des semaines s’ouvre sur la semaine en cours'],
+    en: ['The week bar opens on the current week'],
+  },
+  {
+    v: '0.28',
+    fr: ['Bandeau noir pour les tâches reportées', '« Aa » sur les noms de listes et de projets'],
+    en: ['Black banner for overdue tasks', '“Aa” on list and project names'],
+  },
+  {
+    v: '0.27',
+    fr: ['Réécrire en « Aa » sans saut de page ni mots mélangés'],
+    en: ['Rewriting with “Aa” no longer jumps or mixes up words'],
+  },
+  {
+    v: '0.26',
+    fr: ['Corrigé : un trait gommé réapparaissait en réécrivant'],
+    en: ['Fixed: an erased stroke came back when rewriting'],
+  },
+  {
+    v: '0.25',
+    fr: ['« Aa » sur les habitudes', 'Habitudes faites masquées'],
+    en: ['“Aa” on habits', 'Done habits can be hidden'],
+  },
+  {
+    v: '0.24',
+    fr: ['Tâches faites masquées à l’accueil et sur le web'],
+    en: ['Done tasks hidden on the home page and on the web'],
+  },
+  {
+    v: '0.23',
+    fr: ['Une seule vue du jour, priorités encadrées'],
+    en: ['A single day view, with priorities in a frame'],
+  },
+  { v: '0.22', fr: ['Tâches faites masquées dans Tâches'], en: ['Done tasks hidden in Tasks'] },
+  { v: '0.21', fr: ['Masquer les tâches faites'], en: ['Hide done tasks'] },
+  {
+    v: '0.20',
+    fr: ['« Tout voir » : toutes les tâches du jour sur place'],
+    en: ['“See all”: every task of the day, in place'],
+  },
+  { v: '0.19', fr: ['« Ranger » et « Sans projet »'], en: ['“File” and “No project”'] },
+  {
+    v: '0.18',
+    fr: ['Changer l’ordre dans Ultrafocus', 'Habitudes sous une seule ligne de jours'],
+    en: ['Change the order in Ultrafocus', 'Habits under a single row of days'],
+  },
+  { v: '0.17', fr: ['Ultrafocus', 'Habitudes en perles'], en: ['Ultrafocus', 'Habits as beads'] },
+  { v: '0.16', fr: ['Focus sur Aujourd’hui'], en: ['Focus on Today'] },
+  {
+    v: '0.15',
+    fr: ['« Aa » : l’écriture passe seule en texte'],
+    en: ['“Aa”: handwriting turns into text by itself'],
+  },
+  {
+    v: '0.14',
+    fr: ['Quatre polices de plus, et tout en majuscules'],
+    en: ['Four more typefaces, and an all-caps option'],
+  },
+  { v: '0.13', fr: ['Priorité depuis le web'], en: ['Set a priority from the web'] },
+  {
+    v: '0.12',
+    fr: ['Choix des polices, une pour l’app et une pour les tâches', 'Tâche manuscrite affichée en texte'],
+    en: ['Choose typefaces, one for the app and one for tasks', 'Show a handwritten task as text'],
+  },
+  { v: '0.11', fr: ['Mises à jour depuis l’app'], en: ['Updates from within the app'] },
+  {
+    v: '0.10',
+    fr: ['Habitudes', 'Réunions répétées', 'Date et liste d’une tâche depuis le web'],
+    en: ['Habits', 'Repeating meetings', 'Change a task’s date and list from the web'],
+  },
+  {
+    v: '0.9',
+    fr: ['Synchro en direct', 'Historique des reports', 'Vue Réunions'],
+    en: ['Live sync', 'History of postponed tasks', 'Meetings view'],
+  },
+  {
+    v: '0.8',
+    fr: ['Cocher et ajouter depuis le web', 'Un accueil par carnet'],
+    en: ['Tick and add from the web', 'A home page for each notebook'],
+  },
+  {
+    v: '0.7',
+    fr: ['Carnets lisibles sur téléphone et ordinateur, chiffrés'],
+    en: ['Read your notebooks on a phone or computer, encrypted'],
+  },
+  {
+    v: '0.6',
+    fr: ['Anglais ou français', 'Toutes les listes et tous les projets', 'Archives'],
+    en: ['English or French', 'All lists and all projects', 'Archives'],
+  },
+  {
+    v: '0.5',
+    fr: ['Backlog', 'Priorités encadrées en haut du jour'],
+    en: ['Backlog', 'Priorities in a frame at the top of the day'],
+  },
+  { v: '0.4', fr: ['Stylo gras et lasso'], en: ['Bold pen and lasso'] },
+];

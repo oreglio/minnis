@@ -63,6 +63,8 @@ Fais un fork et adapte-le. Ouvre le dépôt avec ton propre agent de code, dis-l
 - [Guide d’auto-hébergement](docs/SELF-HOSTING.fr.md) : installation, vérification, sécurité
 - [Contribuer](CONTRIBUTING.md), [architecture](docs/ARCHITECTURE.md) et [format des données](docs/DATA-MODEL.md) (en anglais)
 
+L’historique des versions est dans le [changelog](CHANGELOG.md), en anglais.
+
 ## Licence
 
 [Apache 2.0](LICENSE). Les polices sont sous SIL Open Font License. La lecture de l'écriture utilise Google ML Kit, qui n'est pas open source : voir [NOTICE](NOTICE).

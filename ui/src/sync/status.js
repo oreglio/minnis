@@ -5,7 +5,7 @@ import { native } from '../platform/env.js';
 import { shortDay } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
-import { renderPill } from '../ui/components.js';
+import { goTo, renderPill } from '../ui/components.js';
 
 // Synchro : tout se passe côté Android, la page ne fait que montrer l’état. Le QR code se dessine ici.
 export const syncStatus = () => {
@@ -62,7 +62,7 @@ export const renderUpdatePopup = () => {
                     : m.st == 'none'
                       ? p('Minnis est à jour.')
                       : '')) +
-    `<div class="go">${renderPill('Fermer', 'popx')}${!m.on || ['ask', 'down'].includes(m.st) ? '' : m.name ? renderPill(m.st == 'err' ? 'Réessayer' : m.st == 'allow' || m.st == 'wait' ? 'Continuer' : 'Mettre à jour', 'majdo|go', 1) : renderPill('Vérifier', 'majdo|check', 1)}</div>`
+    `<div class="ps">${renderPill('Toutes les nouveautés ›', goTo('news', ''))}</div><div class="go">${renderPill('Fermer', 'popx')}${!m.on || ['ask', 'down'].includes(m.st) ? '' : m.name ? renderPill(m.st == 'err' ? 'Réessayer' : m.st == 'allow' || m.st == 'wait' ? 'Continuer' : 'Mettre à jour', 'majdo|go', 1) : renderPill('Vérifier', 'majdo|check', 1)}</div>`
   );
 };
 export let qrCache = ['', ''];
