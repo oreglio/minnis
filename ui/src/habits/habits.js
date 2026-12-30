@@ -78,6 +78,46 @@ export const habitTotals = (h, a, b) => {
   }
   return [n, t];
 };
+// Ce qu’on montre d’une habitude : série en cours, plus longue série, 30 derniers jours, total.
+// Aujourd’hui ne compte pas contre elle tant qu’il n’est pas coché ; une habitude terminée n’a plus de série en cours.
+export const habitStats = h => {
+  const T = state.today,
+    done = Object.keys(h.log).filter(d => d <= T),
+    last = h.log[T] ? T : addDays(T, -1),
+    end = h.to && h.to < last ? h.to : last,
+    since = d => (h.from > d ? h.from : d);
+  let best = 0,
+    n = 0;
+  for (let d = since(addDays(T, -4000)); d <= end; d = addDays(d, 1))
+    if (isHabitDay(h, d)) best = Math.max(best, (n = h.log[d] ? n + 1 : 0));
+  return {
+    now: h.to && h.to < T ? 0 : habitStreak(h),
+    best,
+    month: habitTotals(h, since(addDays(T, -29)), end),
+    total: done.length,
+  };
+};
+// Mois montrés sur sa page : trois à la suite, sans remonter avant son premier jour
+export const nextMonth = (d, n = 1) => {
+  for (d = d.slice(0, 8) + '01'; n > 0; n--) d = addDays(d, 32).slice(0, 8) + '01';
+  for (; n < 0; n++) d = addDays(d, -1).slice(0, 8) + '01';
+  return d;
+};
+export const habitMonths = (h, asked, count = 3) => {
+  const first = nextMonth(
+      Object.keys(h.log).reduce((a, d) => (d < a ? d : a), h.from < state.today ? h.from : state.today),
+      0,
+    ),
+    latest = nextMonth(state.today, 1 - count),
+    start = [asked || latest, first].sort()[1];
+  return {
+    months: Array.from({ length: count }, (_, k) => nextMonth(start, k)),
+    before: start > first ? nextMonth(start, -1) : '',
+    after: start < latest ? nextMonth(start) : '',
+  };
+};
+// Sur sa page, la fenêtre de réglage ne se rouvre pas : tout y est déjà
+export const habitPanel = id => (state.view[0] == 'habit' ? null : { t: 'hab', id });
 export const habitsOfDay = d => (state.hbv && d <= state.today ? habitsBetween(d) : []);
 // Habitudes d’aujourd’hui : les faites suivent le même masquage que les tâches
 export const visibleHabits = d =>

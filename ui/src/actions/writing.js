@@ -1,4 +1,4 @@
-import { editHabit } from '../habits/habits.js';
+import { editHabit, habitPanel } from '../habits/habits.js';
 import { boundsOf, inkOf, orderStrokes } from '../ink/strokes.js';
 import { autoReadFlag } from '../input/drafts.js';
 import { native } from '../platform/env.js';
@@ -47,10 +47,7 @@ export const writingActions = {
         ...autoReadFlag(),
       });
       setTimeout(startAutoReading);
-      session.popup = {
-        t: 'hab',
-        id: session.popup.id,
-      };
+      session.popup = habitPanel(session.popup.id);
       return;
     }
     const i = state.items.find(x => x.id == session.popup.id);

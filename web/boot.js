@@ -73,7 +73,7 @@ const hush = () => { ear?.abort(); ear = null };
 const tick = async () => { try { await post(); const fresh = await pull(); if (started && (fresh || net == 'ok' && box.some(late))) window.folio?.load(rec()) } catch (e) { if (e instanceof Gone) { await forget(); location.reload() } } };
 
 // Ce qui reste utile en lecture : se déplacer, filtrer, chercher. Tout le reste est inerte ou retiré.
-const GO = new Set(['bks', 'bkgo', 'go', 'back', 'hub', 'cutp', 'tf', 'nf', 'mf', 'nts', 'hbp', 'open', 'jump', 'far', 'npage', 'popx', 'allnow', 'dallon', 'dalloff', 'hdn', 'bmon', 'ro', 'fnt', 'fna', 'fnc', 'fnw', 'fnu', 'fnm']), KEEP = new Set(['hck', 'hbe', 'chk', 'xchk', 'when', 'kind', 'rew', 'mtime']);
+const GO = new Set(['bks', 'bkgo', 'go', 'back', 'hub', 'cutp', 'tf', 'nf', 'mf', 'nts', 'hbp', 'hbe', 'hbmo', 'open', 'jump', 'far', 'npage', 'popx', 'allnow', 'dallon', 'dalloff', 'hdn', 'bmon', 'ro', 'fnt', 'fna', 'fnc', 'fnw', 'fnu', 'fnm']), KEEP = new Set(['hck', 'chk', 'xchk', 'when', 'kind', 'rew', 'mtime']);
 const ok = a => { const [f, ...r] = a.split('|'); if (GO.has(f)) return !(f == 'go' && (r[0] == 'inbox' || r[0] == 'tri')); if (f == 'rnote') return RO.canNote; if (f == 'rmove') return RO.canMove; if (f == 'rpri') return RO.canPri; if (f == 'hck') return RO.canHab; if (['chk', 'xchk', 'radd'].includes(f)) return RO.can && !((f == 'chk' || f == 'radd' && r[0] != 'b') && RO.api.book().arch); return f == 'pick' && ['filt', 'nfil', 'mfil'].includes(r[0]) || f == 'dpick' && r[0] == 'mv' || f == 'cfg' && r[0] == 'lang' };
 // Nouvelle version du site : cherchée à chaque retour sur la page, posée sans déranger (jamais pendant une lecture ou une saisie)
 const maj = {

@@ -97,7 +97,7 @@ export const readingEntries = () =>
     for (const k in x.hab || {}) {
       const h = x.hab[k],
         c = o.length;
-      push(k, h.e, 'Habitude', ['hab', ''], null, '');
+      push(k, h.e, 'Habitude', ['habit', k], null, '');
       if (o[c] && h.tx && isSameInk(h.tx.s, o[c].sig)) {
         o[c].txt = h.tx.t;
         o[c].tx = h.tx;

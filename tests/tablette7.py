@@ -98,6 +98,6 @@ if True:
         F = (f,) if isinstance(f, str) else f; q = lambda d: {x: v for x, v in d.items() if any(y in x for y in F)}; e = ecart(q(A), q(B)); ok(f'importé : {t} ({len(q(A))})', q(A) and not e, e[:3])
     ok('rien en plus, rien en moins', set(A) == set(B), set(A) ^ set(B)); err = []
     ev("window.addEventListener('error',e=>(window.ER??=[]).push(e.message)),0")
-    for v in ('home|', 'day|' + T, 'week|' + L, 'cal|' + T, 'all|', 'notes|', 'meets|', 'meet|m1', 'item|1', 'proj|P01', 'bl|B01', 'rev|' + L, 'hab|', 'books|', 'inbox|', 'find|', 'cfg|'): ev("v=>{const b=document.createElement('button');b.dataset.a='go|'+v;document.body.append(b);b.click();b.remove()}", v); time.sleep(.12)
+    for v in ('home|', 'day|' + T, 'week|' + L, 'cal|' + T, 'all|', 'notes|', 'meets|', 'meet|m1', 'item|1', 'proj|P01', 'bl|B01', 'rev|' + L, 'hab|', 'habit|h90', 'books|', 'inbox|', 'find|', 'cfg|'): ev("v=>{const b=document.createElement('button');b.dataset.a='go|'+v;document.body.append(b);b.click();b.remove()}", v); time.sleep(.12)
     ok('tous les écrans s’ouvrent', not ev('window.ER||null') and ev("!!document.querySelector('#dev .pg')"), ev('window.ER||null')); ok('et n’ont rien changé', not ecart(A, db()), ecart(A, db())[:3])
     nom2, C = exporter('Minnis'); ok('exportées de nouveau par Minnis : identiques', C and not ecart(A, C), ecart(A, C)[:3] if C else nom2); log = sh('logcat -d -s Folio:* AndroidRuntime:E'); bad = [l for l in log.splitlines() if ' E ' in l]; ok('journal sans erreur', not bad, bad[:5])

@@ -50,6 +50,12 @@ Cette version debug sert à essayer : elle s'installe comme une app à part. **P
 | Viwoods AiPaper 10,65″, Android 13 | Utilisé tous les jours, avec l'encre rapide |
 | Autres tablettes Android 10 ou plus (ARM 64 bits) | Devrait marcher avec l'encre ordinaire. Pas essayé : dis-nous |
 
+## Fais-en ta version avec tes agents
+
+Minnis est développé avec l'IA : le code, les tests et cette documentation sont écrits par des agents, dirigés par une personne qui se sert du carnet tous les jours.
+
+Fais un fork et adapte-le. Ouvre le dépôt avec ton propre agent de code, dis-lui ce que ton carnet doit faire, et laisse-le travailler. [AGENTS.md](AGENTS.md) (en anglais) lui indique où sont les choses, comment lancer les tests et quelles règles garder. Si tu héberges ton serveur, ta version arrive ensuite sur ta tablette [sans câble](docs/SELF-HOSTING.fr.md#mettre-à-jour-la-tablette-sans-câble).
+
 ## La suite
 
 - [Guide d’auto-hébergement](docs/SELF-HOSTING.fr.md) : installation, vérification, sécurité

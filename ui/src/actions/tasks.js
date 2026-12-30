@@ -1,5 +1,5 @@
 import { actions } from './registry.js';
-import { editHabit } from '../habits/habits.js';
+import { editHabit, habitPanel } from '../habits/habits.js';
 import { addDays, mondayOf } from '../lib/dates.js';
 import { remote } from '../platform/env.js';
 import { shortDate } from '../state/date-labels.js';
@@ -83,10 +83,7 @@ export const tasksActions = {
       if (w == 'hf' && h.to && h.to < d) o.to = null;
       if (w == 'ht' && d < h.from) o.from = d;
       editHabit(id, o);
-      session.popup = {
-        t: 'hab',
-        id,
-      };
+      session.popup = habitPanel(id);
       return;
     }
     if (w == 'item') return actions.setd(id, d);

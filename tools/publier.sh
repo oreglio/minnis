@@ -1,7 +1,7 @@
 #!/bin/sh
 # Propose une version à la tablette : tools/publier.sh "Première nouveauté" "Deuxième" (après tools/apk.sh)
 set -e; cd "$(dirname "$0")/.."; . keystore/deploy.env; D=${DOSSIER:-/opt/carnet}/maj/minnis; [ $# -gt 0 ] || { echo "il manque les nouveautés"; exit 1; }
-V=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts); A="$HOME/Downloads/minnis-$V.apk"; BT="$HOME/Library/Android/sdk/build-tools/36.1.0"
+V=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts); A="$HOME/Downloads/minnis-$V.apk"; BT="${ANDROID_HOME:-$HOME/Library/Android/sdk}/build-tools/36.1.0"
 C=$("$BT/aapt2" dump badging "$A" | sed -n "s/^package: name='app.minnis' versionCode='\([0-9]*\)' versionName='$V'.*/\1/p"); [ -n "$C" ] || { echo "APK inattendu"; exit 1; }
 "$BT/apksigner" verify --min-sdk-version 29 "$A"; unzip -p "$A" assets/index.html | cmp - app/src/main/assets/index.html
 J=$(python3 - "$A" "$C" "$V" "$@" <<'P'

@@ -1,24 +1,65 @@
 import {
+  habitMonths,
   habitTotals,
   habitsBetween,
   habitsForGrid,
   hasHabitTab,
   nextHabitDay,
   nextHabitLabel,
+  nextMonth,
 } from '../habits/habits.js';
-import { habitCell, habitMonth, habitNameButton, habitWeekHead } from '../habits/view.js';
+import {
+  habitCell,
+  habitMonth,
+  habitNameButton,
+  habitSchedule,
+  habitSettings,
+  habitStatsRow,
+  habitWeekHead,
+} from '../habits/view.js';
 import { monthNames } from '../i18n/language.js';
-import { renderInk } from '../ink/strokes.js';
+import { readTextOf, renderInk } from '../ink/strokes.js';
 import { renderEmptyLine } from '../ink/zones.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
 import { activeNotebooks } from '../notebooks/places.js';
 import { remote } from '../platform/env.js';
+import { isBeingRead } from '../reading/convert.js';
 import { shortDate, weekLabel } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { currentNotebook, state } from '../state/store.js';
 import { goTo, renderHeader, renderPill, viewTabs } from '../ui/components.js';
 
+const monthTitle = d => {
+  const m = monthNames[parseDate(d).getMonth()];
+  return `${m[0].toUpperCase() + m.slice(1)} ${d.slice(0, 4)}`;
+};
+
 export const habitsPages = {
+  habit(a) {
+    const [id, month] = a.split('~'),
+      h = state.hab?.[id];
+    if (!h)
+      return (
+        '<div class="eye"><button data-a="back">‹ Retour</button></div>' +
+        renderHeader('HABITUDE', 'Supprimée', '')
+      );
+    const { months, before, after } = habitMonths(h, month),
+      text = readTextOf(h);
+    return `<div class="eye"><button data-a="back">‹ Retour</button></div><div class="bigink hbi"><button class="ttl" data-a="rew|${id}" aria-label="Réécrire">${renderInk(h, 38)}</button>${remote ? '' : `<span class="ps end" style="flex-wrap:nowrap">${renderPill(session.wantedReading?.l.has(id) ? 'Lecture…' : 'Aa', 'txm|' + id, !!text)}${renderPill('Réécrire', 'rew|' + id)}</span>`}</div>${
+      text
+        ? `<div class="orig">Original<span>${renderInk({ e: h.e }, 16)}</span>${remote ? '' : renderPill('Corriger', 'txe|' + id)}</div>`
+        : isBeingRead(h)
+          ? '<div class="orig">Lecture…</div>'
+          : ''
+    }${remote ? `<div class="empty">${habitSchedule(h)}</div>` : ''}${habitStatsRow(h)}<h3 class="air">Jour par jour <span class="mo2 hmv">${before ? `<button class="more" data-a="hbmo|${id}|${before}" aria-label="Mois précédent">‹</button>` : ''}${after ? `<button class="more" data-a="hbmo|${id}|${after}" aria-label="Mois suivant">›</button>` : ''}</span></h3><div class="hbs">${months
+      .map(m => {
+        const [x, t] = habitTotals(h, m, addDays(nextMonth(m), -1));
+        return `<section><div class="hmt"><b>${monthTitle(m)}</b><span>${t ? x + ' / ' + t : ''}</span></div>${habitMonth(h, m, !!remote)}</section>`;
+      })
+      .join(
+        '',
+      )}</div>${remote ? '' : `<h3 class="air">Réglages</h3>${habitSettings(h)}<div class="ps hfin">${activeNotebooks().length > 1 ? renderPill('Autre carnet ▾', 'hbto|' + id) : ''}${renderPill('Supprimer', 'hbdel|' + id)}</div>`}`;
+  },
   hab(a) {
     const T = state.today,
       wk0 = a[0] != 'm',
@@ -53,7 +94,7 @@ export const habitsPages = {
               )
             : ''),
       ) +
-      `<div class="ps flt" style="margin-top:calc(9*var(--u));align-items:center">${renderPill('Semaine', goTo('hab', 'w' + (wk0 ? f : mondayOf(f <= T && T <= end ? T : f))), wk0)}${renderPill('Mois', goTo('hab', 'm' + (wk0 ? (f <= T && T <= end ? T : f).slice(0, 8) + '01' : f)), !wk0)}<span class="hnv">${renderPill('‹', mv(-1))}<b>${wk0 ? 'Semaine ' + weekLabel(f) : monthNames[parseDate(f).getMonth()][0].toUpperCase() + monthNames[parseDate(f).getMonth()].slice(1) + ' ' + f.slice(0, 4)}</b>${renderPill('›', mv(1))}</span><span class="seg" role="group" aria-label="Forme">${renderPill('Carrés', 'hbf|', state.hbf != 'c')}${renderPill('Cercles', 'hbf|c', state.hbf == 'c')}</span></div>` +
+      `<div class="ps flt" style="margin-top:calc(9*var(--u));align-items:center">${renderPill('Semaine', goTo('hab', 'w' + (wk0 ? f : mondayOf(f <= T && T <= end ? T : f))), wk0)}${renderPill('Mois', goTo('hab', 'm' + (wk0 ? (f <= T && T <= end ? T : f).slice(0, 8) + '01' : f)), !wk0)}<span class="hnv">${renderPill('‹', mv(-1))}<b>${wk0 ? 'Semaine ' + weekLabel(f) : monthTitle(f)}</b>${renderPill('›', mv(1))}</span><span class="seg" role="group" aria-label="Forme">${renderPill('Carrés', 'hbf|', state.hbf != 'c')}${renderPill('Cercles', 'hbf|c', state.hbf == 'c')}</span></div>` +
       (wk0
         ? `<div class="hwk ${session.habitSelection ? 'hsl' : ''}">${l.length ? `<div class="hbh7 hbr"><span></span>${habitWeekHead(f)}<span></span></div>` : ''}${q
             .map(h => {

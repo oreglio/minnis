@@ -1,3 +1,4 @@
+import { language } from '../i18n/language.js';
 import { currentFont, fontFamily, fontKey, fontList, fontName, isUppercaseFont } from './fonts.js';
 import { longDate } from '../state/date-labels.js';
 import { session } from '../state/session.js';
@@ -23,7 +24,7 @@ export const renderFontPicker = () => {
         z = (b == 'Caveat' ? 1.3 : 1) * (U ? 0.82 : 1),
         l = x =>
           `<span style="font-family:${b},Manrope,sans-serif;font-size:${z}em;text-transform:${U ? 'uppercase' : 'none'}">${x}</span>`;
-      return `<div class="fcd ${n == session.fontComparison.on ? 'on' : ''}" style="font-family:${a},Manrope,sans-serif;text-transform:${isUppercaseFont(k[0]) ? 'uppercase' : 'none'}"><button data-a="fna|${n}" aria-pressed="${n == session.fontComparison.on}"><em class="raw">${fontName(k[0])} + ${fontName(k[1], 1)}</em><strong>Aujourd’hui</strong><em>${longDate(t)}</em><i><span class="bx t on">✓</span>${l('Relancer le devis')}<u>P02</u></i><i><span class="bx t"></span>${l('Appeler l’école')}<u>14:30</u></i><p class="raw">Où ranger ça ? À revoir en S53, avant le 8 janvier 2027 : 1 250 €.</p></button>${renderPill(us ? '✓ Utilisé' : 'Utiliser', 'fnu|' + n, us)}</div>`;
+      return `<div class="fcd ${n == session.fontComparison.on ? 'on' : ''}" style="font-family:${a},Manrope,sans-serif;text-transform:${isUppercaseFont(k[0]) ? 'uppercase' : 'none'}"><button data-a="fna|${n}" aria-pressed="${n == session.fontComparison.on}"><em class="raw">${fontName(k[0])} + ${fontName(k[1], 1)}</em><strong>Aujourd’hui</strong><em>${longDate(t)}</em><i><span class="bx t on">✓</span>${l('Relancer le devis')}<u>P02</u></i><i><span class="bx t"></span>${l('Appeler l’école')}<u>14:30</u></i><p class="raw">${language == 'en' ? 'Where does this go? Check again in W53, before 8 January 2027: €1,250.' : 'Où ranger ça ? À revoir en S53, avant le 8 janvier 2027 : 1 250 €.'}</p></button>${renderPill(us ? '✓ Utilisé' : 'Utiliser', 'fnu|' + n, us)}</div>`;
     })
     .join('')}</div><div class="ftl">${fontList(session.fontTarget)
     .map(

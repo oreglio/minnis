@@ -1,5 +1,6 @@
 import { actions } from '../actions/registry.js';
 import {
+  habitMonths,
   habitStreak,
   habitTotals,
   habitsBetween,
@@ -7,7 +8,14 @@ import {
   hasHabitTab,
   nextHabitLabel,
 } from '../habits/habits.js';
-import { habitBox, habitCell, habitMonth, habitWeekHead } from '../habits/view.js';
+import {
+  habitBox,
+  habitCell,
+  habitMonth,
+  habitSchedule,
+  habitStatsRow,
+  habitWeekHead,
+} from '../habits/view.js';
 import { addTranslations, dayNames, longDayNames, monthNames, translateTree } from '../i18n/language.js';
 import { boundsOf, inkInNotebook, inkOf, readTextOf, renderInk, renderStroke } from '../ink/strokes.js';
 import { inkBottom, renderZone } from '../ink/zones.js';
@@ -121,6 +129,9 @@ export function connectRemote() {
       hMonth: habitMonth,
       hHead: habitWeekHead,
       hSum: habitTotals,
+      hStats: habitStatsRow,
+      hPlan: habitSchedule,
+      hMonths: habitMonths,
       hBox: habitBox,
       hRun: habitStreak,
       hTab: hasHabitTab,

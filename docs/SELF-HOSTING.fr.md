@@ -135,7 +135,9 @@ Relance-le après chaque mise à jour ou changement de proxy.
 
 ## 6. Entretien
 
-**Mettre à jour.** Lis les changements, puis :
+### Mettre à jour le serveur
+
+Lis les changements, puis :
 
 ```sh
 git pull
@@ -145,7 +147,30 @@ cd web && docker compose pull https && docker compose build --pull && docker com
 
 Les données sont gardées. Relance ensuite la vérification.
 
-**Sauvegarder.** L'original est sur la tablette, qui fait sa propre sauvegarde chaque jour : copie d'abord celle-là en lieu sûr. Le serveur n'a qu'une copie chiffrée, inutilisable sans la tablette ou un téléphone relié. Pour la garder quand même :
+### Mettre à jour la tablette sans câble
+
+Ton serveur distribue aussi les nouvelles versions de l'app : ni câble, ni magasin d'applications.
+
+1. Crée `keystore/deploy.env`, avec l'adresse SSH de ton serveur et le dossier qui contient `docker-compose.yml` :
+
+   ```sh
+   HOTE=toi@ton-serveur
+   DOSSIER=/chemin/vers/minnis/web
+   ```
+
+2. Augmente `versionCode` et `versionName` dans `app/build.gradle.kts`.
+3. Construis, signe, puis propose la version avec une ligne sur ce qui change :
+
+   ```sh
+   tools/apk.sh
+   tools/publier.sh "Ce qui est nouveau"
+   ```
+
+Un point apparaît à côté de **Réglages** sur la tablette. Ouvre **Mises à jour** et confirme : Android demande avant d'installer, et tes notes restent. L'app n'accepte qu'une version signée avec ta clé, et seule une tablette reliée à ton serveur peut la télécharger.
+
+### Sauvegarder
+
+L'original est sur la tablette, qui fait sa propre sauvegarde chaque jour : copie d'abord celle-là en lieu sûr. Le serveur n'a qu'une copie chiffrée, inutilisable sans la tablette ou un téléphone relié. Pour la garder quand même :
 
 ```sh
 cd web
@@ -154,9 +179,13 @@ docker compose cp app:/data/copy.db ./minnis-$(date +%F).db
 docker compose exec -T app rm /data/copy.db
 ```
 
-**Serveur perdu ?** Installes-en un nouveau à la même adresse avec le même code d'inscription. Sur la tablette, change le code de synchro : tout est renvoyé.
+### Serveur perdu
 
-**Arrêter.** Arrête d'abord la synchro sur la tablette : le coffre est alors effacé du serveur. Puis `docker compose down`. Avec `-v`, les volumes sont effacés aussi, pour de bon.
+Installes-en un nouveau à la même adresse avec le même code d'inscription. Sur la tablette, change le code de synchro : tout est renvoyé.
+
+### Arrêter
+
+Arrête d'abord la synchro sur la tablette : le coffre est alors effacé du serveur. Puis `docker compose down`. Avec `-v`, les volumes sont effacés aussi, pour de bon.
 
 ## 7. En cas de problème
 

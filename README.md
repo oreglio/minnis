@@ -58,6 +58,12 @@ Sync is off unless you build Minnis with the address of your own server. It take
 
 One page in plain JavaScript with no runtime dependency (`ui/`), a small Android app around it (`app/`, Kotlin), and a one-file Python server (`web/`). [Contributing](CONTRIBUTING.md) explains where things are and how to run the tests. The code comments are in French for now.
 
+## Fork it with your agents
+
+Minnis is AI-driven: the code, the tests and these docs are written by AI agents, directed by a person who uses the planner every day.
+
+Fork it and make it yours. Open the repository with your own coding agent, tell it what you want your planner to do, and let it work. [AGENTS.md](AGENTS.md) tells it where things are, how to run the tests and which rules to keep. If you self-host, your version then reaches your tablet [over the air](docs/SELF-HOSTING.md#update-the-tablet-over-the-air).
+
 ## License
 
 [Apache 2.0](LICENSE). Fonts are under the SIL Open Font License. Handwriting recognition uses Google ML Kit, which is not open source: see [NOTICE](NOTICE).

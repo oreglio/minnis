@@ -1,3 +1,4 @@
+import { actions } from './registry.js';
 import { editHabit, setHabitDay } from '../habits/habits.js';
 import { remote } from '../platform/env.js';
 import { saveUndoPoint } from '../state/history.js';
@@ -76,6 +77,7 @@ export const habitsActions = {
     state.hab = from;
     to.hab = add2;
     session.popup = session.habitSelection = null;
+    if (state.view[0] == 'habit' && !from[state.view[1].split('~')[0]]) actions.back();
     session.eraseNotice = {
       t: `${l.length} habitude${l.length > 1 ? 's' : ''} ${how == 'm' ? 'déplacée' : 'copiée'}${l.length > 1 ? 's' : ''}`,
       u: 1,
@@ -85,10 +87,11 @@ export const habitsActions = {
     session.habitPage = +n;
   },
   hbe(id) {
-    session.popup = {
-      t: 'hab',
-      id,
-    };
+    actions.go('habit', id);
+  },
+  // Autres mois : la même page, sans rien ajouter au chemin du retour
+  hbmo(id, month) {
+    state.view = ['habit', id + '~' + month];
   },
   hday(id, n) {
     const h = state.hab[id],
@@ -144,6 +147,7 @@ export const habitsActions = {
     const { [id]: _, ...o } = state.hab;
     state.hab = o;
     session.popup = null;
+    if (state.view[0] == 'habit') actions.back();
     session.eraseNotice = {
       t: 'Habitude supprimée',
       u: 1,

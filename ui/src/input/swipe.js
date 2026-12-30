@@ -1,4 +1,5 @@
 import { actions } from '../actions/registry.js';
+import { habitMonths } from '../habits/habits.js';
 import { pageCount } from '../ink/zones.js';
 import { flushDrafts } from './drafts.js';
 import { addDays, mondayOf } from '../lib/dates.js';
@@ -21,7 +22,12 @@ export const turnPage = k => {
         ? 'm' + addDays(a.slice(1, 9) + '01', k > 0 ? 32 : -1).slice(0, 8) + '01'
         : 'w' + addDays(a.slice(1) || mondayOf(state.today), 7 * k),
     );
-  else if (n == 'cal') actions.go(n, addDays(a.slice(0, 8) + '01', k > 0 ? 32 : -1));
+  else if (n == 'habit') {
+    const [id, month] = a.split('~'),
+      h = state.hab?.[id],
+      to = h && habitMonths(h, month)[k > 0 ? 'after' : 'before'];
+    if (to) actions.hbmo(id, to);
+  } else if (n == 'cal') actions.go(n, addDays(a.slice(0, 8) + '01', k > 0 ? 32 : -1));
   else if (n == 'note') {
     const [q, p] = a.split('~'),
       x = (+p || 1) + k;

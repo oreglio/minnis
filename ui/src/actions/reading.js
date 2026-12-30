@@ -1,4 +1,5 @@
 import { actions } from './registry.js';
+import { habitPanel } from '../habits/habits.js';
 import { inkOf, readTextOf, signatureOf } from '../ink/strokes.js';
 import { native } from '../platform/env.js';
 import { readNext, showAsText } from '../reading/convert.js';
@@ -80,12 +81,7 @@ export const readingActions = {
         tv: 1,
       });
     }
-    session.popup = h
-      ? {
-          t: 'hab',
-          id: h,
-        }
-      : null;
+    session.popup = h ? habitPanel(h) : null;
   },
   hbtx() {
     const l = [...(session.habitSelection || [])].map(k => state.hab[k]).filter(Boolean);

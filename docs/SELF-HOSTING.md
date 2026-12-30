@@ -135,7 +135,9 @@ Know these limits before you put private notes on it:
 
 ## 6. Maintenance
 
-**Update.** Read the changes, then:
+### Update the server
+
+Read the changes, then:
 
 ```sh
 git pull
@@ -145,7 +147,30 @@ cd web && docker compose pull https && docker compose build --pull && docker com
 
 The data is kept. Then run the check again.
 
-**Back up.** The tablet holds the original and makes its own daily backup: copy that one somewhere safe first. The server only holds an encrypted copy, which is useless without the tablet or a linked phone. If you still want to keep it:
+### Update the tablet over the air
+
+Your server also delivers new versions of the app: no cable, no store.
+
+1. Create `keystore/deploy.env`, with the SSH address of your server and the folder that holds `docker-compose.yml`:
+
+   ```sh
+   HOTE=you@your-server
+   DOSSIER=/path/to/minnis/web
+   ```
+
+2. Raise `versionCode` and `versionName` in `app/build.gradle.kts`.
+3. Build, sign, then offer the version with a line about what is new:
+
+   ```sh
+   tools/apk.sh
+   tools/publier.sh "What is new"
+   ```
+
+A dot appears next to **Settings** on the tablet. Open **Updates** and confirm: Android asks before installing, and your notes stay. The app only accepts a version signed with your key, and only a tablet linked to your server can download it.
+
+### Back up
+
+The tablet holds the original and makes its own daily backup: copy that one somewhere safe first. The server only holds an encrypted copy, which is useless without the tablet or a linked phone. If you still want to keep it:
 
 ```sh
 cd web
@@ -154,9 +179,13 @@ docker compose cp app:/data/copy.db ./minnis-$(date +%F).db
 docker compose exec -T app rm /data/copy.db
 ```
 
-**Lost server?** Install a new one at the same address with the same sign-up code. On the tablet, change the sync code: everything is sent again.
+### Lost server
 
-**Stop.** Turn off sync on the tablet first: this deletes the vault from the server. Then run `docker compose down`. Adding `-v` also deletes the volumes, for good.
+Install a new one at the same address with the same sign-up code. On the tablet, change the sync code: everything is sent again.
+
+### Stop
+
+Turn off sync on the tablet first: this deletes the vault from the server. Then run `docker compose down`. Adding `-v` also deletes the volumes, for good.
 
 ## 7. Troubleshooting
 

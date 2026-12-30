@@ -1,27 +1,28 @@
-import { habitsOfDay, isHabitDay, visibleHabits } from './habits.js';
+import { habitStats, habitsOfDay, isHabitDay, visibleHabits } from './habits.js';
 import { dayNames } from '../i18n/language.js';
 import { renderInk } from '../ink/strokes.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
-import { shortDay } from '../state/date-labels.js';
+import { longDate, shortDate, shortDay } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
 import { doneToggle } from '../tasks/rows.js';
-import { goTo } from '../ui/components.js';
+import { goTo, renderPill } from '../ui/components.js';
 
 // hsel : null hors sélection, sinon les habitudes choisies. Le bouton du nom couvre alors toute la ligne.
 export const habitNameButton = h =>
-  `<button class="hbn" data-a="${session.habitSelection ? 'hbk|' + h.id + `" role="checkbox" aria-checked="${session.habitSelection.has(h.id)}` : 'hbe|' + h.id + '" aria-label="Régler l’habitude'}">${session.habitSelection ? '<i class="dot"></i>' : ''}`;
+  `<button class="hbn" data-a="${session.habitSelection ? 'hbk|' + h.id + `" role="checkbox" aria-checked="${session.habitSelection.has(h.id)}` : 'hbe|' + h.id + '" aria-label="Ouvrir l’habitude'}">${session.habitSelection ? '<i class="dot"></i>' : ''}`;
 export const habitBox = on =>
   `<span class="bx ${state.hbf == 'c' ? 'n' : 't'} ${on ? 'on' : ''}">${on && state.hbf != 'c' ? '✓' : ''}</span>`;
 export const dayLetter = d => dayNames[parseDate(d).getDay()][0].toUpperCase();
 // num : dans le motif du mois, sans lettre. jn : la veille est faite aussi, le ruban les relie (jamais du dimanche au lundi)
-export const habitCell = (h, d, num) => {
+export const habitCell = (h, d, num, fixed) => {
   const on = !!h.log[d],
     y = addDays(d, -1),
     jn = on && h.log[y] && parseDate(d).getDay() != 1 && (!num || y.slice(0, 7) == d.slice(0, 7)),
     c = `${num ? 'hbm' : 'hbc'} ${on ? 'on' : ''} ${jn ? 'jn' : ''} ${d == state.today ? 'now' : ''} ${state.hbf == 'c' ? 'hbq' : ''}`,
     x = num ? '' : '<b></b>';
   if (!on && !isHabitDay(h, d)) return `<i class="${c} hbx">${x}</i>`;
+  if (fixed && d <= state.today) return `<span class="${c}">${x}</span>`;
   return d > state.today
     ? `<span class="${c} hbf">${x}</span>`
     : `<button class="${c}" data-a="hck|${h.id}|${d}" role="checkbox" aria-checked="${on}" aria-label="${shortDay(d)}">${x}</button>`;
@@ -31,15 +32,51 @@ export const habitWeekHead = f =>
     .map(i => addDays(f, i))
     .map(d => `<i class="${d == state.today ? 'now' : ''}" title="${shortDay(d)}">${dayLetter(d)}</i>`)
     .join('');
-export const habitMonth = (h, f) => {
+export const habitMonth = (h, f, fixed) => {
   const s = mondayOf(f),
     m = f.slice(0, 7);
   let c = [0, 1, 2, 3, 4, 5, 6].map(i => `<b>${dayLetter(addDays(s, i))}</b>`).join('');
   for (let k = 0; k < 42; k++) {
     const d = addDays(s, k);
-    c += d.slice(0, 7) == m ? habitCell(h, d, 1) : '<i></i>';
+    c += d.slice(0, 7) == m ? habitCell(h, d, 1, fixed) : '<i></i>';
   }
   return `<div class="hbg">${c}</div>`;
+};
+export const habitStatsRow = h => {
+  const s = habitStats(h);
+  return `<div class="hst">${[
+    [s.now, 'de suite'],
+    [s.best, 'meilleure série'],
+    [s.month[1] ? s.month.join(' / ') : '–', 'ces 30 jours'],
+    [s.total, 'en tout'],
+  ]
+    .map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`)
+    .join('')}</div>`;
+};
+// Ses jours et sa période en une ligne, quand on ne peut pas les changer ici
+export const habitSchedule = h => {
+  const k = h.days.join('');
+  return `<span>${
+    k == '0123456'
+      ? 'Tous les jours'
+      : k == '12345'
+        ? 'Du lundi au vendredi'
+        : [1, 2, 3, 4, 5, 6, 0]
+            .filter(i => h.days.includes(i))
+            .map(i => dayNames[i])
+            .join(' ')
+  }</span>, <span>${h.from > state.today ? 'à partir du' : 'depuis le'} ${longDate(h.from)}</span>${h.to ? `, <span>jusqu’au ${longDate(h.to)}</span>` : ''}`;
+};
+export const habitSettings = h => {
+  const k = h.days.join('');
+  return `<div class="lab"><b>Quels jours</b></div><div class="hbd">${[1, 2, 3, 4, 5, 6, 0].map(i => renderPill(dayNames[i].replace('.', ''), `hday|${h.id}|${i}`, h.days.includes(i))).join('')}</div><div class="ps" style="margin-top:calc(5*var(--u))">${[
+    ['Tous les jours', '0123456'],
+    ['Du lundi au vendredi', '12345'],
+  ]
+    .map(([t, v]) => renderPill(t, `hdays|${h.id}|${v}`, k == v))
+    .join(
+      '',
+    )}</div><div class="lab"><b>Période</b></div><div class="ps">${renderPill('Début : ' + shortDate(h.from) + ' ▾', 'dpick|hf|' + h.id)}${renderPill(h.to ? 'Fin : ' + shortDate(h.to) + ' ▾' : 'Choisir une fin', 'dpick|ht|' + h.id)}${renderPill('Sans fin', 'hto|' + h.id, !h.to)}</div>`;
 };
 export const habitColumn = (l, d, r) =>
   `<div class="hbl hb1">${l

@@ -1,10 +1,9 @@
 import { habitStreak } from '../../habits/habits.js';
-import { dayNames } from '../../i18n/language.js';
+import { habitSettings } from '../../habits/view.js';
 import { readTextOf, renderInk } from '../../ink/strokes.js';
 import { notebookName } from '../../notebooks/names.js';
 import { activeNotebooks } from '../../notebooks/places.js';
 import { isBeingRead } from '../../reading/convert.js';
-import { shortDate } from '../../state/date-labels.js';
 import { session } from '../../state/session.js';
 import { state } from '../../state/store.js';
 import { renderPill } from '../components.js';
@@ -46,8 +45,7 @@ export const habitsPlacePopup = () => {
 
 export const habitPopup = () => {
   const h = state.hab[session.popup.id],
-    n = habitStreak(h),
-    k = h.days.join('');
+    n = habitStreak(h);
   return `<h3>Habitude <span>${n ? `${n} de suite` : ''}</span></h3><div class="ps" style="align-items:center;margin-top:calc(8*var(--u))">${renderInk(h, 24)}<span class="ps" style="margin-left:auto">${activeNotebooks().length > 1 ? renderPill('Autre carnet ▾', 'hbto|' + h.id) : ''}${renderPill(session.wantedReading?.l.has(h.id) ? 'Lecture…' : 'Aa', 'txm|' + h.id, !!readTextOf(h))}${renderPill('Réécrire', 'rew|' + h.id)}</span></div>${
     readTextOf(h)
       ? `<div class="orig">Original<span>${renderInk(
@@ -59,12 +57,5 @@ export const habitPopup = () => {
       : isBeingRead(h)
         ? '<div class="orig">Lecture…</div>'
         : ''
-  }<div class="lab"><b>Quels jours</b></div><div class="hbd">${[1, 2, 3, 4, 5, 6, 0].map(i => renderPill(dayNames[i].replace('.', ''), `hday|${h.id}|${i}`, h.days.includes(i))).join('')}</div><div class="ps" style="margin-top:calc(5*var(--u))">${[
-    ['Tous les jours', '0123456'],
-    ['Du lundi au vendredi', '12345'],
-  ]
-    .map(([t, v]) => renderPill(t, `hdays|${h.id}|${v}`, k == v))
-    .join(
-      '',
-    )}</div><div class="lab"><b>Période</b></div><div class="ps">${renderPill('Début : ' + shortDate(h.from) + ' ▾', 'dpick|hf|' + h.id)}${renderPill(h.to ? 'Fin : ' + shortDate(h.to) + ' ▾' : 'Choisir une fin', 'dpick|ht|' + h.id)}${renderPill('Sans fin', 'hto|' + h.id, !h.to)}</div><div class="go">${renderPill('Supprimer', 'hbdel|' + h.id)}${renderPill('OK', 'popx', 1)}</div>`;
+  }${habitSettings(h)}<div class="go">${renderPill('Supprimer', 'hbdel|' + h.id)}${renderPill('OK', 'popx', 1)}</div>`;
 };

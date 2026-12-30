@@ -435,3 +435,40 @@
 .hbd .p {
   padding: 0;
 }
+.hbi {
+  margin-bottom: calc(4 * var(--u));
+}
+.hst {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: calc(16 * var(--u));
+}
+.hst b {
+  display: block;
+  font-size: calc(20 * var(--u));
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.hst span {
+  font-size: calc(8.5 * var(--u));
+  color: #4a4a4a;
+}
+.hmt {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: calc(6 * var(--u));
+  font-size: calc(9 * var(--u));
+}
+.hmt span {
+  font-size: calc(8 * var(--u));
+  color: #4a4a4a;
+}
+.hmv button {
+  min-width: calc(24 * var(--u));
+  font-size: calc(13 * var(--u));
+}
+.hfin {
+  margin-top: calc(20 * var(--u));
+}
