@@ -3,6 +3,7 @@ import { plural } from '../lib/text.js';
 
 // Langue : la page est écrite en français ; en anglais, chaque texte est traduit juste avant l’affichage. L’encre (.hw) n’est jamais touchée.
 export const EN_PHRASES = {
+  Tout: 'All',
   'Tout est fait.': 'All done.',
   'Retirer du Focus': 'Remove from Focus',
   'Garder en vue': 'Keep in view',

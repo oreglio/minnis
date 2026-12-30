@@ -16,7 +16,7 @@ export const weekPages = {
       dn = t.filter(i => i.done).length,
       k = sortTasks(state.items.filter(i => i.k == 'd' && i.first >= m && i.first <= e)),
       ms = state.meets.filter(x => x.d >= m && x.d <= e);
-    const N = Math.floor(320 / state.rh),
+    const N = Math.floor(290 / state.rh),
       nk = Math.min(k.length, 3) || 1,
       nm = Math.min(ms.length, 4) || 1,
       nt = Math.max(3, N - nk - nm - 1),
@@ -44,7 +44,7 @@ export const weekPages = {
         })
         .join('')}</div>` +
       `<h3>Dans la semaine <span>${t.length ? `${dn} faite${dn > 1 ? 's' : ''} sur ${t.length}, ` : ''}sans jour précis</span></h3>${state.today > e ? renderPaged(t, nt, R) || '<div class="empty">Rien. Les tâches de chaque jour sont dans le jour.</div>' : renderSection(t, nt, R, 't', 'W' + m, '', undefined, Math.max(1, 3 - t.length), 1)}` +
-      `<h3>Décisions prises</h3>${renderPaged(k, 3, i => renderTaskRow(i)) || '<div class="empty">Aucune cette semaine.</div>'}<h3>Réunions</h3>${renderPaged(ms, 4, x => renderMeetingRow(x, 1)) || '<div class="empty">Aucune cette semaine.</div>'}`
+      `<h3 class="air">Décisions prises</h3>${renderPaged(k, 3, i => renderTaskRow(i)) || '<div class="empty">Aucune cette semaine.</div>'}<h3 class="air">Réunions</h3>${renderPaged(ms, 4, x => renderMeetingRow(x, 1)) || '<div class="empty">Aucune cette semaine.</div>'}`
     );
   },
   rev(m) {

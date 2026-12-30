@@ -52,7 +52,7 @@ This debug build is for trying things out: it installs as a separate app. **For 
 
 ## Sync with your phone
 
-Sync is off unless you build Minnis with the address of your own server. It takes a small machine and a domain name: see [Self-hosting](docs/SELF-HOSTING.md).
+Sync is off unless you build Minnis with the address of your own server. It takes a small machine and a domain name: the [self-hosting guide](docs/SELF-HOSTING.md) covers setup, checks and security.
 
 ## How it is made
 

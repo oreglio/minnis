@@ -52,7 +52,7 @@ Cette version debug sert à essayer : elle s'installe comme une app à part. **P
 
 ## La suite
 
-- [Héberger la synchro](docs/SELF-HOSTING.md) (en anglais)
+- [Guide d’auto-hébergement](docs/SELF-HOSTING.fr.md) : installation, vérification, sécurité
 - [Contribuer](CONTRIBUTING.md), [architecture](docs/ARCHITECTURE.md) et [format des données](docs/DATA-MODEL.md) (en anglais)
 
 ## Licence

@@ -12,6 +12,11 @@ def shot(n): open(f'{OUT}/{n}.png', 'wb').write(adb('exec-out', 'screencap', '-p
 def start():
     sh(f'am start -W -n {PKG}/app.folio.carnet.MainActivity'); time.sleep(2)
     pid = sh(f'pidof {PKG}'); adb('forward', 'tcp:9333', f'localabstract:webview_devtools_remote_{pid}')
+# Un émulateur qui démarre est saturé : le trait met alors plus de 200 ms à être écrit, contre 10 au calme, et la coupure passe avant lui
+for _ in range(60):
+    if float(sh('cat /proc/loadavg').split()[0]) < 6: break
+    time.sleep(3)
+else: sys.exit('émulateur trop chargé : essai non fait')
 adb('root'); time.sleep(1); adb('wait-for-device')  # écrire dans /dev/input
 sh('settings put global hide_error_dialogs 1; settings put secure immersive_mode_confirmations confirmed; wm size 1920x2560; wm density 300; settings put system screen_off_timeout 1800000; svc power stayon true')
 adb('install', '-r', '-t', sys.argv[4]); sh(f'pm clear {PKG}; logcat -c; rm -f /sdcard/Download/Minnis/minnis-* /sdcard/Download/Minnis/folio-*'); start()

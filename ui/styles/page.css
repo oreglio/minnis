@@ -84,6 +84,9 @@
   justify-content: space-between;
   align-items: baseline;
 }
+.pg h3.air {
+  margin-top: calc(24 * var(--u));
+}
 .pg h3 span {
   font-size: calc(7.5 * var(--u));
   font-weight: 400;

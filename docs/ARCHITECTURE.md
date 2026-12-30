@@ -72,7 +72,7 @@ One exception: the two switches of the Ultrafocus note bar (`ulto`) neither save
 
 A calculation is tested in `ui/test/`. A gesture or a screen is tested in `tests/`. Two of those tests talk to the logic directly, through `ui/test/page.js`.
 
-Let the emulator settle for a few minutes after it starts: `tablette6.py` uses fixed delays and can fail on a cold one.
+`tablette6.py` waits for the emulator to settle after it starts: under heavy load, a stroke takes over 200 ms to reach the database instead of about 10, and the test would cut the app before it.
 
 ## Minnis and Folio
 
