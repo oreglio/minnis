@@ -29,5 +29,5 @@ with P() as p:
         act(f'cfg|rh|{rh}')
         for f in ('open','none','late','done'):
             for v in ('date','place'): act('tf|f|'+f); act('tf|g|'+v); o=over(); ok(f'tient {rh} {f} {v}',o[0]<=1 and o[1]<=1,o)
-    act('tf|f|open'); act('tf|g|date'); g.locator('.row.all .ik').first.click(); shot(7); act('barch|c1'); act('open|c1'); act('go|all|'); ok('archivé : rien à ajouter',g.locator('.gh button').count()==0 and g.locator(Z).count()==0 and g.locator('text=+ Nouvelle tâche').count()==0)
+    act('tf|f|open'); act('tf|g|date'); g.locator('.row.all .sl').first.click(); shot(7); act('barch|c1'); act('open|c1'); act('go|all|'); ok('archivé : rien à ajouter',g.locator('.gh button').count()==0 and g.locator(Z).count()==0 and g.locator('text=+ Nouvelle tâche').count()==0)
     print('erreurs',err)

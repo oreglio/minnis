@@ -12,7 +12,7 @@ with P() as p:
     g.click('.ft >> text=Tâches'); ok('taches archivees masquees',g.locator(':is(text,.tw)',has_text='Camille').count()==0)
     g.click('.bk'); g.click('.mnu >> text=Gérer'); d.screenshot(path='l5.png'); g.locator('.arc >> text=Rouvrir').click(); ok('projet rouvert',g.locator('#rp >> text=P02').count()==1 and g.locator(':is(text,.tw)',has_text='Camille').count()>0)
     g.click('#rp >> text=P04'); g.click('text=Archiver'); g.click('text=Les garder actives'); ok('taches gardees dans B01',sum(i['place']=='B01' for i in st()['items'])==4)
-    g.click('.ft >> text=Tâches'); g.locator('.row.all .ik').nth(1).click(); k=len(st()['items']); g.click('#dev [data-a=mv]'); g.click('.pop >> text=Perso'); s=st(); ok('deplacee dans perso',len(s['items'])==k-1 and len(s['shelf']['c2']['items'])==6)
+    g.click('.ft >> text=Tâches'); g.locator('.row.all .sl').nth(1).click(); k=len(st()['items']); g.click('#dev [data-a=mv]'); g.click('.pop >> text=Perso'); s=st(); ok('deplacee dans perso',len(s['items'])==k-1 and len(s['shelf']['c2']['items'])==6)
     g.click('.sub >> text=Annuler'); ok('annuler deplacement',len(st()['items'])==k)
     op=sum(not i.get('done') for i in st()['items']); g.click('.bk'); g.click('.mnu >> text=Gérer'); g.locator('text=Continuer dans un nouveau').first.click(); d.screenshot(path='l6.png'); name(); s=st()
     ok(f'suite : {op} ouvertes reprises, ancien archive',len(s['items'])==op and s['books'][0]['arch'] and s['book'] not in('c1','c2') and len(s['meets'])==2 and 'P04' not in s['names']); ok('note de tache suivie',any(z.startswith('i') for z in s['zones'])); d.screenshot(path='l7.png')

@@ -11,7 +11,7 @@ with P() as p:
     for rh in ('Standard','Aéré'):
         nav('cfg',''); g.click(f'#dev >> text={rh}')
         for v in [('home',''),('inbox',''),('day','2026-12-28'),('list','2026-12-28'),('day','2026-12-30'),('tri',''),('week','2026-12-28'),('rev','2026-12-28'),('cal','2026-12-28'),('all',''),('notes',''),('find',''),('books',''),('bl','B02'),('proj','P02'),('meet','m1'),('item','2'),('note','i2~1'),('cfg','')]: nav(*v); chk((rh,)+v)
-        nav('all',''); L=g.locator('.row.all .ik'); 
+        nav('all',''); L=g.locator('.row.all .sl'); 
         for i in range(min(11,L.count())):
             L.nth(i).click()
             if i in(0,1,10): chk((rh,'selection',i+1))

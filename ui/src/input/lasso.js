@@ -1,3 +1,4 @@
+import { actions } from '../actions/registry.js';
 import { focusItems, setFocus } from '../focus/focus.js';
 import { boundsOf, strokePath } from '../ink/strokes.js';
 import { flushDrafts } from './drafts.js';
@@ -10,7 +11,14 @@ import { currentNotebook, state } from '../state/store.js';
 import { rowIdentity } from '../tasks/rows.js';
 import { render } from '../ui/refresh.js';
 
-// Lasso on the ink of a page: in a meeting it makes a task or erases, elsewhere it erases
+// Where a line taken out of these notes goes: the project of the meeting or of the task, or the list itself
+const placeOfNotes = k => {
+  const place = state.names[k]
+    ? k
+    : [...state.meets, ...state.items].find(o => (typeof o.id == 'string' ? o.id : 'i' + o.id) == k)?.place;
+  return state.names[place] && !state.names[place].arch ? place : null;
+};
+// Lasso on the ink of a page: it makes a task, a decision or a note, or erases
 export const lassoInk = (k, g) => {
   const b = boundsOf([
       {
@@ -36,12 +44,13 @@ export const lassoInk = (k, g) => {
       return n >= t * 0.4;
     });
   if (!l.length || currentNotebook().arch) return false;
-  const m = state.meets.find(m => m.id == k);
-  if (m)
+  // The page where the pen is tried, in Settings, is not a note
+  if (k != 'cfg')
     session.lassoDraft = {
       k: 't',
-      due: state.today,
-      place: m.place || null,
+      // What comes out of a project or a list waits there, like a line written in it
+      due: state.names[k] ? '' : state.today,
+      place: placeOfNotes(k),
       src: {
         z: k,
         ids: l.map(e => e.i),
@@ -81,6 +90,15 @@ export const endLasso = c => {
   const key = r => r.dataset.pk || rowIdentity(r.querySelector(':scope>button')?.dataset.a)?.join('|');
   c.s?.remove();
   if (!c.n) {
+    // With the lasso, a tap on a task selects it, as circling it does
+    const picked = !session.moveMode && c.t.closest?.('.ik')?.closest('.row[data-pick]');
+    if (picked && !currentNotebook().arch) {
+      session.holdFired = true;
+      flushDrafts();
+      actions.tog(picked.dataset.pick);
+      render();
+      return;
+    }
     const w = c.t.closest?.('.ik')?.closest('.row:not(.new):not(.all)'),
       k = !session.moveMode && w && !currentNotebook().arch && key(w);
     if (k) {
@@ -127,7 +145,7 @@ export const endLasso = c => {
   if (!currentNotebook().arch || state.view[0] == 'home')
     for (const w of rows) {
       const a = w.querySelector('.ik').dataset.a || '';
-      if (a.startsWith('tog|')) (session.pickedTasks.add(+a.slice(4)), hit++);
+      if (w.dataset.pick && !session.moveMode) (session.pickedTasks.add(+w.dataset.pick), hit++);
       else if (a.startsWith('ipk|')) (session.inboxPicks.add(+a.slice(4)), hit++);
       else {
         const k = key(w);

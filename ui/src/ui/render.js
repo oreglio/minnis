@@ -147,7 +147,8 @@ export const paintPage = () => {
         k = w.querySelector('.ik');
       w.dataset.pk = q;
       k.dataset.a = 'pk|' + q;
-      if (w.classList.contains('all')) w.querySelector('.mt').dataset.a = 'pk|' + q;
+      if (w.classList.contains('all'))
+        for (const e of w.querySelectorAll('.mt, .mt button')) e.dataset.a = 'pk|' + q;
       k.setAttribute('aria-label', 'Choisir pour déplacer');
       if (session.movePicks.has(q)) w.classList.add('pk');
     }

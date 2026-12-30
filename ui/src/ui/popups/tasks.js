@@ -49,7 +49,8 @@ export const repeatPopup = () => {
 };
 
 export const taskPickerPopup = () => {
-  const l = sortTasks(openPlaceTasks().filter(i => !i.done)).sort(
+  // Its own notes: nothing to attach
+  const l = sortTasks(openPlaceTasks().filter(i => !i.done && 'i' + i.id != session.lassoDraft.src.z)).sort(
       (a, b) => (b.place == session.lassoDraft.place) - (a.place == session.lassoDraft.place),
     ),
     n = 9,

@@ -1,5 +1,4 @@
 import { actions } from './registry.js';
-import { inkInNotebook } from '../ink/strokes.js';
 import { extraLines } from '../ink/zones.js';
 import { mondayOf } from '../lib/dates.js';
 import { root } from '../platform/env.js';
@@ -8,7 +7,7 @@ import { saveUndoPoint } from '../state/history.js';
 import { session } from '../state/session.js';
 import { notebookData, state } from '../state/store.js';
 import { orderKey, tasksOfDay } from '../tasks/queries.js';
-import { removeItems } from '../tasks/remove.js';
+import { keepOwnInk, removeItems } from '../tasks/remove.js';
 import { moveToPlace, schedule, setDone } from '../tasks/schedule.js';
 
 export const moveActions = {
@@ -183,12 +182,7 @@ export const moveActions = {
     if (t == 'i') return actions.rmi(x, +id);
     if (!x.meets.some(m => m.id == id)) return;
     // Meeting: what came out of it stays, with its own copy of the ink
-    for (const i of x.items)
-      for (const o of [i, ...(i.links || [])])
-        if (o.src?.z == id) {
-          o.e = inkInNotebook(x, o);
-          delete o.src;
-        }
+    keepOwnInk(x, new Set([id]));
     const ev = x.meets.find(m => m.id == id)?.ev;
     if (ev) state.agx = [...(state.agx || []), b + '|' + ev].slice(-500);
     x.meets = x.meets.filter(m => m.id != id);

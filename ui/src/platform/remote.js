@@ -45,6 +45,7 @@ import {
   notesOfDay,
   sortTasks,
   sourceMeeting,
+  sourceNotes,
   tasksOfDay,
   tasksOfWeek,
 } from '../tasks/queries.js';
@@ -149,6 +150,7 @@ export function connectRemote() {
       shortDay,
       sortTasks,
       sourceMeeting,
+      sourceNotes,
       taskHistory,
       tasksOfDay,
       tasksOfWeek,

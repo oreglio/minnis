@@ -10,11 +10,11 @@ with P() as p:
     for L,news,old,new,first in (('fr','Toutes les nouveautés','Plus anciennes','Plus récentes','Les nouveautés de chaque version'),('en','See all changes','Older','Newer','What changed in each version')):
         act('cfg|lang|'+L); act('go|cfg|'); act('majp'); g.wait_for_timeout(150); g.screenshot(path=f'{D}/news-pop-{L}.png'); g.click(f'.pop >> text={news}'); g.wait_for_timeout(150)
         ok(L+' : la page s’ouvre, la fenêtre se ferme',g.locator('.pop').count()==0 and first in T('.nws'),T('.col')); ok(L+' : version en tête',T('.nws b >> nth=0')==V); g.screenshot(path=f'{D}/news-{L}.png')
-        seen=[]; n=0
+        seen=[]; n=0; tops=[]
         while True:
-            n+=1; ok(f'{L} : page {n} tient',fit()<=1,fit()); seen+=g.locator('.nws b').all_inner_texts()
+            n+=1; ok(f'{L} : page {n} tient',fit()<=1,fit()); tops.append(g.locator('.nws b').first.inner_text()); seen+=g.locator('.nws b').all_inner_texts()
             if not g.locator(f'.col >> text={old}').count() or n>9: break
             g.click(f'.col >> text={old}'); g.wait_for_timeout(120)
-        ok(L+' : toutes, une seule fois',len(seen)==len(set(seen)) and seen[-1]=='0.4',seen); g.click(f'.col >> text={new}'); g.wait_for_timeout(100); ok(L+' : page d’avant',g.locator('.nws b').first.inner_text()==seen[(n-2)*12])
+        ok(L+' : toutes, une seule fois',len(seen)==len(set(seen)) and seen[-1]=='0.4',seen); g.click(f'.col >> text={new}'); g.wait_for_timeout(100); ok(L+' : page d’avant',g.locator('.nws b').first.inner_text()==tops[-2])
         act('go|news|zz'); ok(L+' : page inconnue, la première',T('.nws b >> nth=0')==V); g.click('.col .tabs button'); ok(L+' : retour aux réglages',g.locator('.nws').count()==0 and g.locator('.grp').count()>2)
     act('go|news|'); miss=g.evaluate('[...folioMiss]'); ok('rien d’oublié en anglais',not any('ouvea' in m or 'Plus ' in m for m in miss),miss); print('erreurs',err)

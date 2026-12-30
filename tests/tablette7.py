@@ -73,7 +73,7 @@ if True:
     def carnet(b):
         I = lambda id, k='t', **o: P.__setitem__(f'{b}/i/{id}', {'id': id, 'k': k, 'due': None, 'first': None, 'place': None, 'e': [trait(1), trait(2, 30)], 'c': J(-20), **o})
         I(1, due=T, first=J(-6), pri=True, mt=1798000000000); I(2, due=T, first=T, done=T, h='14:30'); I(3, w=L, place='P01'); I(4, place='B01', e=[texte('Appeler l’école, 10 € & plus')]); I(5, due=J(1), first=J(1), rep={'k': 'w', 'a': J(1)}); I(6, due=J(-2), first=J(-9))
-        I(7, 'd', due=T, first=T, place='P01', src={'z': 'm1', 'ids': [1, 2]}, e=[]); I(8, 'n', place='P01'); I(9, due=T, first=T, tx={'s': '8.0.24,8.30.54', 't': 'lue par la tablette'}, tv=1); I(10, due=T, first=T, links=[{'src': {'z': 'm1', 'ids': [3]}, 'e': []}, {'e': [trait(9)]}]); I(11, done=J(-40), due=J(-40), first=J(-41))
+        I(7, 'd', due=T, first=T, place='P01', src={'z': 'm1', 'ids': [1, 2]}, e=[]); I(8, 'n', place='P01'); I(9, due=T, first=T, tx={'s': '8.0.24,8.30.54', 't': 'lue par la tablette'}, tv=1); I(10, due=T, first=T, links=[{'src': {'z': 'm1', 'ids': [3]}, 'e': []}, {'e': [trait(9)]}]); I(12, place='P01', src={'z': 'P01', 'ids': [2]}, e=[]); I(13, due=T, first=T, src={'z': 'i1', 'ids': [1]}, e=[]); I(11, done=J(-40), due=J(-40), first=J(-41))
         P[f'{b}/m/m1'] = {'id': 'm1', 'd': T, 'h': '10:00', 'place': 'P01', 'e': [trait(1)]}; P[f'{b}/m/m2'] = {'id': 'm2', 'd': J(3), 'h': '', 'place': None, 'e': [texte('Point client')], 'ev': '78'}; P[f'{b}/m/m3'] = {'id': 'm3', 'd': J(-30), 'e': [trait(1)]}
         long = [trait(i, i % 300) if i % 9 else {**trait(i, i % 300), 'w': 3} for i in range(1, 251)]
         for c in range(3): P[f'{b}/z/m1/{c}'] = long[c*100:c*100+100]

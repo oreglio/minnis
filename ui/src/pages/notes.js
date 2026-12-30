@@ -71,7 +71,15 @@ export const notesPages = {
         : k.startsWith('rev')
           ? ['Bilan ' + weekLabel(k.slice(3)), goTo('rev', k.slice(3))]
           : [placeLabel(k, 16), goTo(k[0] == 'P' ? 'proj' : 'bl', k)];
-    return `<div class="eye"><button data-a="back">‹ Retour</button></div><div class="tabs">${[['pen', 'Écrire'], ...(m ? [['lasso', 'Entourer']] : []), ['rub', 'Gommer']].map(([q, l]) => renderPill(l, 'tool|' + q, state.tool == q)).join('')}</div><button class="nt" data-a="${to}" aria-label="Ouvrir la fiche">${t}</button>${renderZone(k, PAGE_HEIGHT, pg)}<div class="pgr">${Array.from(
+    return `<div class="eye"><button data-a="back">‹ Retour</button></div><div class="tabs">${[
+      ['pen', 'Écrire'],
+      ['lasso', 'Entourer'],
+      ['rub', 'Gommer'],
+    ]
+      .map(([q, l]) => renderPill(l, 'tool|' + q, state.tool == q))
+      .join(
+        '',
+      )}</div><button class="nt" data-a="${to}" aria-label="Ouvrir la fiche">${t}</button>${renderZone(k, PAGE_HEIGHT, pg)}<div class="pgr">${Array.from(
       {
         length: n,
       },

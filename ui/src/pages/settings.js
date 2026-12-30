@@ -1,7 +1,7 @@
 import { language } from '../i18n/language.js';
 import { renderZone } from '../ink/zones.js';
 import { escapeHtml } from '../lib/text.js';
-import { versions } from '../news/versions.js';
+import { newsPages } from '../news/pages.js';
 import { native, remote } from '../platform/env.js';
 import { renderNotebookDates } from '../settings/calendar.js';
 import { renderFontPicker } from '../settings/font-picker.js';
@@ -25,19 +25,15 @@ export const settingsPages = {
   },
   // news|<page>
   news(a) {
-    const n = 12,
-      pages = Math.ceil(versions.length / n),
-      p = Math.min(Math.max(+a || 0, 0), pages - 1);
+    const lang = language == 'en' ? 'en' : 'fr',
+      pages = newsPages(lang),
+      p = Math.min(Math.max(+a || 0, 0), pages.length - 1);
     return (
       renderHeader('RÉGLAGES', 'Nouveautés', '', renderPill('‹ Réglages', goTo('cfg', ''))) +
-      `<div class="nws raw">${versions
-        .slice(p * n, p * n + n)
-        .map(
-          x =>
-            `<b>${x.v}</b><ul>${x[language == 'en' ? 'en' : 'fr'].map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>`,
-        )
+      `<div class="nws raw">${pages[p]
+        .map(x => `<b>${x.v}</b><ul>${x[lang].map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>`)
         .join('')}</div><div class="ps">${p ? renderPill('‹ Plus récentes', goTo('news', p - 1)) : ''}${
-        p < pages - 1 ? renderPill('Plus anciennes ›', goTo('news', p + 1), 0, 'end') : ''
+        p < pages.length - 1 ? renderPill('Plus anciennes ›', goTo('news', p + 1), 0, 'end') : ''
       }</div>`
     );
   },

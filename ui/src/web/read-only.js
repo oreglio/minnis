@@ -85,11 +85,7 @@ const makeBlank = button => {
 const adaptButton = button => {
   const action = button.dataset.a.split('|'),
     [name] = action;
-  if (name == 'tog') {
-    button.dataset.a = 'go|item|' + action[1];
-    button.querySelector('.dot')?.remove();
-    return;
-  }
+  if (name == 'tog') return button.remove();
   if (name == 'hsel') return makeBlank(button);
   const request = requestFor(action);
   if (request) button.dataset.a = request;

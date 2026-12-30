@@ -2,6 +2,11 @@
 
 Written by `npm run changelog` from `ui/src/news/versions.js`. Do not edit by hand.
 
+## 0.39
+
+- Tasks: tapping a line opens it, the circle selects it
+- Circling works in all notes, no longer only in meetings
+
 ## 0.38
 
 - Create a list or a project from the phone or the computer

@@ -6,7 +6,7 @@ with P() as p:
     g.goto(U); g.wait_for_timeout(800); d=g.locator('#dev'); ok=lambda n,v:print('OK ' if v else 'ECHEC',n)
     st=lambda:json.loads(g.evaluate("localStorage.getItem('folio-maquette-1')"))
     over=lambda:g.evaluate("()=>{const c=document.querySelector('.col').getBoundingClientRect();return [...document.querySelectorAll('.col>*,.col .p')].some(e=>{const r=e.getBoundingClientRect();return r.bottom>c.bottom+2||r.right>c.right+3})}")
-    g.click('.ft >> text=Tâches'); g.click('text=Sans date 1'); g.locator('.row.all .ik').nth(1).click(); g.click('text=Fiche ›')
+    g.click('.ft >> text=Tâches'); g.click('text=Sans date 1'); g.locator('.row.all .ik').nth(1).click(); g.wait_for_timeout(50)
     z=g.locator('svg.zone').bounding_box(); m=g.mouse; m.move(z['x']+30,z['y']+40); m.down(); [m.move(z['x']+30+i*8,z['y']+40+(-8 if i%2 else 8)) for i in range(20)]; m.up()
     i=st()['view'][1]; ok('note ecrite sur la tache',len(st()['zones']['i%d'%i])==1); ok('fiche tient',not over())
     g.click('.ft >> text=Aujourd’hui'); g.locator('#dev [aria-label="Ouvrir la réunion"]').first.click(); g.click('text=Entourer'); t=g.locator('svg[data-z=m2] text').nth(2).bounding_box(); m.click(t['x']+40,t['y']+t['height']/2)

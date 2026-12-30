@@ -1,5 +1,5 @@
-import { inkOf, renderInk, resolveInk } from '../ink/strokes.js';
-import { strokesOnPage } from '../ink/zones.js';
+import { boundsOf, inkOf, renderInk, resolveInk } from '../ink/strokes.js';
+import { MAX_PAGES, PAGE_HEIGHT, strokesOnPage } from '../ink/zones.js';
 import { addDays, mondayOf } from '../lib/dates.js';
 import { placeNameIn } from '../notebooks/names.js';
 import { weekLabel } from '../state/date-labels.js';
@@ -233,3 +233,22 @@ export const sourceMeeting = i =>
         ...i.from,
         far: 1,
       };
+
+// Notes other than a meeting's: those of a task, a project, a list or a review. Its label and where it opens,
+// at the right page
+export const sourceNotes = o => {
+  const z = o.src?.z,
+    ink = z && inkOf(o);
+  if (!ink?.length || state.meets.some(m => m.id == z)) return null;
+  const label = state.names[z]
+    ? 'Notes ' + z
+    : z.startsWith('rev')
+      ? 'Bilan ' + weekLabel(z.slice(3))
+      : state.items.some(i => 'i' + i.id == z)
+        ? 'Notes de la tâche'
+        : null;
+  if (!label) return null;
+  const b = boundsOf(ink),
+    page = Math.min(MAX_PAGES, Math.floor((b[1] + b[3] / 2) / PAGE_HEIGHT) + 1);
+  return { label, action: goTo('note', z + '~' + Math.max(1, page)) };
+};

@@ -60,6 +60,8 @@ const taskButtons = task => {
     );
   if (meeting && !meeting.far)
     buttons.push(pill('‹ Réunion ' + app.shortDay(meeting.d), app.goTo('meet', meeting.id)));
+  const notes = app.sourceNotes(task);
+  if (notes) buttons.push(pill('‹ ' + notes.label, notes.action));
   return `<div class="tb wr">${buttons.join('')}</div>`;
 };
 const taskTitle = task =>

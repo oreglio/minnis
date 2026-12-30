@@ -17,14 +17,11 @@ export const selectionActions = {
       far = o => {
         if (!o.src || keep?.has(o.src.z)) return o;
         const l = from.zones[o.src.z]?.filter(e => o.src.ids.includes(e.i)),
+          m = from.meets.find(m => m.id == o.src.z),
           q = {
             ...o,
             e: l?.length ? l : o.e,
-            from: {
-              b: from.id,
-              z: o.src.z,
-              d: from.meets.find(m => m.id == o.src.z)?.d || state.today,
-            },
+            ...(m ? { from: { b: from.id, z: m.id, d: m.d } } : {}),
           };
         delete q.src;
         return q;

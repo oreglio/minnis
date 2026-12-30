@@ -5,6 +5,7 @@ import { startAutoReading } from '../reading/convert.js';
 import { saveUndoPoint } from '../state/history.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
+import { keepOwnInk } from '../tasks/remove.js';
 import { moveToPlace } from '../tasks/schedule.js';
 import { selectedPlaces } from '../ui/components.js';
 
@@ -136,6 +137,7 @@ export const placesActions = {
     const c = l[0][0];
     for (const i of state.items.filter(i => l.includes(i.place))) actions.rmi(state, i.id);
     for (const m of state.meets) if (l.includes(m.place)) m.place = null;
+    keepOwnInk(state, new Set(l));
     for (const k of l) {
       delete state.names[k];
       delete state.zones[k];

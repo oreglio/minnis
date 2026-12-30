@@ -12,6 +12,12 @@
   border: 1px solid #9a9a9a;
   margin: 0 calc(3 * var(--u)) 0 calc(4 * var(--u));
 }
+/* The circle alone is small: the finger gets the whole height and a margin around it */
+.row.all .sl {
+  align-self: stretch;
+  padding: 0 calc(3 * var(--u)) 0 calc(8 * var(--u));
+  margin-left: calc(-4 * var(--u));
+}
 :is(.sel, .pk) .dot {
   border: calc(3.5 * var(--u)) solid #1f1f1f;
 }

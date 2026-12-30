@@ -96,7 +96,9 @@ export const startErase = e => {
   if (o.src && b == state.book && inkOf(o) != o.e)
     return go(z, [], () => {
       session.eraseNotice = {
-        t: 'Écrite dans les notes de la réunion : gomme-la là-bas',
+        t: x.meets.some(m => m.id == o.src.z)
+          ? 'Écrite dans les notes de la réunion : gomme-la là-bas'
+          : 'Écrite dans tes notes : gomme-la là-bas',
       };
     });
   return go(

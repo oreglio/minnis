@@ -10,7 +10,7 @@ with P() as p:
     shot=lambda n:g.locator('#dev').screenshot(path=f'y{n}.png'); h2=lambda:g.locator('h2').inner_text(); D=lambda t:g.locator('.dg button').get_by_text(t,exact=True).click()
     if part=='a':
         nav('item','4'); g.click('.one >> text=Aujourd'); shot(1); ok('jours passes sans effet',g.locator('.dg button').count()==4 and g.locator('.dg i',has_text='27').count()==1); g.click('.pop >> text=›'); g.click('.pop >> text=›'); D('17'); ok('tache au 17 fevrier',it(4)['due']=='2027-02-17' and 'mer. 17 février' in g.locator('.one').inner_text(),it(4)); shot(2)
-        nav('all',''); g.locator('.row.all .ik').first.click(); shot(3); g.click('.bar >> text=Date'); g.click('.pop >> text=›'); D('9'); ok('selection au 9 janvier',any(i.get('due')=='2027-01-09' for i in st()['items']))
+        nav('all',''); g.locator('.row.all .sl').first.click(); shot(3); g.click('.bar >> text=Date'); g.click('.pop >> text=›'); D('9'); ok('selection au 9 janvier',any(i.get('due')=='2027-01-09' for i in st()['items']))
         nav('meet','m2'); shot(4); g.click('.bigink >> text=10:00'); shot(5); g.click('.pop >> text=15 h'); ok('heure',mt('m2')['h']=='15:00'); g.click('.pop >> text=:30'); ok('minutes, puis ferme',mt('m2')['h']=='15:30' and g.locator('.pop').count()==0)
         g.click('.bigink >> text=lun. 28'); g.locator('.dg button').get_by_text('30',exact=True).click(); ok('reunion au 30',mt('m2')['d']=='2026-12-30')
         nav('day','2026-12-28'); z=g.locator('svg[data-new^="m|"]').first.bounding_box(); g.mouse.move(z['x']+20,z['y']+8); g.mouse.down(); [g.mouse.move(z['x']+20+k*9,z['y']+8+(k%2)*8) for k in range(8)]; g.mouse.up(); g.wait_for_timeout(1500); g.click('.duo >> text=heure'); g.click('.pop >> text=9 h'); g.click('.pop >> text=Fermer'); ms=[m for m in st()['meets'] if m['d']=='2026-12-28']; ok('nouvelle reunion : heure depuis la ligne',sorted(m['h'] for m in ms)==['09:00','14:00'],ms); ok('rangees par heure',g.locator('.duo').inner_text().index('09:00')<g.locator('.duo').inner_text().index('14:00')); shot(6)
@@ -25,7 +25,7 @@ with P() as p:
         for a,k,aft,w in (('2027-01-31','m','2027-01-31','2027-02-28'),('2027-01-31','m','2027-02-28','2027-03-31'),('2027-01-01','wd','2027-01-01','2027-01-04'),('2026-12-21','w','2027-01-13','2027-01-18')):
             act(f'setd|3|{aft}'); g.evaluate("([a,k])=>{}",[a,k]); act('rset|3|'+k); s=st(); [i for i in s['items'] if i['id']==3][0]['rep']['a']=a; g.evaluate("s=>localStorage.setItem('folio-maquette-1',s)",json.dumps(s)); g.reload(); g.wait_for_timeout(300); act('chk|3'); x=it(it(3)['nx']); ok(f'{k} depuis {a}, apres {aft}',x['due']==w,x['due']); act('chk|3')
         act('rset|3|'); act('chk|3'); ok('ne plus repeter',not it(3).get('nx'))
-        nav('all',''); g.locator('.row.all').first.locator('.ik').click(); 
+        nav('all',''); g.locator('.row.all').first.locator('.sl').click(); 
         nav('cfg',''); shot(10); g.click('.col button >> text=Épais'); ok('trait epais',st()['pw']==1.8 and g.evaluate("getComputedStyle(document.querySelector('.pg')).getPropertyValue('--pw')")=='1.8'); o=g.evaluate("(()=>{const c=document.querySelector('.col');return c.scrollHeight-c.clientHeight})()"); ok('reglages tiennent',o<=1,o)
     if part=='c':
         nav('books',''); shot(11); g.locator('.bkc',has_text='Work').locator('text=Dupliquer').click(); shot(12); a=st(); g.click('.pop >> text=Tout copier')

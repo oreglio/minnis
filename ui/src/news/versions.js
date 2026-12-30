@@ -2,6 +2,17 @@
 // (npm run changelog). The first one must be the version in app/build.gradle.kts.
 export const versions = [
   {
+    v: '0.39',
+    fr: [
+      'Tâches : toucher une ligne ouvre sa fiche, le rond la sélectionne',
+      'Entourer marche dans toutes les notes, plus seulement dans les réunions',
+    ],
+    en: [
+      'Tasks: tapping a line opens it, the circle selects it',
+      'Circling works in all notes, no longer only in meetings',
+    ],
+  },
+  {
     v: '0.38',
     fr: [
       'Créer une liste ou un projet depuis le téléphone ou l’ordinateur',

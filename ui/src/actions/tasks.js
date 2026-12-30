@@ -1,6 +1,7 @@
 import { actions } from './registry.js';
 import { editHabit, habitPanel } from '../habits/habits.js';
 import { addDays, mondayOf } from '../lib/dates.js';
+import { activePlaces } from '../notebooks/places.js';
 import { remote } from '../platform/env.js';
 import { shortDate } from '../state/date-labels.js';
 import { saveUndoPoint } from '../state/history.js';
@@ -288,8 +289,17 @@ export const tasksActions = {
       ...newDates(session.lassoDraft.k, session.lassoDraft.due),
     };
     if (o.k == 'd') o.first = state.today;
+    // Without a date or a place it would be in no list
+    if (!o.due && !o.w) o.place ??= activePlaces('B')[0] || null;
     state.items.push(o);
     session.lassoDraft = null;
     state.tool = 'pen';
+    // A meeting lists what came out of it; other notes say it
+    if (!state.meets.some(m => m.id == o.src.z))
+      session.eraseNotice = {
+        t: { t: 'Tâche créée', d: 'Décision créée', n: 'Note créée' }[o.k],
+        v: goTo('item', o.id),
+        u: 1,
+      };
   },
 };
