@@ -1,9 +1,10 @@
 import { inkOf, isSameInk, signatureOf } from '../ink/strokes.js';
 import { notebookData, state } from '../state/store.js';
 
-// Tout ce qui se lit pareil : tâches, habitudes, noms de listes, de projets et de carnets.
+// Everything that is read the same way: tasks, habits, names of lists, projects and notebooks.
 
-// Tâches et habitudes se lisent pareil. Une habitude a un identifiant en texte (« h12 »), qui est aussi sa clé de lecture ; elle se remplace, sans être modifiée sur place
+// Tasks and habits are read the same way. A habit has a text identifier ("h12"), which is also its reading
+// key; it is replaced, never changed in place
 export const readingKey = i => (typeof i.id == 'string' ? i.id : 'x' + i.id);
 export const readableLines = x => [
   ...(x?.items || []),
@@ -16,12 +17,13 @@ export const findReadable = id =>
   (state.names[String(id).slice(1)] && id[0] == 'n'
     ? placeAsReadable(state, id.slice(1))
     : notebookAsReadable(String(id)[0] == 'k' && state.books.find(b => b.id == id.slice(1))));
-// Un nom de liste ou de projet n’a pas d’identifiant à lui : « nP01 », sa clé de lecture
+// The name of a list or project has no identifier of its own: "nP01" is its reading key
 export const placeAsReadable = (x, k) => ({
   ...x.names[k],
   id: 'n' + k,
 });
-// Un nom de carnet est dans S.books : « kc1 ». Sa lecture est gardée avec le contenu de ce carnet, ouvert ou non
+// The name of a notebook is in S.books: "kc1". Its reading is kept with the content of that notebook, open or
+// not
 export const notebookAsReadable = b =>
   b
     ? {

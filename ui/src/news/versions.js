@@ -1,5 +1,5 @@
-// Les nouveautés, de la plus récente à la plus ancienne. La page « Nouveautés » et CHANGELOG.md viennent d’ici
-// (npm run changelog). La première doit être la version de app/build.gradle.kts.
+// What is new, latest first. The "What's new" page and CHANGELOG.md come from here
+// (npm run changelog). The first one must be the version in app/build.gradle.kts.
 export const versions = [
   {
     v: '0.37',

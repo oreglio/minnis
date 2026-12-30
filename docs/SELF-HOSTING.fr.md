@@ -114,7 +114,7 @@ Relance-le après chaque mise à jour ou changement de proxy.
 - **Le QR code est une clé.** Qui le photographie peut tout lire. Qui tient ton téléphone déverrouillé aussi.
 - **Le serveur voit quelques traces :** adresses IP, heures, nombre et taille des éléments. Minnis ne tient aucun journal d'accès, et le Caddy fourni ici non plus. Ton hébergeur, peut-être.
 - **Le stockage de la tablette** est protégé par Android et ton verrouillage d'écran, pas par Minnis.
-- **Aucun audit extérieur** n'a été fait. Le code est court et ouvert : l'essentiel est dans [`server.py`](../web/server.py), [`boot.js`](../web/boot.js) et [`Vault.kt`](../app/src/main/java/app/folio/carnet/Vault.kt).
+- **Aucun audit extérieur** n'a été fait. Le code est court et ouvert : l'essentiel est dans [`server.py`](../web/server.py), [`ui/src/web/vault/`](../ui/src/web/vault/) et [`Vault.kt`](../app/src/main/java/app/folio/carnet/Vault.kt).
 
 ### Sécuriser la machine
 

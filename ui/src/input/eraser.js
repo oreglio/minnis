@@ -20,7 +20,7 @@ export const isUnderPoint = (e, x, y) => {
   const b = boundsOf([e]);
   return x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3];
 };
-// Bouton du stylet (ou bout gomme) maintenu : on gomme, où qu’on ait écrit, sans changer d’outil
+// Pen button (or eraser end) held: we erase, wherever it was written, without changing tool
 export const isErasing = e => !!(e.buttons & 34) || (e.pointerType == 'pen' && !!native?.rubbing());
 export const eraseFromList = (c, x, y) => {
   for (let i = c.es.length; i--;)
@@ -78,7 +78,8 @@ export const startErase = e => {
     id = it ? a.at(-1) : v[1] == 'meet' ? v[2] : 0,
     o = id && (it ? x.items : x.meets).find(o => o.id == id);
   if (!o || state.books.find(q => q.id == b).arch) return false;
-  // Titre tapé : c’est du texte, pas un dessin. Une zone invisible posée dessus reçoit la gomme, le temps du geste
+  // Typed title: it is text, not a drawing. An invisible zone on top receives the eraser, for the time of the
+  // gesture
   if (!z) {
     const l = o.src ? inkInNotebook(x, o) : o.e || [];
     if (l.length != 1 || !l[0].t || (o.tv && o.tx)) return false;
@@ -90,7 +91,8 @@ export const startErase = e => {
     z.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;max-width:none`;
     ik.append(z);
   }
-  // Encre lue dans les notes d’une réunion : elle se gomme là-bas, sinon on abîmerait les notes sans le voir
+  // Ink read from the notes of a meeting: it is erased there, otherwise we would damage the notes without
+  // seeing it
   if (o.src && b == state.book && inkOf(o) != o.e)
     return go(z, [], () => {
       session.eraseNotice = {

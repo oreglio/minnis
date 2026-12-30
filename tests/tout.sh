@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Tous les essais de la page, en parallèle : tests/tout.sh <python avec playwright>
+# Every test of the page, in parallel: tests/tout.sh <python with playwright>
 cd ${0:h}; U=file://${PWD:h}/app/src/main/assets/index.html; rm -f t*.log
 go(){ (timeout 85 $PY -I $1.py $U ${2:-.} $3 > "$1${3// /}.log" 2>&1 || echo "Error : arrêté, sortie $?" >> "$1${3// /}.log") & }; PY=$1
 for x in 4 6 7 8 9 10 11 13 15 17 18 20 21 22 23 24 26 27 28; do go t$x; done; wait

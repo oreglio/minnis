@@ -19,8 +19,8 @@
     "changelog": "node changelog.mjs",
     "watch": "node build.mjs --watch",
     "test": "node --import ./test/browser.js --test \"test/*.test.js\"",
-    "lint": "eslint . && prettier --check src styles test \"*.{js,mjs,json}\"",
-    "format": "prettier --write src styles test \"*.{js,mjs,json}\"",
+    "lint": "eslint . && prettier --config .prettierrc.json --check src styles test \"*.{js,mjs,json}\" \"../web/*.{js,css}\"",
+    "format": "prettier --config .prettierrc.json --write src styles test \"*.{js,mjs,json}\" \"../web/*.{js,css}\"",
     "check": "npm run lint && npm test && npm run build"
   }
 }

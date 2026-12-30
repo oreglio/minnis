@@ -19,7 +19,7 @@ export const focusPages = {
       rest = [...o.filter(i => i != cur), ...dn],
       d = state.today,
       nb = i => (i.done ? dn.indexOf(i) + 1 : dn.length + o.filter(x => x.k).indexOf(i) + 1);
-    // La place se partage : un grand bloc, puis autant de lignes qu’il faut
+    // The room is shared: one large block, then as many lines as needed
     const H = cur ? [470, 350, 296, 236, 212, 212, 212][rest.length] || 156 : rest.length > 8 ? 110 : 200,
       r = Math.max(
         22,
@@ -40,7 +40,7 @@ export const focusPages = {
             : '')),
       n = ty ? ty.length : 0,
       big = H > 280 ? 1.25 : 1;
-    // Une idée qui passe se note sans quitter la page. Écrite puis oubliée, elle est gardée quand même.
+    // A passing idea is noted without leaving the page. Written then forgotten, it is kept all the same.
     const note = session.quickNoteKept ? 'kept' : session.quickNote;
     const kept = { day: 'Aujourd’hui', focus: 'Focus' }[session.quickNoteTo] || 'Gardé';
     if (note == 'kept') session.quickNote = session.quickNoteKept = 0;

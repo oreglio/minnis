@@ -81,7 +81,8 @@ export const tasksPages = {
       G.set('Sans date', []);
     if (can && session.tasksFilter.g == 'place' && !G.size)
       G.set(session.tasksFilter.p || (session.tasksFilter.f == 'none' ? b1 : 'Sans projet ni liste'), []);
-    // Où va une tâche écrite dans une section : [échéance, rangement], ou rien si la section ne se remplit pas à la main
+    // Where a task written in a section goes: [due date, place], or nothing if the section is not filled by
+    // hand
     const to = h =>
       !can || h == 'Reportées'
         ? null
@@ -121,7 +122,7 @@ export const tasksPages = {
           i,
         });
     }
-    // Pages plutôt que défilement : plus net sur e-ink. Un titre ne finit jamais seul en bas.
+    // Pages rather than scrolling: sharper on e-ink. A title never ends up alone at the bottom.
     const n = Math.floor(352 / (state.rh + 3)),
       pg = [];
     let c = [];

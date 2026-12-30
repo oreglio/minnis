@@ -33,7 +33,8 @@ export const doneHeading = (t, n) =>
   state.view[1] != state.today || currentNotebook().arch
     ? t
     : `<button class="hdt" data-a="hdn">${t}</button>` + doneToggle(n);
-// Tout est affiché : un œil barré, pour masquer les faites. Masquées : leur nombre dans un cercle, pour les revoir
+// Everything shown: a crossed-out eye, to hide done tasks. Hidden: their number in a circle, to see them
+// again
 export const doneToggle = n =>
   n || state.hdn
     ? `<button class="hdp" data-a="hdn" aria-pressed="${!!state.hdn}" aria-label="${state.hdn ? 'Tâches faites masquées' : 'Masquer les tâches faites'}">${state.hdn ? `<i>${n || 0}</i>` : HIDE_ICON}</button>`
@@ -57,7 +58,8 @@ export const renderPaged = (l, n, f, mid = '') => {
     `<div class="row mr"><i></i><span>${p ? `<button data-a="cutp|${k}|${p - 1}"><b>‹ Précédentes</b></button>` : ''}${left > 0 || (p && isDayView() && l[0].k == 't') ? (isDayView() && l[0].k == 't' ? `<button data-a="dallon"><b>Tout voir, ${l.length - c} de plus ›</b></button>` : `<button data-a="cutp|${k}|${p + 1}"><b>${left} de plus ›</b></button>`) : ''}</span></div>`
   );
 };
-// Une section : ses lignes, puis de quoi écrire. S’il reste des tâches cachées, les lignes vides ajoutées leur cèdent la place.
+// A section: its lines, then room to write. If tasks are still hidden, added empty lines give them their
+// place.
 export const renderSection = (l, n, f, k, due, place, w, base = 1, fill) => {
   const u = Math.min(Math.max(0, extraLines(lineKey(k, due, place))), Math.max(0, l.length - n));
   return renderPaged(l, n + u, f, renderEmptyLines(k, due, place, w, base - u, fill));
@@ -71,7 +73,7 @@ export const dropHereButton = on =>
   })
     ? `<button class="p dst put" data-a="pkpri|${on}">Mettre ici</button>`
     : '';
-// Ce que désigne une ligne, d’après son premier bouton : i|carnet|tâche ou m|carnet|réunion
+// What a line stands for, from its first button: i|notebook|task or m|notebook|meeting
 export const rowIdentity = d => {
   const a = (d || '').split('|');
   return a[0] == 'chk'

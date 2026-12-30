@@ -160,8 +160,9 @@ export function listenForPen() {
     if (session.stroke.n && !session.stroke.q)
       session.stroke.n.setAttribute('d', strokePath(session.stroke.p));
   });
-  // Gomme sur une ligne : sans ceci, le glissé devient un défilement et Android coupe le geste après la première lettre.
-  // Les traits gommés sont cachés, pas retirés : retirer celui sous le stylet couperait aussi le geste.
+  // Eraser on a line: without this, the drag becomes a scroll and Android cuts the gesture after the first
+  // letter.
+  // Erased strokes are hidden, not removed: removing the one under the pen would cut the gesture too.
   for (const t of ['touchstart', 'touchmove'])
     root.addEventListener(
       t,

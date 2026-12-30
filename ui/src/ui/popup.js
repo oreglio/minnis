@@ -13,7 +13,7 @@ import {
   taskPickerPopup,
 } from './popups/tasks.js';
 
-// Une fenêtre par valeur de session.popup.t ; à défaut, celle qui demande un nom.
+// One popup per value of session.popup.t; by default, the one that asks for a name.
 const popups = {
   kind: kindPopup,
   rew: rewritePopup,

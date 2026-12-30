@@ -9,7 +9,7 @@ import { newDates } from '../tasks/schedule.js';
 
 export const inboxActions = {
   keepq() {
-    // Ultrafocus : le crayon dit où c’est rangé. Rien d’écrit : la barre se referme.
+    // Ultrafocus: the pencil says where it goes. Nothing written: the bar closes.
     if (state.view[0] == 'ult') {
       session.quickNote = 0;
       return;

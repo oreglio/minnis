@@ -8,7 +8,7 @@ import { session } from '../state/session.js';
 import { state } from '../state/store.js';
 
 export const writingActions = {
-  // Réécrire : une copie de l’encre, recadrée. Rien ne change avant « Enregistrer ».
+  // Rewrite: a copy of the ink, cropped. Nothing changes before "Save".
   rew(id) {
     const i = state.hab?.[id] || state.items.find(x => x.id == id),
       l = inkOf(i),
@@ -36,7 +36,7 @@ export const writingActions = {
     };
     session.popup.k = [...session.popup.e];
   },
-  // Écrite dans une réunion : la page de réunion ne change pas, le lien reste (src sans tracés)
+  // Written in a meeting: the meeting page does not change, the link stays (src without strokes)
   rewok() {
     if (!session.popup.e.length) return;
     saveUndoPoint();

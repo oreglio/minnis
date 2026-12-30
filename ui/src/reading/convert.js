@@ -8,7 +8,8 @@ import { notebookData, save, state } from '../state/store.js';
 import { renderPill } from '../ui/components.js';
 import { render } from '../ui/refresh.js';
 
-// Dans l’app : lecture sur la tablette, ligne par ligne, par petits lots. Points et accents rejoignent la ligne la plus proche.
+// In the app: reading happens on the tablet, line by line, in small batches. Dots and accents join the
+// nearest line.
 export const splitRows = l => {
   const a = l.map((e, n) => {
       const b = boundsOf([e]);
@@ -52,7 +53,7 @@ export const splitRows = l => {
     }
   return out.map(r => r.l.sort((x, y) => x.n - y.n).map(x => x.e.p));
 };
-// En attente de lecture : la ligne « Original » garde sa place, pour que la page ne saute pas quand le texte arrive
+// Waiting to be read: the "Original" line keeps its place, so the page does not jump when the text arrives
 export const isBeingRead = i => !!(i.av && native?.reader() == 'ready');
 export const readNext = () => {
   if (session.readingStatus || native.reader() != 'ready') return;
@@ -162,8 +163,8 @@ export const receiveReading = l => {
   }
   refreshSearch();
 };
-// av : écrite avec « Aa » allumé, à passer en texte dès qu’elle est lue. Gardé avec la tâche : survit à une fermeture.
-// Illisible : l’encre reste, sans rien dire.
+// av: written with "Aa" on, to be turned to text once read. Kept with the task: survives a restart.
+// Unreadable: the ink stays, silently.
 export const applyAutoReading = () => {
   let n = 0;
   for (const b of state.books) {
@@ -216,7 +217,7 @@ export const startAutoReading = () => {
   }
   readNext();
 };
-// « Aa » sur un nom écrit à la main ; un nom tapé est déjà du texte
+// "Aa" on a handwritten name; a typed name is already text
 export const nameTextButtons = (k, o = state.names[k], i = 'n' + k) => {
   return !o.e?.some(e => !e.t) || o.t
     ? ''

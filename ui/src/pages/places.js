@@ -20,7 +20,7 @@ export const placesPages = {
         ? []
         : sortTasks(state.items.filter(i => i.place == k && isShownInLists(i) && pl(i))),
       po = P.filter(i => !i.done).length,
-      // Déjà planifiées : visibles en bas, en gris, sans se mélanger à ce qui attend
+      // Already planned: visible at the bottom, in grey, without mixing with what is waiting
       n = Math.max(4, Math.floor(400 / state.rh) - (P.length ? Math.min(P.length, 4) + 2 : 0)),
       two = !!state.b2,
       q = two ? 2 * n : n,
@@ -76,7 +76,7 @@ export const placesPages = {
       }`
     );
   },
-  // Toutes les listes, ou tous les projets : ouvrir au toucher, choisir avec le rond pour agir dessus
+  // All the lists, or all the projects: a tap opens, the circle selects to act on several
   hub(v) {
     const c = v[0],
       Z = !!v[1],

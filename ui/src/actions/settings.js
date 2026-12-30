@@ -10,7 +10,7 @@ export const settingsActions = {
     state[k] = k == 'rh' || k == 'pw' ? +v : v;
   },
   fnt(k) {
-    if (remote) remote.font(session.fontTarget, k);
+    if (remote) remote.chosenFont(session.fontTarget, k);
     else if (session.fontTarget) state.fw = k;
     else state.fn = k;
     applyFonts();

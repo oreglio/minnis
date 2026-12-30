@@ -1,7 +1,8 @@
 import { isRealDate } from '../lib/dates.js';
 
-// Une sauvegarde restaurée remplace tout : avant de l’accepter, vérifier que chaque écran saura la lire.
-// Rend le premier défaut trouvé, ou ''. Un champ inconnu ou absent n’est pas un défaut : les anciennes versions en ont moins.
+// A restored backup replaces everything: before accepting it, check that every screen can read it.
+// Returns the first fault found, or ''. An unknown or missing field is not a fault: older versions have
+// fewer.
 const isNumber = v => typeof v == 'number' && Number.isFinite(v);
 const isObject = v => !!v && typeof v == 'object' && !Array.isArray(v);
 const isInk = l =>
@@ -13,7 +14,7 @@ const isInk = l =>
         : Array.isArray(s?.p) && s.p.length >= 2 && s.p.length % 2 == 0 && s.p.every(isNumber),
     ));
 const isSource = s => s == null || (typeof s.z == 'string' && Array.isArray(s.ids));
-// Vide sous toutes ses formes : pas de date
+// Empty in all its forms: no date
 const isDay = d => !d || isRealDate(d);
 const isNamed = o => isObject(o) && isInk(o.e) && (o.t == null || typeof o.t == 'string');
 

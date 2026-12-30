@@ -31,7 +31,7 @@ export const focusActions = {
     session.quickNoteKept = 0;
     state.tool = 'pen';
   },
-  // Une ligne du focus est une tâche du jour : l’œil allume la date, éteindre la date éteint l’œil
+  // A line in focus is a task of the day: the eye turns the date on, turning the date off turns the eye off
   ulto(k) {
     const to = session.quickNoteTo;
     session.quickNoteTo = k == 'focus' ? (to == 'focus' ? 'day' : 'focus') : to ? '' : 'day';
@@ -55,7 +55,7 @@ export const focusActions = {
     session.choosingFocus = false;
   },
   fot(id) {
-    // Dans l’ordre d’Ultrafocus : choisir une ligne de plus ne le défait pas
+    // In Ultrafocus order: choosing one more line does not undo it
     const l = ultrafocusItems()
       .filter(i => !i.done)
       .map(i => String(i.id));

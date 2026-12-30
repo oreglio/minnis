@@ -29,7 +29,7 @@ export const renderSafely = () => {
     paintPage();
   }
 };
-// La vue « Liste » n’existe plus : un ancien état ou un retour qui y mène ouvre le jour
+// The "List" view no longer exists: an old state or a way back leading to it opens the day
 export const paintPage = () => {
   if (state.view[0] == 'list') state.view = ['day', state.view[1]];
   if (remote) applyFonts();
@@ -38,8 +38,8 @@ export const paintPage = () => {
   if (state.view[0] == 'ult' && (remote || !ultrafocusItems().length)) state.view = ['day', state.today];
   const [n, a] = state.view,
     ws = notebookWeeks();
-  if (remote?.phone()) {
-    remote.page(
+  if (remote?.isPhone()) {
+    remote.renderPhone(
       root,
       language == 'en'
         ? () => {
@@ -80,7 +80,7 @@ export const paintPage = () => {
   }
   const ct = ck == session.pageKey ? root.querySelector('.col')?.scrollTop || 0 : 0;
   session.pageKey = ck;
-  // Une seule sélection à la fois : en mode Déplacer, celle de la page Tâches passe dans celle du mode
+  // One selection at a time: in Move mode, the one from the Tasks page goes into the mode's own
   if (session.moveMode && session.pickedTasks.size) {
     for (const i of session.pickedTasks) session.movePicks.add(['i', state.book, i].join('|'));
     session.pickedTasks.clear();
@@ -161,7 +161,7 @@ export const paintPage = () => {
           e.classList.add('dst');
       }
     }
-  remote?.clean(root);
+  remote?.adaptPage(root);
   if (language == 'en') {
     translateTree(root);
     translationObserver.takeRecords();
@@ -181,7 +181,7 @@ export const paintPage = () => {
   const rw = document.getElementById('rw');
   for (const e of root.querySelectorAll('.rl'))
     if (e.id in session.railScroll) e.scrollTop = session.railScroll[e.id];
-  // La semaine en cours en tête ; les précédentes restent au-dessus, en faisant défiler
+  // The current week comes first; earlier ones stay above, by scrolling
   if (!('rw' in session.railScroll)) {
     const j = ws.findIndex(m => m >= mondayOf(state.today)),
       i = j < 0 ? ws.length - 1 : j;

@@ -1,7 +1,7 @@
 import { session } from './session.js';
 import { state } from './store.js';
 
-// Copie pour Annuler : les listes de tracés sont partagées, jamais modifiées sur place
+// Copy for Undo: stroke lists are shared, never changed in place
 export const snapshot = o =>
   Array.isArray(o)
     ? Array.isArray(o[0]?.p)

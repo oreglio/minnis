@@ -10,7 +10,7 @@ try:
   with P() as p:
     b=p.chromium.launch(channel='chrome'); g0=b.new_page(); g0.goto(sys.argv[2]); g0.wait_for_timeout(300); g0.evaluate(ACT,'go|all|'); j=json.loads(g0.evaluate("localStorage['folio-maquette-1']")); j.update(hab=hab,hbv=1,today=str(T)); t.push(rec(j),full=True,p=t.door())
     for n,v in (('téléphone',{'viewport':{'width':390,'height':844},'is_mobile':True,'has_touch':True}),('ordinateur',{'viewport':{'width':1240,'height':1000}})):
-        g=b.new_context(**v).new_page(); g.set_default_timeout(5000); g.on('pageerror',lambda x:err.append(str(x))); g.goto(s.url+'/#'+t.code); g.wait_for_selector('.ph,.pg'); g.wait_for_timeout(600); ph=n=='téléphone'; view=lambda:g.evaluate('()=>FolioRO.api.S.view')
+        g=b.new_context(**v).new_page(); g.set_default_timeout(5000); g.on('pageerror',lambda x:err.append(str(x))); g.goto(s.url+'/#'+t.code); g.wait_for_selector('.ph,.pg'); g.wait_for_timeout(600); ph=n=='téléphone'; view=lambda:g.evaluate('()=>FolioRO.app.state.view')
         g.evaluate(ACT,'go|hab|')
         if ph:
             for w in (320,390,430):
@@ -22,6 +22,6 @@ try:
         a=g.evaluate("()=>[...document.querySelectorAll(document.querySelector('.ph')?'.ph .b [data-a]':'.col [data-a]')].map(e=>e.dataset.a.split('|')[0])"); ok(n+' : rien à y changer',set(a)<={'back','hbmo'},a)
         g.locator('[aria-label="Mois précédent"]').first.click(); g.wait_for_timeout(100); ok(n+' : mois précédent',view()[1].startswith('h1~'),view()); g.locator('[data-a="back"]').first.click(); g.wait_for_timeout(100); ok(n+' : retour à la grille',view()[0]=='hab',view())
         for q in ('hbdel|h1','hday|h1|1','rew|h1','hto|h1'): g.evaluate(ACT,q)
-        ok(n+' : rien ne part',g.evaluate('()=>FolioRO.queue.length')==0 and g.evaluate("()=>FolioRO.api.S.hab.h1.days.length")==7)
+        ok(n+' : rien ne part',g.evaluate('()=>FolioRO.queue.length')==0 and g.evaluate("()=>FolioRO.app.state.hab.h1.days.length")==7)
     print('erreurs',err)
 finally: s.stop()

@@ -3,12 +3,13 @@ import { DEMO_STORAGE_KEY, native, remote } from '../platform/env.js';
 import { DEMO_LISTS, DEMO_PROJECTS, NOTEBOOK_FIELDS, typedInk } from './schema.js';
 import { session } from './session.js';
 
-// Enregistrements : meta, puis carnet/i/tâche, carnet/m/réunion, carnet/z/zone/bloc de 100 tracés, carnet/x/champ
+// Records: meta, then notebook/i/task, notebook/m/meeting, notebook/z/zone/block of 100 strokes,
+// notebook/x/field
 export const STROKES_PER_CHUNK = 100;
 export const savedRecords = new Map();
 export let saveError = '';
 let onSave = () => {};
-// Prévenu après chaque enregistrement, avec l’erreur s’il y en a une : l’alerte n’attend pas le prochain rendu
+// Told after each save, with the error if there is one: the alert does not wait for the next drawing
 export const watchSaves = callback => {
   onSave = callback;
 };
@@ -16,8 +17,9 @@ const reportSave = error => {
   saveError = error;
   onSave(error);
 };
-// Un trait posé sur une ligne vide n’est pas encore une tâche, mais il est déjà enregistré, dès que le stylet se lève.
-// Coupée juste après, l’app le retrouve à l’ouverture. k : les traits déjà là avant une gomme, par leur rang.
+// A stroke on an empty line is not a task yet, but it is already saved, as soon as the pen lifts.
+// If the app is cut right after, it finds it on opening. k: the strokes already there before erasing, by
+// rank.
 const draftRecord = () =>
   Object.values(session.drafts).map(({ to, l, e, k }) => ({ to, l, e, k: k?.map(s => e.indexOf(s)) }));
 export const saveDrafts = () => {
@@ -28,14 +30,14 @@ export const saveDrafts = () => {
   const error = native.save(
     JSON.stringify(drafts.length ? { put: [['draft', text]], del: [] } : { put: [], del: ['draft'] }),
   );
-  // Un brouillon qui passe ne prouve pas que le reste est enregistré : seul save() retire l’alerte
+  // A draft that goes through does not prove the rest is saved: only save() removes the alert
   if (error) return reportSave(error);
   if (drafts.length) savedRecords.set('draft', text);
   else savedRecords.delete('draft');
 };
 export let recoveredDrafts = [];
-// Une sauvegarde peut venir d’ailleurs : aucun texte chargé ne doit pouvoir devenir du code.
-// Les textes écrits par la personne (t) restent entiers : ils sont échappés à l’affichage, partout.
+// A backup may come from anywhere: no loaded text must be able to become code.
+// Texts written by the person (t) stay whole: they are escaped on display, everywhere.
 export const UNSAFE_CHARS = /[<>"&]/g;
 export const sanitize = v =>
   typeof v == 'string'
@@ -96,8 +98,8 @@ export const unpackRecords = l => {
   for (const b in all) for (const k in all[b].zones) savedRecords.set('=' + b + k, all[b].zones[k]);
   return S;
 };
-// Ce qui dit si une ligne a changé depuis le dernier enregistrement. Un tracé posé ne change jamais : le reconnaître
-// suffit, sans relire ses points. Sinon chaque trait relirait toute l’encre de toutes les années.
+// Tells whether a line changed since the last save. A finished stroke never changes: recognising it
+// is enough, without reading its points again. Otherwise each stroke would read all the ink of all the years.
 const strokeMarks = new WeakMap();
 let lastMark = 0;
 const markOf = stroke => {
@@ -133,7 +135,7 @@ export const saveToDevice = () => {
     for (const i of x.meets) rec(b.id + '/m/' + i.id, signatureOfRow(i), i);
     for (const f of NOTEBOOK_FIELDS)
       if (!['items', 'meets', 'zones'].includes(f) && x[f]) rec(b.id + '/x/' + f, JSON.stringify(x[f]), x[f]);
-    // Les tracés ne changent jamais une fois posés : comparer les références suffit, sans relire toute l’encre
+    // Strokes never change once finished: comparing references is enough, without reading all the ink
     for (const k in x.zones) {
       const z = x.zones[k],
         o = savedRecords.get('=' + b.id + k);
@@ -174,7 +176,7 @@ export const isLiveZone = q =>
     return x && q.startsWith('=' + b.id) && x.zones[q.slice(1 + b.id.length)];
   });
 export let state;
-// rangé dans un projet archivé : sort des listes, reste dans le projet
+// filed in an archived project: leaves the lists, stays in the project
 export const currentNotebook = () => state.books.find(b => b.id == state.book);
 export const notebookData = id => (id == state.book ? state : state.shelf[id]);
 export const save = () => {
@@ -201,7 +203,8 @@ export const fillMissingFields = () => {
       },
     ]),
   );
-  // Un carnet = ses tâches, réunions, notes, projets et listes. Le carnet ouvert vit dans S, les autres dans S.shelf.
+  // A notebook = its tasks, meetings, notes, projects and lists. The open one lives in S, the others in
+  // S.shelf.
   if (!state.books) {
     state.books = [
       {
@@ -254,7 +257,7 @@ export const fillMissingFields = () => {
     state.n = Math.max(state.n, 300);
   }
   for (const e of state.inbox || []) e.b ??= state.book;
-  // Avant la 0.9, la suite d'une tâche répétée pouvait garder une semaine en plus de son jour
+  // Before 0.9, the next one of a repeated task could keep a week on top of its day
   for (const x of [state, ...Object.values(state.shelf || {})])
     for (const i of x.items || []) if (i.due && i.w) delete i.w;
 };

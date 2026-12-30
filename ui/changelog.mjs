@@ -1,4 +1,4 @@
-// Écrit CHANGELOG.md, en anglais, d’après src/news/versions.js : npm run changelog
+// Writes CHANGELOG.md, in English, from src/news/versions.js: npm run changelog
 import { writeFile } from 'node:fs/promises';
 import { changelogText } from './src/news/changelog.js';
 

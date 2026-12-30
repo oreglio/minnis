@@ -1,7 +1,7 @@
-"""Coffre de Folio : garde des éléments chiffrés et sert la page de lecture. Aucune clé ne passe ici.
+"""Minnis vault: keeps encrypted items and serves the web page. No key ever goes through here.
 
-FOLIO_CODE_HASH : sha256 du code qui autorise la tablette à créer un coffre.
-FOLIO_DATA      : dossier de la base. PORT : 8080 par défaut.
+FOLIO_CODE_HASH: sha256 of the code that allows the tablet to create a vault.
+FOLIO_DATA: folder of the database. PORT: 8080 by default.
 """
 import base64, gzip, hashlib, hmac, json, mimetypes, os, re, secrets, select, socket, sqlite3, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -10,19 +10,19 @@ from pathlib import Path
 DATA = Path(os.environ.get("FOLIO_DATA", "/data"))
 CODE = os.environ.get("FOLIO_CODE_HASH", "")
 SITE = Path(os.environ.get("FOLIO_SITE", Path(__file__).parent / "dist"))
-MAJ = Path(os.environ.get("FOLIO_MAJ", "/maj"))  # version à donner à la tablette : maj.json et folio-<code>.apk
-# Une annonce par application : Folio (l'ancienne) ne doit jamais se voir proposer Minnis, ni l'inverse
+MAJ = Path(os.environ.get("FOLIO_MAJ", "/maj"))  # version to give to the tablet: maj.json and folio-<code>.apk
+# One channel per app: Folio (the old one) must never be offered Minnis, nor the other way round
 APPS = {"maj": (MAJ, "folio"), "minnis": (MAJ / "minnis", "minnis")}
 BODY, SPACE, PAGE = 8 << 20, int(os.environ.get('FOLIO_SPACE', 400 << 20)), 2 << 20
 HEX = re.compile(r"[0-9a-f]{32}")
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data: 'self'; img-src 'self' data:; "
        "connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 lock = threading.Lock()
-parse = threading.Semaphore(1)  # un seul contenu décodé à la fois, jusqu'à son rangement
-busy = set()  # coffres en cours d'envoi : borne la mémoire
-WAIT, EARS, EACH = float(os.environ.get("FOLIO_WAIT", 25)), 100, 8  # attentes : durée, nombre en tout, nombre par coffre
+parse = threading.Semaphore(1)  # one body decoded at a time, until it is stored
+busy = set()  # vaults being uploaded: bounds the memory
+WAIT, EARS, EACH = float(os.environ.get("FOLIO_WAIT", 25)), 100, 8  # waits: length, total number, number per vault
 bell = threading.Condition(); ears = {}
-SLOW = float(os.environ.get("FOLIO_SLOW", 120))  # secondes au plus pour recevoir un envoi
+SLOW = float(os.environ.get("FOLIO_SLOW", 120))  # seconds at most to receive an upload
 local = threading.local()
 
 
@@ -48,7 +48,7 @@ def setup():
     CREATE INDEX IF NOT EXISTS item_seq ON item(sid, seq, id);
     CREATE TABLE IF NOT EXISTS op(n INTEGER PRIMARY KEY AUTOINCREMENT, sid TEXT, id TEXT, v BLOB, UNIQUE(sid, id));
     CREATE TABLE IF NOT EXISTS stage(sid TEXT, tx TEXT, id TEXT, v BLOB, PRIMARY KEY(sid, id)) WITHOUT ROWID;""")
-    # p : empreinte du droit de déposer une demande, vide tant que la tablette ne sait pas les lire
+    # p: fingerprint of the right to post a request, empty until the tablet can read them
     if "p" not in [r[1] for r in db().execute("PRAGMA table_info(space)")]: db().execute("ALTER TABLE space ADD COLUMN p TEXT NOT NULL DEFAULT ''")
 
 
@@ -59,7 +59,7 @@ class Refus(Exception):
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"; server_version = "folio"; sys_version = ""; timeout = 30
 
-    def log_message(self, *a): pass  # aucun journal : ni adresses, ni coffres
+    def log_message(self, *a): pass  # no log: neither addresses nor vaults
 
     def out(self, code, body=b"", kind="application/json", **h):
         if isinstance(body, dict): body = json.dumps(body, separators=(",", ":")).encode()
@@ -73,7 +73,7 @@ class H(BaseHTTPRequestHandler):
         if self.command != "HEAD": self.wfile.write(body)
 
     def parse_request(self):
-        """Une seule façon de lire la longueur d'une requête : sinon, le reste pourrait passer pour la requête suivante."""
+        """A single way to read the length of a request: otherwise the rest could pass for the next request."""
         if not super().parse_request(): return False
         n = self.headers.get_all("Content-Length") or []
         self.size = int(n[0]) if len(n) == 1 and re.fullmatch("[0-9]{1,12}", n[0]) else None if n else 0
@@ -83,17 +83,17 @@ class H(BaseHTTPRequestHandler):
         return True
 
     def json(self, most, b=None):
-        """À n'appeler qu'une fois la clé vérifiée."""
+        """Only call once the key is checked."""
         if self.size > most: raise Refus(413)
         if b is None: b = b"".join(self.chunks())
-        if sum(map(b.count, (b",", b"[", b"{"))) > 150000: raise Refus(413)  # peu d'octets, mais énorme une fois décodé
+        if sum(map(b.count, (b",", b"[", b"{"))) > 150000: raise Refus(413)  # few bytes, but huge once decoded
         try: j = json.loads(b)
         except (ValueError, RecursionError): raise Refus(400)
         if not isinstance(j, dict): raise Refus(400)
         return j
 
     def chunks(self):
-        """Le contenu par morceaux, avec une durée totale : un envoi au compte-gouttes est coupé."""
+        """The body in chunks, with a total time: an upload that trickles in is cut."""
         end = time.monotonic() + SLOW
         while self.left > 0:
             b = self.rfile.read1(min(self.left, 65536))
@@ -101,12 +101,12 @@ class H(BaseHTTPRequestHandler):
             self.left -= len(b); yield b
 
     def skip(self):
-        """Refus avant lecture : le contenu est jeté par petits bouts, sans être gardé."""
+        """Refused before reading: the body is thrown away bit by bit, without being kept."""
         if self.left > BODY: self.close_connection = True; return
         for _ in self.chunks(): pass
 
     def space(self, sid, role):
-        """Même réponse pour un coffre absent ou une mauvaise clé."""
+        """Same answer for a missing vault or a wrong key."""
         s = db().execute(f"SELECT {role}, e, seq, at, tx FROM space WHERE sid=?", (sid,)).fetchone() if HEX.fullmatch(sid) else None
         t = self.headers.get("Authorization", "").removeprefix("Bearer ")
         if not hmac.compare_digest(s[0] if s else "0" * 64, sha(t)) or not s: raise Refus(404, gone=True)
@@ -153,7 +153,7 @@ class H(BaseHTTPRequestHandler):
         self.out(200, f[0], f[1], ETag=f[2], **{"Cache-Control": "no-cache"})
 
     def latest(self, sid, app):
-        """Réservé à la tablette : l'APK contient le code d'inscription."""
+        """For the tablet only: the APK contains the sign-up code."""
         self.space(sid, "w")
         try: j = json.loads((APPS[app][0] / "maj.json").read_bytes()); return {k: j[k] for k in ("code", "name", "notes", "size", "sha")}
         except FileNotFoundError: return {"code": 0}
@@ -175,7 +175,7 @@ class H(BaseHTTPRequestHandler):
 
     def open(self):
         x = self.headers.get("X-Code", "")
-        if not CODE or not x or not hmac.compare_digest(CODE, sha(x)): raise Refus(403)  # un code vide n'ouvre jamais rien
+        if not CODE or not x or not hmac.compare_digest(CODE, sha(x)): raise Refus(403)  # an empty code never opens anything
         j = self.json(4096)
         sid, r, w = (str(j.get(k, "")) for k in ("sid", "r", "w"))
         if not (HEX.fullmatch(sid) and re.fullmatch("[0-9a-f]{64}", r) and re.fullmatch("[0-9a-f]{64}", w)): raise Refus(400)
@@ -186,7 +186,7 @@ class H(BaseHTTPRequestHandler):
         return {"ok": True}
 
     def ask(self, sid):
-        """Une demande chiffrée, déposée par un appareil relié. Elle attend la tablette ; déposée deux fois, elle ne compte qu'une."""
+        """An encrypted request, posted by a linked device. It waits for the tablet; posted twice, it counts once."""
         self.space(sid, "p"); j = self.json(8192); i, v = j.get("id"), j.get("v")
         if not (isinstance(i, str) and HEX.fullmatch(i) and isinstance(v, str)): raise Refus(400)
         try: v = base64.b64decode(v, validate=True)
@@ -203,10 +203,10 @@ class H(BaseHTTPRequestHandler):
         return {"ops": [[i, base64.b64encode(v).decode()] for i, v in db().execute("SELECT id, v FROM op WHERE sid=? ORDER BY n LIMIT 200", (sid,))]}
 
     def push(self, sid):
-        """{tx, base, full, first, last, put:[[id, base64]], del:[id]}. Rien n'est visible avant « last »."""
+        """{tx, base, full, first, last, put:[[id, base64]], del:[id]}. Nothing is visible before "last"."""
         self.space(sid, "w")
         with lock:
-            if sid in busy or len(busy) >= 6: raise Refus(503)  # un envoi à la fois par coffre
+            if sid in busy or len(busy) >= 6: raise Refus(503)  # one upload at a time per vault
             busy.add(sid)
         try:
             b = b"".join(self.chunks()) if self.size <= BODY else b""
@@ -219,7 +219,7 @@ class H(BaseHTTPRequestHandler):
     def store(self, sid, j):
         e, seq, at, tx = self.space(sid, "w"); t = str(j.get("tx", ""))
         if not HEX.fullmatch(t): raise Refus(400)
-        if tx == t: return {"seq": seq, "at": at}  # réponse perdue, renvoi du même envoi
+        if tx == t: return {"seq": seq, "at": at}  # answer lost, same upload sent again
         full = bool(j.get("full"))
         if not full and j.get("base") != seq: raise Refus(409, seq=seq)
         ack, p = j.get("ack", []), j.get("p", "")
@@ -241,7 +241,7 @@ class H(BaseHTTPRequestHandler):
                 if j.get("first"): c.execute("DELETE FROM stage WHERE sid=?", (sid,))
                 elif not c.execute("SELECT 1 FROM stage WHERE sid=? AND tx=?", (sid, t)).fetchone(): raise Refus(409, seq=seq)
                 c.executemany("INSERT OR REPLACE INTO stage VALUES(?,?,?,?)", rows)
-                # La place compte ce qui restera une fois l'envoi fini : ce qu'il remplace ne compte pas deux fois
+                # The room counts what will be left once the upload is done: what it replaces does not count twice
                 if c.execute("SELECT (SELECT coalesce(sum(length(v)),0) FROM item WHERE sid=?1 AND NOT ?2 AND id NOT IN (SELECT id FROM stage WHERE sid=?1))+(SELECT coalesce(sum(length(v)),0) FROM stage WHERE sid=?1)", (sid, full)).fetchone()[0] > SPACE: raise Refus(507)
                 if j.get("last"):
                     n = c.execute("SELECT count(*) FROM stage WHERE sid=?", (sid,)).fetchone()[0]
@@ -250,14 +250,14 @@ class H(BaseHTTPRequestHandler):
                     c.execute("INSERT OR REPLACE INTO item SELECT sid, id, ?, v FROM stage WHERE sid=?" + (" AND v IS NOT NULL" if full else ""), (seq, sid))
                     c.execute("DELETE FROM stage WHERE sid=?", (sid,)); at = int(time.time() * 1000)
                     c.execute("UPDATE space SET seq=?, at=?, tx=?, e=?, p=CASE ? WHEN '' THEN p ELSE ? END WHERE sid=?", (seq, at, t, e, p, p, sid))
-                    c.executemany("DELETE FROM op WHERE sid=? AND id=?", [(sid, i) for i in ack])  # appliquées : le résultat part avec cet envoi
+                    c.executemany("DELETE FROM op WHERE sid=? AND id=?", [(sid, i) for i in ack])  # applied: the result leaves with this upload
                 c.execute("COMMIT")
             except BaseException: c.execute("ROLLBACK"); raise
         ring()
         return {"seq": seq, "at": at}
 
     def pull(self, sid, q):
-        """Ce qui a changé depuis le curseur « numéro:élément ». Si l'histoire a été refaite, tout repart de zéro."""
+        """What changed since the cursor "number:item". If the history was rebuilt, everything starts again from zero."""
         c = db(); c.execute("BEGIN")
         try:
             e, seq, at, _ = self.space(sid, "r"); w = bool(c.execute("SELECT p FROM space WHERE sid=?", (sid,)).fetchone()[0]); m = re.fullmatch(r"(\d{1,15}):([0-9a-f]{0,32})", q.get("since", ""))
@@ -270,7 +270,7 @@ class H(BaseHTTPRequestHandler):
         return {"e": e, "cur": f"{n}:{last}", "at": at, "reset": not keep, "more": more, "w": w, "items": items}
 
     def wait(self, sid, q):
-        """Répond dès qu'il y a du neuf, sinon au bout de WAIT secondes. Lecture : ?at=heure du dernier envoi connu. Tablette : ?op=dernière demande connue."""
+        """Answers as soon as there is something new, otherwise after WAIT seconds. Reading: ?at=time of the last upload known. Tablet: ?op=last request known."""
         role, k = ("w", "op") if "op" in q else ("r", "at"); known = q.get(k, "")
         if not re.fullmatch(r"\d{1,15}", known): raise Refus(400)
         self.space(sid, role); known, end = int(known), time.monotonic() + WAIT
@@ -284,7 +284,7 @@ class H(BaseHTTPRequestHandler):
                     left = end - time.monotonic()
                     if (at != known if k == "at" else at > known) or left <= 0: return {k: at}
                     bell.wait(min(left, 2))
-                # Appareil parti : la place est rendue tout de suite
+                # Device gone: its place is freed at once
                 if select.select([self.connection], [], [], 0)[0] and not self.connection.recv(1, socket.MSG_PEEK): raise ConnectionResetError
         finally:
             with bell:

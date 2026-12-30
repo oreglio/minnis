@@ -1,4 +1,4 @@
-// Le strict nécessaire d’un navigateur, pour tester la logique sans en ouvrir un.
+// The bare minimum of a browser, to test the logic without opening one.
 const element = () => ({
   style: { setProperty() {} },
   classList: { add() {}, remove() {} },

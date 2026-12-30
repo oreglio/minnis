@@ -42,7 +42,7 @@ export const settingsPages = {
     );
   },
   cfg() {
-    if (remote) return renderHeader('MINNIS', 'Réglages', '') + remote.cfg();
+    if (remote) return renderHeader('MINNIS', 'Réglages', '') + remote.renderSettings();
     const o = (k, l) => l.map(([v, t]) => renderPill(t, `cfg|${k}|${v}`, (state[k] || 'fr') == v)).join(''),
       L = (t, h) => `<div class="ln"><b>${t}</b><div class="ps">${h}</div></div>`,
       G = (t, x, h) => `<section class="grp"><h3>${t} <span>${x}</span></h3>${h}</section>`,

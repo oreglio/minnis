@@ -1,12 +1,12 @@
 import { inkInNotebook } from '../ink/strokes.js';
 
-// Retirer des lignes d’un carnet, avec tout ce qui n’appartient qu’à elles : sans cela, leurs notes resteraient
-// dans le carnet, invisibles mais toujours sauvegardées et synchronisées.
+// Removes lines from a notebook, with everything that belongs only to them: otherwise their notes would stay
+// in the notebook, invisible but still saved and synced.
 export const removeItems = (notebook, ids) => {
   const gone = new Set([...ids].map(Number)),
     pages = new Set([...gone].map(id => 'i' + id));
   notebook.items = notebook.items.filter(i => !gone.has(i.id));
-  // Ce qui avait été extrait de ces notes garde sa propre copie de l’encre
+  // What had been taken out of these notes keeps its own copy of the ink
   for (const i of notebook.items)
     for (const o of [i, ...(i.links || [])])
       if (o.src && pages.has(o.src.z)) {

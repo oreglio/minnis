@@ -1,4 +1,4 @@
-// La page de l'app, plus une porte pour les essais qui parlent directement à la logique (tests/t43.py, tests/t52.py).
+// The app's page, plus a door for the tests that talk directly to the logic (tests/t43.py, tests/t52.py).
 import '../src/main.js';
 import { actions } from '../src/actions/registry.js';
 import { addDays, mondayOf } from '../src/lib/dates.js';

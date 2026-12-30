@@ -2,7 +2,7 @@ import { dayNames, language, monthNames } from '../i18n/language.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
 import { state } from './store.js';
 
-// Dates telles qu’on les lit à l’écran, dans la langue choisie.
+// Dates as they read on screen, in the chosen language.
 export const weekLabel = s => {
   const d = parseDate(addDays(mondayOf(s), 3)),
     j = new Date(d.getFullYear(), 0, 1, 12);

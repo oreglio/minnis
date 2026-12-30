@@ -1,4 +1,4 @@
-// Un carnet neuf, au mercredi 30 décembre 2026.
+// A new notebook, on Wednesday 30 December 2026.
 import { setLanguage } from '../src/i18n/language.js';
 import { createEmptyState } from '../src/state/schema.js';
 import { fillMissingFields, replaceState, state } from '../src/state/store.js';

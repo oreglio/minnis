@@ -7,7 +7,8 @@ import { session } from '../state/session.js';
 import { notebookData, state } from '../state/store.js';
 import { nextOccurrence } from '../tasks/schedule.js';
 
-// Réunion répétée : la suivante est créée quand la date est passée, une seule à la fois ; elle retient la précédente (pv)
+// Repeated meeting: the next one is created once the date has passed, one at a time; it remembers the
+// previous one (pv)
 export const createNextMeetings = () => {
   for (const b of state.books) {
     if (b.arch) continue;
@@ -32,7 +33,8 @@ export const createNextMeetings = () => {
     }
   }
 };
-// Toutes les réunions du carnet, en groupes : à venir de la plus proche à la plus lointaine, puis passées par mois, la plus récente d'abord
+// All the meetings of the notebook, in groups: coming ones from nearest to furthest, then past ones by month,
+// latest first
 export const openTasksOf = m => state.items.filter(i => i.k == 't' && !i.done && i.src?.z == m.id).length;
 export const groupMeetings = (f, p) => {
   const d = state.today,
@@ -56,7 +58,8 @@ export const groupMeetings = (f, p) => {
     old: old.length,
   };
 };
-// Agenda Android -> réunions. L’agenda fait foi, sauf pour ce que tu as changé ici (own) ou supprimé (agx).
+// Android calendar -> meetings. The calendar is right, except for what you changed here (own) or deleted
+// (agx).
 export const syncCalendar = () => {
   if (!state.ag || session.stroke || Object.keys(session.drafts).length) return false;
   let l = null;

@@ -1,5 +1,6 @@
-// Assemble la page de l'app : un seul fichier HTML, sans dépendance, que la tablette ouvre hors ligne.
-// node build.mjs [--watch | --test <fichier>]
+// Builds the app's page: a single HTML file, with no dependency, that the tablet opens offline.
+// node build.mjs [--watch | --test <file> | --web <file>]
+// --web builds the web version's own script (src/web/), used by web/build.py.
 import { build, context } from 'esbuild';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -37,11 +38,22 @@ const options = {
   charset: 'utf8',
   target: 'esnext',
   minifyWhitespace: true,
-  // Manrope et Caveat sont dans la page ; les autres polices restent des fichiers à côté.
+  // Manrope and Caveat are inside the page; the other fonts stay as files next to it.
   loader: { '.woff2': 'dataurl' },
   external: ['fonts/*'],
   plugins: [writePage],
 };
 
-if (process.argv.includes('--watch')) await (await context(options)).watch();
+const webOutput = process.argv[2] === '--web' && process.argv[3];
+if (webOutput)
+  await build({
+    entryPoints: [join(here, 'src/web/main.js')],
+    outfile: webOutput,
+    bundle: true,
+    format: 'iife',
+    charset: 'utf8',
+    target: 'esnext',
+    minifyWhitespace: true,
+  });
+else if (process.argv.includes('--watch')) await (await context(options)).watch();
 else await build(options);

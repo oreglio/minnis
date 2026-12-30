@@ -8,12 +8,14 @@ import { session } from '../state/session.js';
 import { notebookData, state } from '../state/store.js';
 import { newDates, rawWhen, schedule, setDone } from '../tasks/schedule.js';
 
-// Demande venue du téléphone ou de l’ordinateur : cocher ou ajouter. S.ops retient celles déjà faites, pour ne jamais en refaire une.
-// pend : sur le web seulement, en attendant que la tablette l’ait faite.
-// Une demande vaut 30 jours, et son numéro est gardé plus longtemps : la rejouer ne fait rien. Sans date : pages web d’avant la 0.8.1, encore admises quelques jours.
+// Request from the phone or the computer. S.ops keeps the ones already done, so none is ever done twice.
+// pend: on the web only, until the tablet has done it.
+// A request is good for 30 days, and its number is kept longer: replaying it does nothing. Without a date:
+// web pages from before 0.8.1, still accepted for a few days.
 export const OPERATION_LIFETIME = 30 * 864e5;
 export const isOperationDone = id => (state.ops || []).some(x => x.slice(0, 32) == id);
-// Texte tapé sur le web, posé dans une page de notes : coupé à la largeur, calé sur les lignes, sous ce qui s'y trouve déjà
+// Text typed on the web, placed on a notes page: wrapped to the width, set on the lines, under what is
+// already there
 export const addTypedNote = (x, k, t) => {
   const s = 17,
     x0 = k[0] == 'i' ? 14 : 32,
@@ -60,7 +62,8 @@ export const addTypedNote = (x, k, t) => {
   x.zones[k] = [...z, ...o];
   (x.zt ??= {})[k] = state.today;
 };
-// Déplacée depuis le web : o.w = [quand, liste] vus là-bas. Si la tablette l'a changée plus tard, ou cochée, c'est elle qui a raison.
+// Moved from the web: o.w = [when, list] as seen there. If the tablet changed it later, or ticked it, the
+// tablet is right.
 export const applyMove = (x, o, at, day, pend) => {
   const i = x.items.find(i => (o.o ? i.o == o.o : i.id === o.i));
   if (
@@ -81,7 +84,7 @@ export const applyMove = (x, o, at, day, pend) => {
   if (pend) i.pend ??= 1;
 };
 export const appliedOperations = [];
-// Rend 'done', 'duplicate', 'refused', ou 'waiting' : seule celle-ci sera redemandée
+// Returns 'done', 'duplicate', 'refused', or 'waiting': only the last one will be asked again
 export const applyOperation = (o, pend) => {
   if (typeof o.id != 'string') return 'refused';
   if (isOperationDone(o.id)) return 'duplicate';
@@ -91,7 +94,7 @@ export const applyOperation = (o, pend) => {
   const day = s =>
       typeof s == 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(parseDate(s)) && toIso(parseDate(s)) == s,
     x = state.books.some(b => b.id === o.b) && notebookData(o.b);
-  // Elle vise une ligne ajoutée sur le web que la tablette n’a pas encore reçue
+  // It targets a line added on the web that the tablet has not received yet
   if (x && o.o && !isOperationDone(o.o) && !x.items.some(i => i.o == o.o)) return 'waiting';
   if (x && o.a == 'chk') {
     const i = x.items.find(i => (o.o ? i.o == o.o : i.id === o.i));
@@ -134,7 +137,7 @@ export const applyOperation = (o, pend) => {
       addTypedNote(x, i ? 'i' + i.id : m.id, o.t.trim().slice(0, 1000));
       if (pend) (i || m).pend ??= 1;
     } else if (!pend) {
-      // La ligne n’existe plus ici : la note n’est pas perdue pour autant
+      // The line no longer exists here: the note is not lost for all that
       (state.inbox ??= []).push({
         id: ++state.n,
         e: typedInk(o.t.trim().slice(0, 1000).replace(/\s+/g, ' ')),
@@ -146,7 +149,7 @@ export const applyOperation = (o, pend) => {
   } else if (x && o.a == 'move') applyMove(x, o, at, day, pend);
   else if (x && o.a == 'pri') {
     const i = x.items.find(i => (o.o ? i.o == o.o : i.id === o.i));
-    /* pt : le dernier choix gagne, tablette ou téléphone */ if (i && i.k == 't' && !i.done && !(i.pt > at)) {
+    /* pt: the last choice wins, tablet or phone */ if (i && i.k == 't' && !i.done && !(i.pt > at)) {
       i.pri = o.on ? 1 : null;
       i.pt = at;
       if (pend) i.pend = 1;
@@ -188,7 +191,7 @@ export const applyOperation = (o, pend) => {
     });
   }
   state.ops = [
-    // Les 500 dernières restent quoi qu’il arrive : une horloge qui saute ne doit pas les faire oublier
+    // The last 500 stay whatever happens: a clock that jumps must not make us forget them
     ...(state.ops || []).filter(
       (x, n, l) => n >= l.length - 500 || !x[33] || +x.slice(33) > T0 - OPERATION_LIFETIME - 3 * 864e5,
     ),
@@ -197,6 +200,6 @@ export const applyOperation = (o, pend) => {
   return 'done';
 };
 export const applyPendingOperations = () => {
-  remote.settle((state.ops || []).map(x => x.slice(0, 32)));
+  remote.settleQueue((state.ops || []).map(x => x.slice(0, 32)));
   for (const o of remote.queue) applyOperation(o, 1);
 };

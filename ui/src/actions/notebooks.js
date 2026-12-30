@@ -60,7 +60,7 @@ export const notebooksActions = {
       delete state.shelf[id];
       state.book = id;
     }
-    remote?.keep?.(id);
+    remote?.rememberNotebook(id);
     state.back = [];
     state.view = ['day', state.today];
     session.recenter = true;
@@ -152,7 +152,7 @@ export const notebooksActions = {
     saveUndoPoint();
     const n = currentNotebook();
     if (w == 'from') {
-      // Changer le début garde la même durée
+      // Changing the start keeps the same length
       const len = n.from ? [1, 3, 6, 12, 24].find(x => periodEnd(n.from, x) == n.to) : 12;
       n.from = d;
       if (len) n.to = periodEnd(d, len);

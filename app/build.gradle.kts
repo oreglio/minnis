@@ -9,7 +9,7 @@ val keys = Properties().apply {
     rootProject.file("keystore/keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 
-// Adresse du serveur de synchro et code qui permet d'y créer un coffre ; sans ce fichier, le réglage n'apparaît pas
+// Address of the sync server and code that allows creating a vault on it; without this file, the setting does not show
 val sync = Properties().apply {
     rootProject.file("keystore/sync.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
@@ -21,7 +21,7 @@ android {
     defaultConfig {
         applicationId = "app.minnis"
         minSdk = 29
-        // 30 obligatoire : au-delà, Viwoods ferme l'accès à l'encre rapide
+        // Must stay 30: beyond, Viwoods closes access to the fast ink
         targetSdk = 30
         versionCode = (findProperty("vc") as String?)?.toInt() ?: 59
         versionName = "0.37"
@@ -50,9 +50,9 @@ android {
 }
 
 dependencies {
-    // Lecture de l'écriture sur la tablette ; le modèle français se télécharge une fois
+    // Handwriting recognition on the tablet; the model is downloaded once
     implementation("com.google.mlkit:digital-ink-recognition:19.0.0")
-    // QR code de liaison
+    // Pairing QR code
     implementation("com.google.zxing:core:3.5.3")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
@@ -60,7 +60,7 @@ dependencies {
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
-// La page est assemblée depuis ui/ avant chaque construction ; « npm ci » dans ui/ une première fois.
+// The page is assembled from ui/ before each build; run "npm ci" in ui/ once first.
 val buildPage by tasks.registering(Exec::class) {
     workingDir = rootProject.file("ui")
     commandLine("node", "build.mjs")

@@ -28,7 +28,7 @@ export const moveActions = {
     session.movePicks.clear();
     session.moveMessage = c > 1 ? c + ' faites' : c ? 'Faite' : 'Seules les tâches se cochent';
   },
-  // Monter dans les priorités ou en redescendre. Une reportée qui monte est pour aujourd’hui.
+  // Move up into the priorities, or back down. A postponed task that moves up is for today.
   pkpri(on) {
     const n = state.today,
       d = state.view[1],
@@ -182,7 +182,7 @@ export const moveActions = {
     const x = notebookData(b);
     if (t == 'i') return actions.rmi(x, +id);
     if (!x.meets.some(m => m.id == id)) return;
-    // Réunion : ce qui en est sorti reste, avec sa propre copie de l’encre
+    // Meeting: what came out of it stays, with its own copy of the ink
     for (const i of x.items)
       for (const o of [i, ...(i.links || [])])
         if (o.src?.z == id) {

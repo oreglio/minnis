@@ -5,9 +5,11 @@ import { shortDate, shortDay, weekLabel } from '../state/date-labels.js';
 import { state } from '../state/store.js';
 import { removeItems } from './remove.js';
 
-// Sans date : la tâche attend dans son projet ou sa liste ; si elle n’en a pas, dans la première liste
-// Reports : h garde [date quittée, jour où elle l'a été, nouvelle date]. Le week-end ne compte pas, sauf s'il était choisi.
-// Jours ouvrés depuis un lundi de référence. Par calcul, pas jour par jour : la liste des tâches le demande des milliers de fois
+// No date: the task waits in its project or list; if it has none, in the first list
+// Postponed: h keeps [date left, day it was left, new date]. The weekend does not count, unless it was
+// chosen.
+// Working days since a reference Monday. Computed, not day by day: the task list asks for it thousands of
+// times
 const workdaysUntil = date => {
   const days = Date.parse(date) / 864e5 + 3;
   return Math.floor(days / 7) * 5 + Math.min(days % 7, 5);
@@ -84,8 +86,10 @@ export const unschedule = i => {
   i.due = null;
   delete i.w;
 };
-// Un seul « quand » : un jour (due), une semaine sans jour (w = son lundi), ou rien. En texte : '2026-12-30', 'W2026-12-28' ou ''.
-// Semaine passée et pas fait : la tâche est dans la semaine en cours, sans rien recopier. Faite : elle reste où elle était ce jour-là.
+// A single "when": a day (due), a week without a day (w = its Monday), or nothing. As text: '2026-12-30',
+// 'W2026-12-28' or ''.
+// Week gone by and not done: the task is in the current week, without copying anything. Done: it stays where
+// it was that day.
 export const weekOf = i => {
   if (!i.w) return '';
   const b = mondayOf(i.done || state.today);
@@ -102,7 +106,7 @@ export const whenLabel = q =>
       : q.slice(1) == mondayOf(state.today)
         ? 'Cette semaine'
         : 'Semaine ' + weekLabel(q.slice(1));
-// mt : quand la date ou la liste a changé pour la dernière fois, pour départager la tablette et le téléphone
+// mt: when the date or the list last changed, to settle between the tablet and the phone
 export const schedule = (i, q) => {
   if (!q) return unschedule(i);
   i.mt = Date.now();
@@ -132,13 +136,14 @@ export const newDates = (k, q) => {
     ...i,
   };
 };
-// Mettre dans une liste du backlog = plus planifié. Un projet, lui, garde le « quand ».
+// Putting it in a backlog list = no longer planned. A project keeps the "when".
 export const moveToPlace = (i, k) => {
   i.mt = Date.now();
   i.place = k || null;
   if (k?.[0] == 'B' && i.k == 't' && !i.done) (recordPostponement(i, ''), (i.due = null), delete i.w);
 };
-// Répétition {k, a} : a = date de départ, qui fixe le jour. La suivante naît quand on coche ; nx garde son numéro, pour pouvoir décocher.
+// Repeat {k, a}: a = start date, which sets the day. The next one is born on ticking; nx keeps its number, so
+// it can be unticked.
 export const repeatLabel = ({ k, a }) => {
   if (language == 'en') {
     const j = longDayNames[parseDate(a).getDay()],
@@ -184,7 +189,8 @@ export const nextOccurrence = ({ k, a }, after) => {
     Math.max(0, Math.floor(Math.round((parseDate(after) - parseDate(a)) / 864e5) / p) + 1) * p,
   );
 };
-// La suivante d’une tâche répétée ne se retire que si personne n’y a touché : réécrite, déplacée ou annotée, elle reste
+// The next one of a repeated task is removed only if nobody touched it: rewritten, moved or annotated, it
+// stays
 const isUntouchedCopy = (x, i, n) =>
   !n.done &&
   !n.pri &&

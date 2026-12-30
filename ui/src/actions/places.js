@@ -129,7 +129,7 @@ export const placesActions = {
       l: k ? [k] : [...selectedPlaces].sort(),
     };
   },
-  // Seulement depuis les archives. Les réunions restent à leur jour, sans projet.
+  // Only from the archives. Meetings stay on their day, without a project.
   hdelok() {
     const l = session.popup.l.filter(k => state.names[k]?.arch);
     session.popup = null;

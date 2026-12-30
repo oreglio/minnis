@@ -5,7 +5,8 @@ import { session } from '../state/session.js';
 import { currentNotebook, state } from '../state/store.js';
 import { render } from '../ui/refresh.js';
 
-// Appui long de 2 s n’importe où sur une ligne : tout passe en − (supprimer, déplacer). Encore 2 s, « Terminé » ou changer de page pour en sortir.
+// Long press of 2 s anywhere on a line: everything turns to − (delete, move). Another 2 s, "Done" or changing
+// page leaves it.
 export let holdTimers = [];
 export const cancelHold = () => {
   holdTimers.forEach(clearTimeout);
@@ -28,7 +29,7 @@ export function listenForLongPress() {
       const w = e.target.closest?.('#dev .col .row'),
         t = w?.querySelector(':scope>button:first-child');
       if (!t || e.button > 0 || (currentNotebook().arch && state.view[0] != 'home')) return;
-      // La paume posée pendant qu’on écrit ne compte pas, sauf pile sur la case
+      // The palm resting while writing does not count, unless right on the checkbox
       if (e.pointerType == 'touch' && Date.now() - session.lastPenAt < 5000 && !t.contains(e.target)) return;
       session.holdOrigin = {
         x: e.clientX,

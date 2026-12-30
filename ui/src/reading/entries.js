@@ -2,7 +2,7 @@ import { boundsOf, isSameInk, signatureOf } from '../ink/strokes.js';
 import { PAGE_HEIGHT } from '../ink/zones.js';
 import { notebookData, state } from '../state/store.js';
 
-// Index de lecture et de recherche : une entrée par ligne et par page écrite, dans tous les carnets.
+// Reading and search index: one entry per line and per written page, in every notebook.
 
 export const readingEntries = () =>
   state.books.flatMap(b => {

@@ -49,7 +49,7 @@ export const renderHits = () => {
     (l.length > n ? `<div class="empty">Et ${l.length - n} de plus : précise ta recherche.</div>` : '')
   );
 };
-// Sans refaire la page : le clavier reste ouvert
+// Without drawing the page again: the keyboard stays open
 export const refreshSearch = () => {
   if (state.view[0] != 'find') return;
   document.getElementById('ocr').innerHTML = renderReadingBar();

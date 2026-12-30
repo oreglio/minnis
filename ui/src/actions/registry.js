@@ -1,3 +1,3 @@
-// Toutes les actions, par le nom porté dans data-a. Remplie au démarrage par actions/index.js,
-// pour qu’une action puisse en appeler une autre sans que leurs fichiers dépendent l’un de l’autre.
+// Every action, by the name carried in data-a. Filled at start by actions/index.js,
+// so that an action can call another one without their files depending on each other.
 export const actions = {};

@@ -8,7 +8,7 @@ import { session } from '../state/session.js';
 import { state } from '../state/store.js';
 import { render } from '../ui/refresh.js';
 
-// Glisser le doigt : jour, semaine, mois ou page d’à côté. Jamais pendant qu’on écrit, ni avec la paume juste après.
+// Swipe with a finger: next day, week, month or page. Never while writing, nor with the palm right after.
 export const turnPage = k => {
   const [n, a] = state.view;
   flushDrafts();

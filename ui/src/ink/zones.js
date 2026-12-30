@@ -3,7 +3,7 @@ import { PAGE_WIDTH } from '../platform/env.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
 
-// Une note a une seule encre, découpée en pages de PH points de haut : la page n est une fenêtre sur la même liste
+// A note has a single ink, cut into pages PH points high: page n is a window onto the same list
 export const PAGE_HEIGHT = 462;
 export const inkBottom = k => {
   const e = state.zones[k] || [];
@@ -49,7 +49,8 @@ export const renderZone = (k, H, pg) => {
     .join('');
   return `<svg class="zone" data-z="${k}" data-free="1" viewBox="0 ${y0} ${PAGE_WIDTH} ${H}" role="img" aria-label="Zone d’écriture">${bg}<rect y="${y0}" width="${PAGE_WIDTH}" height="${H}" fill="${bg ? `url(#${id})` : '#fff'}"/>${mk}${(state.zones[k] || []).map(renderStroke).join('')}${session.eraseNotice?.z?.k == k ? (b => `<rect x="${b[0] - 3}" y="${b[1] - 3}" width="${b[2] + 6}" height="${b[3] + 6}" rx="4" fill="none" stroke="#1f1f1f" stroke-dasharray="4 3"/>`)(boundsOf(session.eraseNotice.z.l)) : ''}${!pg && k != 'cfg' && inkBottom(k) > H ? `<g data-a="go|note|${k}~1" style="cursor:pointer"><rect x="${PAGE_WIDTH - 62}" y="${H - 22}" width="62" height="22" fill="#fff"/><text x="${PAGE_WIDTH - 6}" y="${H - 7}" text-anchor="end" font-size="8" font-weight="600" fill="#1f1f1f">la suite ›</text></g>` : ''}</svg>`;
 };
-// Lignes vides : S.ln retient, par bloc, l’écart avec le nombre prévu par la mise en page. Il en reste toujours une.
+// Empty lines: S.ln keeps, per block, the difference with the number the layout planned. There is always one
+// left.
 export const lineKey = (k, due, place) => [state.view[0], k, due || '', place || ''].join('|');
 export const extraLines = q => state.ln?.[q] || 0;
 export const lineCount = (k, due, place, base = 1) => Math.max(1, base + extraLines(lineKey(k, due, place)));

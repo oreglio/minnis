@@ -8,7 +8,7 @@ import { renderPill } from '../ui/components.js';
 export const renderFontPicker = () => {
   const now = [currentFont(), currentFont(1)],
     t = state.today;
-  /* chaque colonne est un duo app + tâches : on voit ce qu’on aura */ session.fontComparison ??= {
+  /* each column is a pair, app + tasks: you see what you will get */ session.fontComparison ??= {
     l: [
       [...now],
       [(fontKey(now[0]) == 'outfit' ? '' : 'outfit') + (isUppercaseFont(now[0]) ? '+' : ''), now[1]],

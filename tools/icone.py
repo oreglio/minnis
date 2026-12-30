@@ -1,11 +1,11 @@
-"""Refait les images de l’icône à partir de tools/icone.svg. Lancer avec un Python qui a Playwright."""
+"""Redraws the icon images from tools/icone.svg. Run with a Python that has Playwright."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parent.parent
 svg = (root / "tools/icone.svg").read_text()
 res = root / "app/src/main/res"
-# Tablette : coins arrondis dans l’image. Web : plein carré, le téléphone arrondit lui-même.
+# Tablet: rounded corners in the image. Web: full square, the phone rounds it itself.
 images = [(res / f"mipmap-{d}/ic_launcher.png", s, 24) for d, s in
           (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192))]
 images.append((root / "web/icon.png", 512, 0))

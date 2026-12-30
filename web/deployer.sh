@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Construit et met en ligne le serveur. Adresse, domaine et fichier compose : keystore/deploy.env (hors de git), voir docs/SELF-HOSTING.md
+# Builds the server and puts it online. Address, domain and compose file: keystore/deploy.env (outside git), see docs/SELF-HOSTING.md
 set -euo pipefail
 cd "$(dirname "$0")"
 set -a; . ../keystore/deploy.env; set +a
@@ -9,7 +9,7 @@ CODE=$(sed -n 's/^[[:space:]]*code[[:space:]]*[=:][[:space:]]*//p' ../keystore/s
 python3 build.py
 docker build -q --platform "$PLATEFORME" -t "$IMAGE" .
 docker save "$IMAGE" | gzip -1 | ssh "$HOTE" 'gunzip | docker load'
-# Seule l'empreinte du code d'inscription part au serveur ; le code reste dans keystore/sync.properties et dans l'app
+# Only the fingerprint of the sign-up code goes to the server; the code stays in keystore/sync.properties and in the app
 printf %s "$CODE" | shasum -a 256 | cut -d' ' -f1 | ssh "$HOTE" "mkdir -p $DOSSIER/maj && umask 077 && read -r h && printf 'FOLIO_CODE_HASH=%s\nMINNIS_DOMAIN=%s\n' \"\$h\" '$DOMAINE' > $DOSSIER/.env"
 scp -q "$COMPOSE" "$HOTE:$DOSSIER/docker-compose.yml"
 ssh "$HOTE" "cd $DOSSIER && docker compose up -d --remove-orphans --wait"

@@ -282,7 +282,7 @@
 .hbr > span:last-child {
   text-align: right;
   white-space: nowrap;
-} /* Habitudes : des perles. Les jours faits à la suite se rejoignent en ruban, à l’horizontale (semaine) ou à la verticale (mois) */
+} /* Habits: beads. Days done in a row join into a ribbon, across (week) or down (month) */
 .hbc {
   position: relative;
   display: grid;
@@ -345,7 +345,7 @@
       no-repeat,
     linear-gradient(#a8a8a8 0 0) calc(50% + 1.5 * var(--u)) 50% / calc(1.1 * var(--u)) calc(4.5 * var(--u))
       no-repeat;
-} /* En pause : le nom s’efface un peu, les jours restants forment une bande en pointillé */
+} /* Paused: the name fades a little, the days left form a dashed band */
 .hpd .hbn > :is(svg, .tw) {
   opacity: 0.55;
 }

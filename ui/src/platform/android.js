@@ -12,7 +12,7 @@ import { updateStatus } from '../sync/status.js';
 import { isDayView } from '../tasks/rows.js';
 import { render } from '../ui/refresh.js';
 
-// Zones d’écriture visibles, en pixels de l’écran, pour l’encre rapide
+// Visible writing zones, in screen pixels, for the fast ink
 export const reportZones = () => {
   if (!native) return;
   const k = devicePixelRatio,
@@ -83,7 +83,7 @@ export function connectAndroid() {
         ? setTimeout(show, 2000)
         : render();
     };
-    // Hors de la page, pour qu’aucun rendu ni aucun geste ne l’efface. Nouvel essai tout seul.
+    // Outside the page, so that no drawing and no gesture erases it. Tries again by itself.
     watchSaves(error => {
       const alert = document.getElementById('unsaved');
       if (!error) return alert?.remove();
@@ -98,7 +98,7 @@ export function connectAndroid() {
     session.updateAvailable = !!updateStatus()?.name;
     window.folio = {
       ops(l) {
-        // Une demande dont la cible n’est pas encore arrivée reste sur le serveur : elle reviendra
+        // A request whose target has not arrived yet stays on the server: it will come back
         const settled = l.filter(o => applyOperation(o) != 'waiting');
         appliedOperations.push(...settled);
         save();

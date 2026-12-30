@@ -7,8 +7,8 @@ tests/*.log
 tests/*.png
 tests/r/
 web/dist/
-ui/node_modules/
-# Assemblée par ui/build.mjs
+ui/node_modules
+# Assembled by ui/build.mjs
 app/src/main/assets/index.html
 __pycache__/
 web/.env

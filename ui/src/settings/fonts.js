@@ -1,7 +1,8 @@
 import { remote } from '../platform/env.js';
 import { state } from '../state/store.js';
 
-// Police de l’interface. Le web suit celle de la tablette, sauf choix fait sur l’appareil. L’écriture n’est pas concernée.
+// Typeface of the interface. The web follows the tablet, unless chosen on the device. Handwriting is not
+// affected.
 export const APP_FONTS = [
   ['', 'Manrope'],
   ['actor', 'Actor'],
@@ -21,20 +22,20 @@ export const APP_FONTS = [
   ['plexcond', 'Plex Sans C.'],
   ['schibsted', 'Schibsted'],
 ];
-// Celle des tâches tapées ou passées en texte : Caveat au départ, puis les mêmes
+// The one for tasks typed or turned to text: Caveat at first, then the same list
 export const INK_FONTS = [
   ['', 'Caveat'],
   ...[...APP_FONTS.slice(1), ['manrope', 'Manrope']].sort((a, b) => (a[1] < b[1] ? -1 : 1)),
 ];
 export const fontList = w => (w ? INK_FONTS : APP_FONTS);
-export const /* « outfit+ » : la même, tout en majuscules */ fontKey = k => k.replace('+', '');
+export const /* "outfit+": the same one, all in capitals */ fontKey = k => k.replace('+', '');
 export const isUppercaseFont = k => k.endsWith('+');
 export const fontName = (k, w) => {
   const n = fontList(w).find(x => x[0] == fontKey(k))[1];
   return isUppercaseFont(k) ? n.toUpperCase() : n;
 };
 export const currentFont = w => {
-  const k = (remote ? remote.font(w) : w ? state.fw : state.fn) || '';
+  const k = (remote ? remote.chosenFont(w) : w ? state.fw : state.fn) || '';
   return fontList(w).some(x => x[0] == fontKey(k)) ? k : '';
 };
 export const fontFamily = (k, w) => {

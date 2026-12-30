@@ -9,7 +9,7 @@ import { isDayView } from '../tasks/rows.js';
 export const habitsActions = {
   hck(id, d) {
     if (d > state.today) return;
-    if (remote) return remote.hck(state.book, id, d);
+    if (remote) return remote.tickHabit(state.book, id, d);
     saveUndoPoint();
     setHabitDay(state, id, d, !state.hab[id].log[d]);
     if (state.hdn && d == state.today && isDayView() && state.hab[id].log[d])
@@ -40,7 +40,7 @@ export const habitsActions = {
   hball(v) {
     session.popup.all = !!v;
   },
-  // Déplacer garde les jours cochés ; copier repart d'une grille vide, à partir d'aujourd'hui
+  // Moving keeps the ticked days; copying starts from an empty grid, from today
   hbmv(b, how) {
     const to = state.shelf[b],
       l = session.popup.how
@@ -60,7 +60,7 @@ export const habitsActions = {
     for (const k of l) {
       const h = from[k],
         { off: _, ...fresh } = h,
-        // Un carnet dupliqué a les mêmes numéros : prendre celui-ci écraserait l’habitude qui y est déjà
+        // A duplicated notebook has the same numbers: taking this one would overwrite the habit already there
         n = how == 'm' && !add2[k] ? k : 'h' + ++state.n;
       add2[n] =
         how == 'm'
@@ -90,7 +90,7 @@ export const habitsActions = {
   hbe(id) {
     actions.go('habit', id);
   },
-  // Autres mois : la même page, sans rien ajouter au chemin du retour
+  // Other months: the same page, without adding anything to the way back
   hbmo(id, month) {
     state.view = ['habit', id + '~' + month];
   },

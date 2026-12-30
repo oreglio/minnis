@@ -8,7 +8,7 @@ import android.util.Log;
 import java.io.File;
 import java.io.FileOutputStream;
 
-/** Imitation du composant Viwoods, version de test seulement : garde ce qui serait envoyé à l'écran. */
+/** Stand-in for the Viwoods component, test builds only: keeps what would be sent to the screen. */
 public class ENoteSetting {
     private static final ENoteSetting ME = new ENoteSetting();
     private Context context;

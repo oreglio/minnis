@@ -28,5 +28,5 @@ export const notebooksPopup = () => {
     )
     .join(
       '',
-    )}<div class="ps">${remote && !remote.can ? '' : renderPill('+ Nouveau carnet', remote ? 'radd|b' : 'name|+C')}${renderPill('Gérer', 'go|books|')}</div>`;
+    )}<div class="ps">${remote && !remote.canRequest ? '' : renderPill('+ Nouveau carnet', remote ? 'radd|b' : 'name|+C')}${renderPill('Gérer', 'go|books|')}</div>`;
 };

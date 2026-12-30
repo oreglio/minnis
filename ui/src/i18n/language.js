@@ -55,7 +55,7 @@ export const translateTree = e => {
       if (t) x.setAttribute(a, translate(t));
     }
 };
-// Ce qui s’ajoute hors d’un rendu complet : recherche, bandeau d’attente
+// What is added outside a full drawing: search, waiting banner
 export const translationObserver = new MutationObserver(l => {
   if (language != 'en') return;
   for (const m of l)

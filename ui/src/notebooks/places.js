@@ -6,8 +6,7 @@ export const allPlaces = c =>
     .filter(k => k[0] == c)
     .sort();
 export const activePlaces = c => allPlaces(c).filter(k => !state.names[k].arch);
-// cochée : visible dans les listes jusqu’à la fin de la semaine
-// Lecture dans n’importe quel carnet, ouvert ou non
+// Reads any notebook, open or not
 export const activeNotebooks = () => state.books.filter(b => !b.arch);
 export const hasDates = b => isRealDate(b.from) && isRealDate(b.to) && b.from <= b.to;
 export const notebookWeeks = () => {

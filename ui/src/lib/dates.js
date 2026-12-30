@@ -1,4 +1,4 @@
-// Dates : toujours des chaînes locales AAAA-MM-JJ
+// Dates: always local YYYY-MM-DD strings
 export const parseDate = s => {
   const [a, b, c] = s.split('-').map(Number);
   return new Date(a, b - 1, c, 12);
@@ -24,5 +24,5 @@ export const addMonths = (d, n) => {
   return toIso(x);
 };
 export const periodEnd = (d, n) => addDays(addMonths(d, n), -1);
-// Une sauvegarde abîmée ne doit pas bloquer l’ouverture : dates invalides = pas de dates
+// A damaged backup must not stop the app from opening: invalid dates = no dates
 export const isRealDate = d => /^\d{4}-\d\d-\d\d$/.test(d) && toIso(parseDate(d)) == d;

@@ -34,7 +34,7 @@
   flex: 1;
   min-height: calc(28 * var(--u));
 }
-/* Enregistrement impossible : reste en haut de l’écran tant que ce n’est pas réglé */
+/* Saving is impossible: stays at the top of the screen until it is solved */
 #unsaved {
   position: fixed;
   inset: 0 0 auto;

@@ -16,8 +16,8 @@ export function listenForClicks() {
     if (!t) return;
     session.eraseNotice = null;
     const [f, ...r] = t.dataset.a.split('|');
-    if (remote && !remote.may(f, r, session.popup)) return;
-    // Un interrupteur n’enregistre rien : seul « Garder » le fait
+    if (remote && !remote.mayRun(f, r, session.popup)) return;
+    // A switch saves nothing: only "Keep" does
     if (f == 'ulto') {
       actions.ulto(...r);
       return;

@@ -1,4 +1,4 @@
-// Ce qui ne dure que le temps d’une séance : rien d’ici n’est enregistré.
+// What only lasts for a session: nothing here is saved.
 export const session = {
   habitPage: 0,
   habitSelection: null,
@@ -43,9 +43,10 @@ export const session = {
   query: '',
   readingStatus: '',
   readingError: '',
-  // want : tâches à passer en texte dès que leur lecture arrive
+  // want: tasks to turn to text as soon as they are read
   wantedReading: null,
-  // Liste trop longue : la suite s’affiche sur place, page par page. Les lignes vides (mid) passent avant « de plus », toujours tout en bas.
+  // List too long: the rest is shown in place, page by page. Empty lines (mid) come before "more", always at
+  // the very bottom.
   listCount: 0,
   listContents: [],
   listPages: {},
@@ -53,9 +54,9 @@ export const session = {
   showWholeDay: false,
   showAllNow: false,
   quickNoteKept: 0,
-  // Ultrafocus, les deux interrupteurs : '' (à ranger), 'day' (aujourd’hui) ou 'focus' (aujourd’hui et focus)
+  // Ultrafocus, the two switches: '' (to sort later), 'day' (today) or 'focus' (today and focus)
   quickNoteTo: '',
-  // Ultrafocus : 0, ou le cadre « Noter vite » ouvert ('open'), ou ouvert et encore vide après « Garder » ('empty')
+  // Ultrafocus: 0, or the "Quick note" box open ('open'), or open and still empty after "Keep" ('empty')
   quickNote: 0,
   inboxChoice: {
     b: null,
@@ -68,7 +69,8 @@ export const session = {
   fontTarget: 0,
   dataNotice: '',
   updateAvailable: false,
-  // Focus : S.fo={d,b,l}, les lignes à garder en vue aujourd’hui. Rien ne bouge, le reste pâlit. Fini quand tout est fait, ou demain.
+  // Focus: S.fo={d,b,l}, the lines to keep in sight today. Nothing moves, the rest fades. Over when all is
+  // done, or tomorrow.
   choosingFocus: false,
   holdFired: false,
   holdOrigin: null,

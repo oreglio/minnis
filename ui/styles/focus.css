@@ -21,7 +21,7 @@
   height: calc(24 * var(--u));
   padding-left: calc(20 * var(--u));
   color: #1f1f1f;
-} /* Ultrafocus, comme une affiche : la tâche en cours en grand sur fond noir, les suivantes numérotées, un ruban qui se remplit */
+} /* Ultrafocus, like a poster: the current task large on black, the next ones numbered, a ribbon that fills up */
 .ull .col {
   left: calc(26 * var(--u));
   display: flex;
@@ -238,7 +238,7 @@
   height: calc(40 * var(--u));
   margin-top: calc(6 * var(--u));
 }
-/* « Garder » : la même marge en haut, en bas et à droite */
+/* "Keep": the same margin at the top, bottom and right */
 .qk.ulq {
   margin: 0;
   padding-right: calc(7 * var(--u));

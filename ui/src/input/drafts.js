@@ -28,7 +28,7 @@ export const flushDrafts = () => {
     if (l && extraLines(l) > 0) state.ln[l]--;
     const [t, due, place] = to.split('|'),
       id = ++state.n;
-    // Barre d’Ultrafocus : tâche du jour, et en plus à la fin de la liste si l’œil est allumé
+    // Ultrafocus bar: a task for today, and also at the end of the list if the eye is on
     if (t == 'q' && state.view[0] == 'ult' && session.quickNoteTo) {
       state.items.push({ id, ...newDates('t', state.today), place: null, e, ...autoReadFlag() });
       if (session.quickNoteTo == 'focus') setFocus([...ultrafocusItems().map(i => String(i.id)), String(id)]);
@@ -94,7 +94,7 @@ export const scheduleFlush = () => {
     }
   }, 1300);
 };
-// L’app a été coupée avant que ces traits deviennent des lignes : ils le deviennent maintenant
+// The app was cut before these strokes became lines: they do now
 export const recoverDrafts = () => {
   if (!recoveredDrafts.length) return;
   session.drafts = { ...recoveredDrafts };
@@ -104,7 +104,7 @@ export const recoverDrafts = () => {
   session.justAdded = session.quickNoteKept = 0;
 };
 export function keepDraftsOnExit() {
-  // Une note rapide attend « Garder » ; quitter la page ou l’app la garde aussi
+  // A quick note waits for "Keep"; leaving the page or the app keeps it too
   addEventListener('pagehide', () => {
     if (flushDrafts()) save();
   });

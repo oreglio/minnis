@@ -1,4 +1,4 @@
-// Stylet
+// Pen
 export const toZonePoint = (z, e) => {
   const m = z.getScreenCTM().inverse(),
     p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);

@@ -6,7 +6,7 @@ The app has three parts:
 |---|---|
 | `ui/` | The page: every screen and all the logic. JavaScript with no runtime dependency. |
 | `app/` | The Android app (Kotlin): SQLite storage, fast ink, calendar, handwriting recognition, sync. |
-| `web/` | The same page in a browser or on a phone, and the small server that relays encrypted data. |
+| `web/` | The small server that relays encrypted data, and what turns the page into a website. |
 
 `ui/build.mjs` assembles the page into a single file, `app/src/main/assets/index.html`. It is generated, so it is not in git: never edit it by hand. Gradle assembles it before each build.
 
@@ -42,6 +42,8 @@ One exception: the two switches of the Ultrafocus note bar (`ulto`) neither save
 | `pages/` | One function per screen, returning HTML | |
 | `actions/` | One function per button | |
 
+| `web/` | The web version: linking a device, decrypting, asking the tablet for changes, the phone screens | `lib` only |
+
 `main.js` is the only file that does anything when it loads. All the others only declare.
 
 ### Rules checked by `test/architecture.test.js`
@@ -52,6 +54,22 @@ One exception: the two switches of the Ultrafocus note bar (`ulto`) neither save
 - A file has at most 460 lines (translations aside).
 
 `ui/refresh.js` and `actions/registry.js` start empty and are filled by `main.js`. They let a rule ask for a redraw or an action without depending on the pages.
+
+### The web version
+
+`ui/src/web/` is a script of its own (`boot.js`), loaded before the page:
+
+| In `ui/src/web/` | Role |
+|---|---|
+| `link.js` | The screen that asks for the code, then the first opening |
+| `vault/` | The code, the keys, encryption, the local copy |
+| `sync/` | Receiving changes, the queue of requests, live updates |
+| `permissions.js` | What the web may do |
+| `read-only.js` | On a computer: the tablet's page, without the buttons that would do nothing |
+| `phone/` | The phone screens |
+| `forms/` | Add, move, write a note |
+
+It never imports the page: the two meet through `web/remote.js` (what the page asks of the web) and `platform/remote.js` (what the page lends to the web). `test/web.test.js` checks that nothing is missing on either side.
 
 ## Adding something
 

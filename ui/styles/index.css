@@ -1,4 +1,4 @@
-/* L’ordre compte : à poids égal, la dernière règle gagne. */
+/* Order matters: at equal weight, the last rule wins. */
 @import './fonts.css';
 @import './base.css';
 @import './demo.css';

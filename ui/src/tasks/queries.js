@@ -35,7 +35,8 @@ export const sortTasks = (l, k = orderKey()) => {
     };
   return [...l].sort((a, b) => p(a) - p(b) || dateSortKey(a).localeCompare(dateSortKey(b)) || a.id - b.id);
 };
-// Une tâche faite se voit au jour où elle l'a été, et nulle part ailleurs. Seule exception : cochée en avance aujourd'hui, elle reste sous les yeux à sa date, pour pouvoir la décocher.
+// A done task shows on the day it was done, and nowhere else. One exception: ticked today ahead of time, it
+// stays in sight on its date, so it can be unticked.
 export const tasksOfDay = d =>
   sortTasks(
     openPlaceTasks().filter(i =>
@@ -57,8 +58,10 @@ export const notesOfDay = d =>
         (i.done ? i.done == d || i.due == d : d == state.today ? i.due && i.due <= d : i.due == d),
     ),
   );
-// Tout voir : toutes les tâches du jour sur deux colonnes, sans quitter la page. Fiche et retour y ramènent ; toute autre page le ferme
-// S.hdn : tâches faites masquées, à l’accueil, aujourd’hui et dans Tâches. Sur le web, chaque appareil garde son choix (RO.fit). L’étiquette à côté du titre reste tant que c’est le cas
+// See all: every task of the day on two columns, without leaving the page. A task and Back return to it; any
+// other page closes it
+// S.hdn: done tasks hidden, on Home, Today and Tasks. On the web, each device keeps its own choice
+// (prepareState). The label next to the title stays while it is on
 export const isVisible = i =>
   !state.hdn || !i.done || (state.view[0] != 'all' && state.view[1] != state.today);
 export const isShownInLists = i => !i.done || i.done >= mondayOf(state.today);
@@ -111,8 +114,8 @@ export const recentNotes = () => {
   }
   return out.slice(0, 3);
 };
-// Priorités, puis reportées, puis le reste. Cocher ne change pas l’ordre.
-// Accueil : seulement le carnet ouvert. Les autres se voient, avec leur compte du jour, dans le menu des carnets.
+// Priorities, then postponed, then the rest. Ticking does not change the order.
+// Home: only the open notebook. The others show, with their count for the day, in the notebooks menu.
 export const inboxHere = () => (state.inbox || []).filter(e => e.b == state.book);
 export const notebookCount = b => {
   const x = notebookData(b.id),

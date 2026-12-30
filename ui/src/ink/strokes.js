@@ -4,14 +4,14 @@ import { session } from '../state/session.js';
 import { state } from '../state/store.js';
 import { render } from '../ui/refresh.js';
 
-// Encre : un élément est soit un tracé {p:[x,y,…]}, soit une écriture de démonstration {t,x,y,s}
-// Police des textes tapés, et sa taille : Caveat est bien plus petite que les autres à taille égale
+// Ink: an element is either a stroke {p:[x,y,…]} or demo handwriting {t,x,y,s}
+// Typeface of typed text, and its size: Caveat is much smaller than the others at the same size
 export let inkFont = 'Caveat';
 export let inkScale = 1;
 export let inkUppercase = false;
 export const applyCase = t => (inkUppercase ? t.toUpperCase() : t);
 export const measureContext = document.createElement('canvas').getContext('2d');
-// Le cadre d’un tracé posé ne change pas. La longueur protège celui qui serait encore en cours.
+// The bounds of a finished stroke do not change. The length covers one that would still be going.
 const extents = new WeakMap();
 const extentOf = p => {
   const known = extents.get(p);
@@ -65,7 +65,7 @@ export const renderStroke = e =>
   e.t
     ? `<text class="hw" data-e="${e.i || ''}" x="${e.x}" y="${e.y}" font-size="${e.s * inkScale}">${escapeHtml(applyCase(e.t))}</text>`
     : `<path class="ink${e.b ? ' b' : ''}" data-e="${e.i || ''}" d="${strokePath(e.p)}"/>`;
-// Une note rangée ailleurs lit l’encre de sa réunion : une seule source, plusieurs endroits
+// A note filed elsewhere reads the ink of its meeting: one source, several places
 export const inkOf = o => {
   if (o.src) {
     const l = (state.zones[o.src.z] || []).filter(e => o.src.ids.includes(e.i));
@@ -73,8 +73,9 @@ export const inkOf = o => {
   }
   return o.e || [];
 };
-// Une tâche peut s’afficher en texte : la lecture est gardée à côté de l’encre, jamais à sa place. Si l’encre change, elle revient.
-// Un trait posé ne change pas : son empreinte, sur tous ses points, ne se calcule qu’une fois
+// A task can be shown as text: the reading is kept next to the ink, never in its place. If the ink changes,
+// it comes back.
+// A finished stroke does not change: its fingerprint, over all its points, is computed only once
 const strokeHashes = new WeakMap();
 const hashOf = y => {
   let h = strokeHashes.get(y);
@@ -96,17 +97,17 @@ export const signatureOf = l => {
     (h >>> 0).toString(36)
   );
 };
-// Les lectures d’avant la 0.31 n’ont pas l’empreinte après le « # » : elles restent valables
+// Readings from before 0.31 have no fingerprint after the "#": they are still valid
 export const isSameInk = (saved, signature) =>
   saved === signature || (!!saved && !saved.includes('#') && saved === signature.split('#')[0]);
 export const readTextOf = o => (o.tv && o.tx && isSameInk(o.tx.s, signatureOf(inkOf(o))) ? o.tx.t : '');
-// Une ligne d’un autre carnet, ou lue hors de son carnet : son encre résolue, et son texte s’il y en a un
+// A line from another notebook, or read outside its own: its ink resolved, and its text if there is one
 export const resolveInk = (x, i) => ({
   e: inkInNotebook(x, i),
   tx: i.tx,
   tv: i.tv,
 });
-// Une ligne tapée au clavier s’affiche comme une ligne passée en « Aa » : même taille, même bord gauche
+// A line typed on a keyboard looks like a line turned to text with "Aa": same size, same left edge
 export const typedTextOf = o => {
   const l = inkOf(o);
   return (l.length == 1 && l[0].t) || '';
@@ -121,7 +122,8 @@ export const renderInk = (o, max = 18) => {
     H = Math.min(max, Math.max(b[3], 9) * (max > 20 ? 1.7 : 1));
   return `<svg viewBox="${b.join(' ')}" preserveAspectRatio="xMinYMid meet" style="height:calc(${H}*var(--u));width:calc(${(H * b[2]) / b[3]}*var(--u))" aria-hidden="true">${es.map(renderStroke).join('')}</svg>`;
 };
-// La lecture suit l’ordre des traits. Ce qu’on ajoute après avoir gommé (k : ce qui était resté) se range à sa place dans la ligne, pas à la fin
+// Reading follows the order of the strokes. What is added after erasing (k: what was left) goes to its place
+// in the line, not at the end
 export const orderStrokes = (l, k) => {
   if (!k?.length) return l;
   const c = e => {
@@ -160,7 +162,7 @@ export const applyFonts = () => {
   inkFont = q;
   inkUppercase = isUppercaseFont(k);
   inkScale = (fontKey(k) ? 0.74 : 1) * (inkUppercase ? 0.8 : 1);
-  // Le texte se mesure pour être cadré : on redessine quand la police est là
+  // Text is measured to be framed: draw again once the font is here
   document.fonts
     ?.load(`500 40px ${q}`, 'Aé')
     .then(() => {

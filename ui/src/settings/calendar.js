@@ -5,7 +5,7 @@ import { longDate, weekLabel } from '../state/date-labels.js';
 import { currentNotebook } from '../state/store.js';
 import { renderPill } from '../ui/components.js';
 
-// Dates du carnet, comme dans Minnis : du lundi de la semaine de début à la semaine de fin, numéros du calendrier
+// Dates of the notebook: from the Monday of the first week to the last week, calendar week numbers
 export const renderMonthPicker = (f, a, on, min = '') => {
   const s = mondayOf(f),
     mo = parseDate(f).getMonth();

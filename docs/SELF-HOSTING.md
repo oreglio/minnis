@@ -114,7 +114,7 @@ Know these limits before you put private notes on it:
 - **The QR code is a key.** Anyone who photographs it can read everything. So can anyone holding your unlocked phone.
 - **The server sees some traces:** IP addresses, times, and the number and size of items. Minnis writes no access log, and neither does the Caddy setup provided here. Your host may.
 - **The tablet's own storage** is protected by Android and your screen lock, not by Minnis.
-- **No outside audit** has been done. The code is short and open: [`server.py`](../web/server.py), [`boot.js`](../web/boot.js) and [`Vault.kt`](../app/src/main/java/app/folio/carnet/Vault.kt) hold most of it.
+- **No outside audit** has been done. The code is short and open: [`server.py`](../web/server.py), [`ui/src/web/vault/`](../ui/src/web/vault/) and [`Vault.kt`](../app/src/main/java/app/folio/carnet/Vault.kt) hold most of it.
 
 ### Secure the machine
 

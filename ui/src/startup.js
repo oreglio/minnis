@@ -21,7 +21,8 @@ export function loadState() {
       state.today = currentDate();
       state.view = ['home', ''];
     }
-  } else if (remote) replaceState(remote.fit(unpackRecords(remote.rec) || createEmptyState(), currentDate()));
+  } else if (remote)
+    replaceState(remote.prepareState(unpackRecords(remote.records) || createEmptyState(), currentDate()));
   else {
     try {
       replaceState(JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY)));
@@ -41,7 +42,7 @@ export function loadState() {
   });
 }
 export function announceCapabilities() {
-  // Dit au web ce que cette version sait recevoir : 1, une note tapée ; 2, une habitude cochée
+  // Tells the web what this version can receive: 1, a typed note; 2, a ticked habit; 3, a move; 4, a priority
   if (native && state.cap !== 4) {
     state.cap = 4;
     save();
@@ -50,7 +51,7 @@ export function announceCapabilities() {
 export function firstRender() {
   applyFonts();
   render();
-  // Restauration : la page s’est affichée, la copie d’avant ne sert plus
+  // Restore: the page is displayed, the copy from before is no longer needed
   if (native?.onTrial?.()) native.accept();
   setTimeout(startAutoReading, 1500);
   document.fonts?.load('500 40px Caveat').then(() => {

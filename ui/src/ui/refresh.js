@@ -1,4 +1,4 @@
-// Relais vers le rendu complet : tout le monde peut demander un rendu sans dépendre des pages.
+// Relay to the full drawing: anyone can ask for it without depending on the pages.
 let paint = () => {};
 export const onRender = callback => {
   paint = callback;

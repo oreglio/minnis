@@ -17,13 +17,14 @@ import { state } from '../state/store.js';
 import { doneToggle } from '../tasks/rows.js';
 import { goTo, renderPill } from '../ui/components.js';
 
-// hsel : null hors sélection, sinon les habitudes choisies. Le bouton du nom couvre alors toute la ligne.
+// hsel: null when not selecting, otherwise the habits chosen. The name button then covers the whole line.
 export const habitNameButton = h =>
   `<button class="hbn" data-a="${session.habitSelection ? 'hbk|' + h.id + `" role="checkbox" aria-checked="${session.habitSelection.has(h.id)}` : 'hbe|' + h.id + '" aria-label="Ouvrir l’habitude'}">${session.habitSelection ? '<i class="dot"></i>' : ''}`;
 export const habitBox = on =>
   `<span class="bx ${state.hbf == 'c' ? 'n' : 't'} ${on ? 'on' : ''}">${on && state.hbf != 'c' ? '✓' : ''}</span>`;
 export const dayLetter = d => dayNames[parseDate(d).getDay()][0].toUpperCase();
-// num : dans le motif du mois, sans lettre. jn : la veille est faite aussi, le ruban les relie (jamais du dimanche au lundi)
+// num: in the month pattern, without a letter. jn: the day before is done too, the ribbon links them (never
+// Sunday to Monday)
 export const habitCell = (h, d, num, fixed) => {
   const on = !!h.log[d],
     y = addDays(d, -1),
@@ -38,7 +39,7 @@ export const habitCell = (h, d, num, fixed) => {
 };
 const pauseIcon =
   '<svg class="pzi" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6"/><path d="M7.8 6.8v6.4M12.2 6.8v6.4"/></svg>';
-// Les sept jours d’une habitude. En pause, les jours restants deviennent une seule bande
+// The seven days of a habit. When paused, the days left become a single band
 export const habitWeek = (h, f) => {
   const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(f, i));
   if (!isPausedBy(h, days[6])) return days.map(d => habitCell(h, d)).join('');
@@ -84,7 +85,7 @@ export const habitStatsRow = h => {
     .map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`)
     .join('')}</div>`;
 };
-// Ses jours et sa période en une ligne, quand on ne peut pas les changer ici
+// Its days and its period on one line, where they cannot be changed
 export const habitSchedule = h => {
   const k = h.days.join('');
   return `<span>${

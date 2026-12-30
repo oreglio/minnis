@@ -47,7 +47,7 @@ export const dayPages = {
         ['Faites', dv],
       ].filter(g => g[1].length),
       can = !remote && d >= n0 && !currentNotebook().arch;
-    // Une colonne si tout y tient, avec tous les détails ; sinon deux, et des pages au-delà
+    // One column if everything fits, with all the details; otherwise two, and more pages beyond
     const R = [];
     for (const [t, l] of G) {
       session.listContents.push(l.map(i => i.id));
@@ -65,7 +65,7 @@ export const dayPages = {
       R.push({
         w: 1,
       });
-    // Lignes aérées : on les resserre si ça évite une deuxième page
+    // Lines are spaced out: tighten them if that avoids a second page
     const rh =
         R.length <= Math.floor(418 / state.rh) * 2 - 1
           ? state.rh
@@ -146,7 +146,8 @@ export const dayPages = {
       ms = state.meets.filter(m => m.d == d).sort((a, b) => (a.h || 'z').localeCompare(b.h || 'z')),
       k = notesOfDay(d),
       wn = tasksOfWeek(mondayOf(d)).filter(i => !i.done).length;
-    // À gauche les tâches, sur toute la hauteur (et les décisions du jour, s'il y en a) ; à droite Réunions et Notes se partagent la place.
+    // Tasks on the left, full height (and the day's decisions, if any); on the right, Meetings and Notes
+    // share the room.
     const dc = k.filter(i => i.k == 'd'),
       nn = k.filter(i => i.k == 'n'),
       lt = (a, b) => Math.min(a.length, b),
@@ -164,7 +165,7 @@ export const dayPages = {
         activePlaces('P').length && fit(303) - 1 >= Math.max(lt(rest, 3) + dh, lt(ms, 2) + lt(nn, 2) + 2),
       n = fit(cards ? 303 : 378) - 1,
       tl = n + 1 - dh;
-    // Moitié-moitié ; une liste courte laisse ses lignes à l'autre
+    // Half and half; a short list leaves its lines to the other
     let hm = Math.floor(n / 2),
       hn = n - hm;
     if (ms.length + 1 > hm) hm = Math.max(hm, Math.min(ms.length + 1, n - Math.min(hn, nn.length + 1)));

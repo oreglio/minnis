@@ -1,7 +1,6 @@
 import { actions } from '../actions/registry.js';
 import {
   habitMonths,
-  habitStreak,
   habitTotals,
   habitsBetween,
   habitsForGrid,
@@ -10,8 +9,6 @@ import {
   nextHabitLabel,
 } from '../habits/habits.js';
 import {
-  habitBox,
-  habitCell,
   habitMonth,
   habitPauseNote,
   habitSchedule,
@@ -20,20 +17,16 @@ import {
   habitWeekHead,
 } from '../habits/view.js';
 import { addTranslations, dayNames, longDayNames, monthNames, translateTree } from '../i18n/language.js';
-import { boundsOf, inkInNotebook, inkOf, readTextOf, renderInk, renderStroke } from '../ink/strokes.js';
+import { boundsOf, inkOf, readTextOf, renderInk, renderStroke } from '../ink/strokes.js';
 import { inkBottom, renderZone } from '../ink/zones.js';
-import { addDays, mondayOf, parseDate } from '../lib/dates.js';
-import { escapeHtml } from '../lib/text.js';
 import { groupMeetings, openTasksOf } from '../meetings/meetings.js';
 import { notebookName, placeLabel, placeName } from '../notebooks/names.js';
-import { activeNotebooks, activePlaces, allPlaces } from '../notebooks/places.js';
-import { pages } from '../pages/index.js';
-import { PAGE_WIDTH, currentDate, remote } from './env.js';
+import { activePlaces, allPlaces } from '../notebooks/places.js';
+import { currentDate, remote } from './env.js';
 import { refreshSearch, renderHits } from '../reading/search.js';
-import { renderMonthPicker } from '../settings/calendar.js';
 import { renderFontPicker } from '../settings/font-picker.js';
 import { currentFont, fontName } from '../settings/fonts.js';
-import { longDate, shortDate, shortDay, weekLabel } from '../state/date-labels.js';
+import { shortDate, shortDay, weekLabel } from '../state/date-labels.js';
 import { createEmptyState } from '../state/schema.js';
 import { session } from '../state/session.js';
 import {
@@ -49,15 +42,13 @@ import {
   allNotes,
   hasNotes,
   isShownInLists,
-  notebookCount,
   notesOfDay,
-  openPlaceTasks,
   sortTasks,
   sourceMeeting,
   tasksOfDay,
   tasksOfWeek,
 } from '../tasks/queries.js';
-import { doneToggle, meetingLink, noteIcon } from '../tasks/rows.js';
+import { doneToggle, noteIcon } from '../tasks/rows.js';
 import {
   isWeekLate,
   postponedCount,
@@ -74,118 +65,99 @@ import { render } from '../ui/refresh.js';
 
 export function connectRemote() {
   if (remote) {
-    remote.api = {
-      hdP: doneToggle,
-      opDo: applyOperation,
-      qRaw: rawWhen,
-      tr: translateTree,
-      get S() {
+    remote.connect({
+      get state() {
         return state;
       },
-      get q() {
+      get query() {
         return session.query;
       },
-      P: pages,
-      A: actions,
-      T: openPlaceTasks,
-      el: renderStroke,
-      box: boundsOf,
-      draw: renderInk,
-      ink: inkOf,
-      nm: placeName,
-      cn: placeLabel,
-      bn: notebookName,
-      book: currentNotebook,
-      data: notebookData,
-      codes: activePlaces,
-      every: allPlaces,
-      sorted: sortTasks,
-      shown: isShownInLists,
-      dayTasks: tasksOfDay,
-      dayKeep: notesOfDay,
-      inWeek: tasksOfWeek,
-      wOf: weekOf,
-      wLate: isWeekLate,
-      qOf: whenOf,
-      qName: whenLabel,
-      sh: shortDay,
-      shm: shortDate,
-      long: longDate,
-      wk: weekLabel,
-      add: addDays,
-      mon: mondayOf,
-      D: parseDate,
-      low: inkBottom,
-      zone: renderZone,
-      pill: renderPill,
-      V: goTo,
-      esc: escapeHtml,
-      month: renderMonthPicker,
-      hits: renderHits,
-      notesL: allNotes,
-      meetL: groupMeetings,
-      mopen: openTasksOf,
-      hList: habitsBetween,
-      hGrid: habitsForGrid,
-      hDes: nextHabitLabel,
-      hCell: habitCell,
-      hMonth: habitMonth,
-      hHead: habitWeekHead,
-      hWeek: habitWeek,
-      hPause: habitPauseNote,
-      hPaused: isPausedBy,
-      hSum: habitTotals,
-      hStats: habitStatsRow,
-      hPlan: habitSchedule,
-      hMonths: habitMonths,
-      hBox: habitBox,
-      hRun: habitStreak,
-      hTab: hasHabitTab,
-      fonts: renderFontPicker,
-      fnNow: currentFont,
-      fname: fontName,
-      txt: readTextOf,
-      noted: hasNotes,
-      nic: noteIcon,
-      repL: repeatLabel,
-      meetOf: sourceMeeting,
-      mgo: meetingLink,
-      active: activeNotebooks,
-      inkIn: inkInNotebook,
-      render,
-      bcount: notebookCount,
-      rc: postponedCount,
-      ago: postponedLabel,
-      bio: taskHistory,
-      W: PAGE_WIDTH,
-      get JL() {
-        return longDayNames;
-      },
-      get J() {
-        return dayNames;
-      },
-      get M() {
-        return monthNames;
-      },
-      get pop() {
+      get popup() {
         return session.popup;
       },
-      get nf() {
+      get notesFilter() {
         return session.notesFilter;
       },
-      get mf() {
-        return session.meetingsFilter;
+      get longDayNames() {
+        return longDayNames;
       },
-    };
-    addTranslations(remote.en, remote.rx);
+      get dayNames() {
+        return dayNames;
+      },
+      get monthNames() {
+        return monthNames;
+      },
+      actions,
+      activePlaces,
+      allNotes,
+      allPlaces,
+      applyOperation,
+      boundsOf,
+      currentFont,
+      currentNotebook,
+      doneToggle,
+      fontName,
+      goTo,
+      groupMeetings,
+      habitMonth,
+      habitMonths,
+      habitPauseNote,
+      habitSchedule,
+      habitStatsRow,
+      habitTotals,
+      habitWeek,
+      habitWeekHead,
+      habitsBetween,
+      habitsForGrid,
+      hasHabitTab,
+      hasNotes,
+      inkBottom,
+      inkOf,
+      isPausedBy,
+      isShownInLists,
+      isWeekLate,
+      nextHabitLabel,
+      noteIcon,
+      notebookData,
+      notebookName,
+      notesOfDay,
+      openTasksOf,
+      placeLabel,
+      placeName,
+      postponedCount,
+      postponedLabel,
+      rawWhen,
+      readTextOf,
+      render,
+      renderFontPicker,
+      renderHits,
+      renderInk,
+      renderPill,
+      renderStroke,
+      renderZone,
+      repeatLabel,
+      shortDate,
+      shortDay,
+      sortTasks,
+      sourceMeeting,
+      taskHistory,
+      tasksOfDay,
+      tasksOfWeek,
+      translateTree,
+      weekLabel,
+      weekOf,
+      whenLabel,
+      whenOf,
+    });
+    addTranslations(remote.translations, []);
     applyPendingOperations();
-    // Nouvelles données : on garde le carnet et la page ouverts sur cet appareil
+    // New data: keep the notebook and the page open on this device
     window.folio = {
       load(l) {
         const v = state.view,
           b = state.book,
           k = state.back;
-        replaceState(remote.fit(unpackRecords(l) || createEmptyState(), currentDate()));
+        replaceState(remote.prepareState(unpackRecords(l) || createEmptyState(), currentDate()));
         fillMissingFields();
         applyPendingOperations();
         if (b != state.book && state.books.some(x => x.id == b)) actions.open(b);
@@ -205,9 +177,9 @@ export function connectRemote() {
   }
 }
 export function reopenLastNotebook() {
-  // Sur le web, chaque appareil rouvre le carnet qu'il montrait
+  // On the web, each device opens the notebook it was showing
   if (remote) {
-    const b = state.books.find(b => b.id == remote.kept?.());
+    const b = state.books.find(b => b.id == remote.lastNotebook());
     if (b && !b.arch && b.id != state.book) {
       actions.open(b.id);
       state.view = ['home', ''];

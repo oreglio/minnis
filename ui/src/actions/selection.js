@@ -8,7 +8,7 @@ import { removeItems } from '../tasks/remove.js';
 import { moveToPlace, schedule, setDone, whenLabel } from '../tasks/schedule.js';
 
 export const selectionActions = {
-  // Copie une ligne dans un autre carnet avec sa note ; l’origine reste un lien vers l’ancien carnet
+  // Copies a line to another notebook with its note; its origin stays as a link to the old notebook
   carry(i, from, to, keep) {
     const c = {
         ...i,

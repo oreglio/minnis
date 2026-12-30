@@ -10,7 +10,7 @@ import { currentNotebook, state } from '../state/store.js';
 import { rowIdentity } from '../tasks/rows.js';
 import { render } from '../ui/refresh.js';
 
-// Lasso sur l’encre d’une page : dans une réunion on en fait une tâche ou on gomme, ailleurs on gomme
+// Lasso on the ink of a page: in a meeting it makes a task or erases, elsewhere it erases
 export const lassoInk = (k, g) => {
   const b = boundsOf([
       {
@@ -60,7 +60,7 @@ export const lassoInk = (k, g) => {
   }
   return true;
 };
-// Lasso sur les lignes : il part de n’importe où dans la page ; sans bouger, c’est un toucher normal
+// Lasso on lines: it starts from anywhere on the page; without moving, it is a normal tap
 export const moveLasso = (c, l) => {
   for (const e of l) c.p.push(e.clientX, e.clientY);
   if (!c.n) {

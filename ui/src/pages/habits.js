@@ -73,7 +73,7 @@ export const habitsPages = {
       ed = !remote && !currentNotebook().arch,
       can = !currentNotebook().arch && !session.habitSelection,
       n = wk0 ? 10 : 6,
-      // La ligne où écrire (null) reste sous les habitudes actives, au-dessus de celles en pause
+      // The line to write on (null) stays under the active habits, above the paused ones
       active = l.filter(h => !isPausedBy(h, end)).length,
       rows = wk0 && can ? [...l.slice(0, active), null, ...l.slice(active)] : l,
       pg = Math.max(1, Math.ceil(rows.length / n)),

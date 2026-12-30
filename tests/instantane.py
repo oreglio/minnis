@@ -73,7 +73,7 @@ try:
                 if door and lang == 'en' or cap == 0: forms(g, tag, j)
             if tab:
                 g.evaluate(ACT, 'cfg|lang|fr'); forms(g, f'{name} fr again', j)
-            if COV: hits.extend(x for x in cdp.send('Profiler.takePreciseCoverage')['result'] if x['url'].endswith(('boot.js', 'phone.js')))
+            if COV: hits.extend(x for x in cdp.send('Profiler.takePreciseCoverage')['result'] if x['url'].endswith(('boot.js',)))
             c.close()
 finally: s.stop()
 if COV:  # What no screen reached: a change there would go unseen

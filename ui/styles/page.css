@@ -23,7 +23,7 @@
   --w: min(100vw, 75vh);
   margin: auto;
 }
-/* La page : mêmes mesures que planner_layout.py, 460,8 × 614,4 pt */
+/* The page: same measures as planner_layout.py, 460.8 × 614.4 pt */
 .dev {
   --w: clamp(620px, calc((100vh - 40px) * 0.75), 900px);
   width: var(--w);

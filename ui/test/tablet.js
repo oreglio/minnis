@@ -1,5 +1,5 @@
-// Une tablette en mémoire : la vraie page, avec un pont Android qui garde les enregistrements comme SQLite.
-// L’importer avant tout module de src/. `disk.failing` simule un stockage plein.
+// A tablet in memory: the real page, with an Android bridge that keeps records as SQLite does.
+// Import it before any module of src/. `disk.failing` simulates a full storage.
 export const disk = { records: new Map(), failing: false, done: [], saves: 0 };
 globalThis.Folio = {
   load: () => JSON.stringify([...disk.records].map(([k, v]) => [k, JSON.parse(v)])),

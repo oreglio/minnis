@@ -245,7 +245,8 @@ export const createDemoState = () => ({
     ],
   },
 });
-// Dans l’app Android, window.Folio donne la base et l’encre rapide. Dans un navigateur, ce fichier reste la démo.
+// In the Android app, window.Folio gives the database and the fast ink. In a browser, this file is still the
+// demo.
 export const NOTEBOOK_FIELDS = ['items', 'meets', 'zones', 'zt', 'names', 'ocr', 'ln', 'zp', 'ord', 'hab'];
 export const createEmptyState = () => ({
   today: currentDate(),

@@ -17,7 +17,7 @@ export const setFocus = l => {
       }
     : null;
 };
-// Ultrafocus : la liste choisie, seule à l’écran ; ses fiches s’ouvrent sans quitter le mode
+// Ultrafocus: the chosen list, alone on screen; its tasks open without leaving the mode
 export const isInUltrafocus = () => {
   if (state.view[0] == 'ult') return true;
   if (!['item', 'meet', 'note'].includes(state.view[0])) return false;
@@ -34,7 +34,7 @@ export const ultrafocusItems = () =>
         .map(id => state.items.find(i => i.id == id) || state.meets.find(m => m.id == id))
         .filter(Boolean)
     : [];
-// L’ordre affiché : la tâche en cours, puis ce qui reste. Les faites passent devant, leur numéro ne bouge plus
+// Display order: the current task, then what is left. Done ones go first, their number no longer moves
 export const ultrafocusOrder = () => {
   const l = ultrafocusItems(),
     u = l.filter(i => !i.done),
@@ -57,7 +57,7 @@ export const paintFocus = () => {
     if (n && state.fo.l.includes(id)) w.classList.add('fin');
     if (session.choosingFocus) {
       w.dataset.fo = id;
-      /* choisir n’est pas cocher : la ligne gardée a un rond plein, les autres leur case */ const x =
+      /* choosing is not ticking: a kept line has a filled circle, the others their checkbox */ const x =
         w.querySelector('.bx');
       if (x) {
         const on = n && state.fo.l.includes(id);
@@ -89,7 +89,7 @@ export const paintFocus = () => {
       .querySelector('.sub')
       ?.insertAdjacentHTML('beforeend', '<button class="ulb" data-a="ulgo"><b>Ultrafocus ›</b></button>');
 };
-// Les interrupteurs changent sans redessiner : ce qui est écrit dans la barre reste à l’écran, pas encore gardé
+// The switches change without redrawing: what is written in the bar stays on screen, not kept yet
 export const isQuickNoteOn = k => session.quickNoteTo == 'focus' || session.quickNoteTo == k;
 export const paintQuickNote = () => {
   for (const b of root.querySelectorAll('.ulto'))

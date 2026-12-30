@@ -4,7 +4,7 @@ import { session } from '../state/session.js';
 import { notebookData, save, state } from '../state/store.js';
 import { render } from '../ui/refresh.js';
 
-// Planche d’images : tracés seuls, noir sur blanc, un numéro par bloc
+// Sheet of images: strokes only, black on white, one number per block
 export const layoutSheets = l => {
   const out = [];
   let c = null;

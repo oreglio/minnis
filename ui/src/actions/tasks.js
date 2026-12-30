@@ -25,7 +25,7 @@ export const tasksActions = {
     if (i.k == k) return;
     saveUndoPoint();
     i.k = k;
-    // Une décision ou une note a toujours un jour, sinon on ne la retrouve plus
+    // A decision or a note always has a day, otherwise it cannot be found again
     if (k != 't') {
       i.first = n;
       delete i.w;
@@ -149,7 +149,7 @@ export const tasksActions = {
     session.popup = null;
   },
   chk(id) {
-    if (remote) return remote.chk(state.book, +id);
+    if (remote) return remote.tickTask(state.book, +id);
     saveUndoPoint();
     const i = state.items.find(x => x.id == id);
     setDone(state, i, !i.done);
@@ -161,7 +161,7 @@ export const tasksActions = {
   },
   hdn() {
     state.hdn = !state.hdn;
-    remote?.hide(state.hdn);
+    remote?.rememberDoneHidden(state.hdn);
   },
   plan(id) {
     saveUndoPoint();
@@ -213,7 +213,7 @@ export const tasksActions = {
     state.view = ['item', +id];
   },
   xchk(b, id) {
-    if (remote) return remote.chk(b, +id);
+    if (remote) return remote.tickTask(b, +id);
     saveUndoPoint();
     const x = notebookData(b),
       i = x.items.find(x => x.id == id);

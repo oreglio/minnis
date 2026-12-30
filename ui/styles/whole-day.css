@@ -115,7 +115,7 @@ h2 .nmt {
 }
 .fcon .pr3 > b {
   opacity: 0.3;
-} /* Sélection : cadre arrondi en retrait, sans changer la hauteur de ligne */
+} /* Selection: a rounded frame, inset, without changing the line height */
 .row.sel,
 .row.pk {
   position: relative;

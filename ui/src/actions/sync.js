@@ -5,19 +5,19 @@ import { syncStatus, updateStatus } from '../sync/status.js';
 
 export const syncActions = {
   ro(x) {
-    remote?.act(x);
+    remote?.runSetting(x);
   },
   radd(k, q, p) {
-    remote?.form(k, q, p);
+    remote?.openAddForm(k, q, p);
   },
   rnote(k, id) {
-    remote?.note(k, id);
+    remote?.openNoteForm(k, id);
   },
   rmove(id) {
-    remote?.move(id);
+    remote?.openMoveForm(id);
   },
   rpri(id) {
-    remote?.pri(+id);
+    remote?.togglePriority(+id);
   },
   majp() {
     session.popup = {
@@ -46,7 +46,7 @@ export const syncActions = {
       t: 'sync',
     };
   },
-  // Il reste toujours au moins un carnet envoyé ; pour tout retirer, on arrête la synchro
+  // At least one notebook is always sent; to remove them all, stop the sync
   syl(v) {
     native.syncLive(v == '1');
   },

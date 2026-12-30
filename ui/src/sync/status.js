@@ -7,7 +7,7 @@ import { session } from '../state/session.js';
 import { state } from '../state/store.js';
 import { goTo, renderPill } from '../ui/components.js';
 
-// Synchro : tout se passe côté Android, la page ne fait que montrer l’état. Le QR code se dessine ici.
+// Sync: everything happens on the Android side, the page only shows the state. The QR code is drawn here.
 export const syncStatus = () => {
   try {
     return native?.sync && JSON.parse(native.sync() || 'null');

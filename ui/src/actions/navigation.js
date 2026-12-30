@@ -124,7 +124,7 @@ export const navigationActions = {
       const { today, n } = state;
       replaceState(session.history.pop());
       if (native) state.today = today;
-      // Un numéro déjà donné ne resert jamais : le téléphone peut encore parler de l’ancienne ligne
+      // A number is never used twice: the phone may still be talking about the old line
       state.n = Math.max(state.n, n);
       for (const o of appliedOperations) applyOperation(o);
     }

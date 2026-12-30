@@ -2,7 +2,7 @@ import { renderInk } from '../ink/strokes.js';
 import { escapeHtml } from '../lib/text.js';
 import { state } from '../state/store.js';
 
-// Noms de carnets, de projets et de listes : tapés, écrits à la main, ou passés en texte.
+// Names of notebooks, projects and lists: typed, handwritten, or turned to text.
 
 export const notebookName = (b, z = 10) => (b.n.t ? escapeHtml(b.n.t) : renderName(b.n, z));
 export const renderName = (o, z) => renderInk(o || {}, z).replace('class="tw raw"', 'class="tw raw nmt"');

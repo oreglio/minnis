@@ -1,5 +1,5 @@
 #!/bin/sh
-# Construit l'APK à donner : ajoute aussi l'ancienne signature (v1), que certains installateurs réclament.
+# Builds the APK to give away: also adds the old signature (v1), which some installers ask for.
 set -e; cd "$(dirname "$0")/.."; ./gradlew assembleRelease -q
 BT="${ANDROID_HOME:-$HOME/Library/Android/sdk}/build-tools/36.1.0"; V=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts); O="$HOME/Downloads/minnis-$V.apk"
 export P=$(sed -n 's/^password=//p' keystore/keystore.properties)

@@ -3,16 +3,17 @@ import { remote } from '../platform/env.js';
 import { shortDay } from '../state/date-labels.js';
 import { state } from '../state/store.js';
 
-// Toutes les notes du carnet : réunions, fiches, projets, bilans, extraits, décisions
-// Habitudes dans leur propre onglet en bas : un choix de chaque appareil. La tablette le garde dans S.hbt, le web dans son navigateur.
-export const hasHabitTab = () => !!state.hbv && !!(remote ? remote.htab() : state.hbt);
-// Habitudes : un carnet les garde dans hab, chacune avec ses jours (days, 0 = dimanche), son début, sa fin, et la liste des jours cochés (log).
-// Rien n'est copié ni reporté : un jour passé sans la faire reste une case vide.
-// Pauses : h.off = [[premier jour, dernier jour]], le dernier vide tant qu’elle dure.
-// Aucun jour n’y est attendu : la série reprend où elle en était, et les chiffres n’en souffrent pas.
+// Habits in their own tab at the bottom: each device chooses.
+// The tablet keeps the choice in state.hbt, the web in its browser.
+export const hasHabitTab = () => !!state.hbv && !!(remote ? remote.isHabitTabChosen() : state.hbt);
+// A notebook keeps its habits in hab, each with its days (days, 0 = Sunday), its start, its end, and the days
+// ticked (log).
+// Nothing is copied or postponed: a day gone by without doing it stays an empty box.
+// Pauses: h.off = [[first day, last day]], the last day empty while it lasts.
+// No day is expected during one: the streak picks up where it was, and the figures do not suffer.
 export const isPausedOn = (h, d) => !!h.off?.some(([a, b]) => d >= a && (!b || d <= b));
 export const pausedSince = h => h.off?.find(([, b]) => !b)?.[0] || '';
-// Une habitude déjà faite aujourd’hui garde sa journée : la pause commence demain
+// A habit already done today keeps its day: the pause starts tomorrow
 export const togglePause = h => {
   const T = state.today,
     since = pausedSince(h),
@@ -53,9 +54,10 @@ export const editHabit = (id, o) => {
     },
   };
 };
-// Encore en pause à la fin de la période montrée : elle passe tout en bas. Avant sa pause, elle garde sa place.
+// Still paused at the end of the period shown: it goes to the bottom. Before its pause, it keeps its place.
 export const isPausedBy = (h, end) => !!pausedSince(h) && pausedSince(h) <= end;
-// Dans la grille, une habitude pas finie reste visible même sans jour prévu sur la période : sinon elle disparaît dès qu'on règle « lundi » un mardi.
+// In the grid, an unfinished habit stays visible even with no day planned in the period: otherwise it would
+// vanish as soon as you set "Monday" on a Tuesday.
 export const habitsForGrid = (a, b) => {
   const l = new Set(habitsBetween(a, b).map(h => h.id));
   return Object.values(state.hab || {})
@@ -92,8 +94,8 @@ export const habitTotals = (h, a, b) => {
   }
   return [n, t];
 };
-// Ce qu’on montre d’une habitude : série en cours, plus longue série, 30 derniers jours, total.
-// Aujourd’hui ne compte pas contre elle tant qu’il n’est pas coché ; une habitude terminée n’a plus de série en cours.
+// What we show of a habit: current streak, longest streak, last 30 days, total.
+// Today does not count against it until it is ticked; a finished habit has no current streak.
 export const habitStats = h => {
   const T = state.today,
     done = Object.keys(h.log).filter(d => d <= T),
@@ -111,7 +113,7 @@ export const habitStats = h => {
     total: done.length,
   };
 };
-// Mois montrés sur sa page : trois à la suite, sans remonter avant son premier jour
+// Months shown on its page: three in a row, never before its first day
 export const nextMonth = (d, n = 1) => {
   for (d = d.slice(0, 8) + '01'; n > 0; n--) d = addDays(d, 32).slice(0, 8) + '01';
   for (; n < 0; n++) d = addDays(d, -1).slice(0, 8) + '01';
@@ -130,9 +132,9 @@ export const habitMonths = (h, asked, count = 3) => {
     after: start < latest ? nextMonth(start) : '',
   };
 };
-// Sur sa page, la fenêtre de réglage ne se rouvre pas : tout y est déjà
+// On its page, the settings popup does not open again: everything is already there
 export const habitPanel = id => (state.view[0] == 'habit' ? null : { t: 'hab', id });
 export const habitsOfDay = d => (state.hbv && d <= state.today ? habitsBetween(d) : []);
-// Habitudes d’aujourd’hui : les faites suivent le même masquage que les tâches
+// Today's habits: done ones are hidden or shown along with the tasks
 export const visibleHabits = d =>
   d == state.today && state.hdn ? habitsOfDay(d).filter(h => !h.log[d]) : habitsOfDay(d);

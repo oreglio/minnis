@@ -1,4 +1,4 @@
-// Les règles de docs/ARCHITECTURE.md, vérifiées à chaque essai.
+// The rules of docs/ARCHITECTURE.md, checked at every run.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, normalize, relative } from 'node:path';
@@ -8,7 +8,7 @@ import { build } from 'esbuild';
 
 const source = join(dirname(fileURLToPath(import.meta.url)), '../src');
 const files = readdirSync(source, { recursive: true }).filter(file => file.endsWith('.js'));
-// Le graphe vient d’esbuild : aucune forme d’import ne lui échappe (from, import seul, réexportation, import()).
+// The graph comes from esbuild: no kind of import escapes it (from, bare import, re-export, import()).
 const { metafile } = await build({
   entryPoints: files.map(file => join(source, file)),
   absWorkingDir: source,
@@ -41,6 +41,7 @@ test('les couches basses ignorent celles du dessus', () => {
   const allowed = {
     lib: ['lib'],
     i18n: ['i18n', 'lib'],
+    web: ['web', 'lib'],
     state: ['state', 'i18n', 'lib', 'platform/env.js'],
   };
   for (const [layer, below] of Object.entries(allowed))

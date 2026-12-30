@@ -31,7 +31,7 @@
 </aside>
 </main>
 <script>
-// Filet : si le carnet ne s’ouvre pas, dire que rien n’est perdu et laisser sauvegarder ou restaurer
+// Safety net: if the planner does not open, say that nothing is lost and offer a backup or a restore
 addEventListener('error',e=>{if(!window.Folio||document.querySelector('#dev .pg'))return;if(Folio.onTrial&&Folio.onTrial())return Folio.reject(e.error?e.error.message:e.message);const t=s=>document.createTextNode(s),b=(l,f)=>{const x=document.createElement('button');x.append(t(l));x.style.cssText='border:2px solid;border-radius:8px;padding:16px 24px;margin:12px 12px 0 0;font-size:20px';x.onclick=f;return x},d=document.createElement('div'),h=document.createElement('h1'),p=document.createElement('p');
  h.append(t('Minnis n’a pas pu s’ouvrir'));p.append(t('Tes notes sont toujours sur la tablette. Fais une sauvegarde, puis envoie ce message : '+e.message+' ('+e.lineno+')'));d.style.cssText='padding:60px;font-size:20px';d.append(h,p,b('Sauvegarder',()=>Folio.backup()),b('Réessayer',()=>location.reload()),b('Restaurer une sauvegarde',()=>Folio.restore()));document.body.replaceChildren(d)});
 </script>

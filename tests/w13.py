@@ -13,6 +13,6 @@ try:
         g=b.new_context(**v).new_page(); g.set_default_timeout(5000); g.on('pageerror',lambda x:err.append(str(x))); g.goto(s.url+'/#'+t.code); g.wait_for_selector('.ph,.pg'); g.wait_for_timeout(600); g.evaluate(ACT,'go|hab|')
         l=[x.strip().split('\n')[0] for x in g.locator('.hnm,.hbr .hbn').all_inner_texts()]; ok(n+' : en bas',l==['Marcher','Anglais','Lire'],l); r=g.evaluate("()=>{const q=document.querySelector('.hpz'),c=[...q.children].map(x=>x.getBoundingClientRect()),b=q.getBoundingClientRect();return c[0].left>=b.left&&c.at(-1).right<=b.right+.5&&document.documentElement.scrollWidth<=innerWidth}"); ok(n+' : bande entière',r); O and g.screenshot(path=f'{O}/pause-web-{n[:3]}.png')
         g.evaluate(ACT,'go|hab|m'+str(T)[:8]+'01'); ok(n+' : mois','En pause' in g.inner_text('#dev')); g.evaluate(ACT,'go|hab|'); g.locator('.hpz').click(); g.wait_for_timeout(150); x=g.inner_text('#dev'); ok(n+' : la page le dit','En pause' in x and 'depuis le' in x and 'Reprendre' not in x and 'Mettre en pause' not in x,x); O and g.screenshot(path=f'{O}/pause-webp-{n[:3]}.png'); ok(n+' : tient en largeur',g.evaluate("()=>document.documentElement.scrollWidth<=innerWidth"))
-        g.evaluate(ACT,'hpz|h1'); ok(n+' : rien ne part',g.evaluate('()=>FolioRO.queue.length')==0 and g.evaluate("()=>FolioRO.api.S.hab.h1.off[0][1]")is None)
+        g.evaluate(ACT,'hpz|h1'); ok(n+' : rien ne part',g.evaluate('()=>FolioRO.queue.length')==0 and g.evaluate("()=>FolioRO.app.state.hab.h1.off[0][1]")is None)
     print('erreurs',err)
 finally: s.stop()

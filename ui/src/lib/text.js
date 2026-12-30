@@ -1,6 +1,5 @@
 export const plural = (n, a, b = a + 's') => n + ' ' + (+n == 1 ? a : b);
 export const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-// Index de recherche : une entrée par ligne et par page écrite, dans tous les carnets
 export const escapeHtml = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 export const normalizeText = t =>
   t
@@ -9,7 +8,7 @@ export const normalizeText = t =>
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
-// Tolère une ou deux lettres mal lues : « devls » trouve « devis »
+// Accepts one or two misread letters: "devls" finds "devis"
 export const isWithinEdits = (a, b, m) => {
   if (Math.abs(a.length - b.length) > m) return false;
   let p = [...Array(b.length + 1).keys()];

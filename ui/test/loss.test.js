@@ -1,4 +1,4 @@
-// Une perte de données par essai : chacune a été reproduite un jour (docs/REVUE-ADVERSE.md, le numéro est entre parenthèses).
+// One data loss per test: each was reproduced one day (docs/REVUE-ADVERSE.md, its number is in brackets).
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { disk, stored, storedKeys } from './tablet.js';
@@ -18,7 +18,7 @@ registerActions();
 const ink = (x = 0) => [{ p: [x, 0, x + 30, 20, x + 60, 0] }];
 const id = letter => letter.repeat(32);
 const op = (letter, fields) => ({ id: id(letter), at: Date.now(), b: 'c1', ...fields });
-// Ce qui est en base est exactement ce qui est à l’écran
+// What is in the database is exactly what is on screen
 const assertStored = () => {
   for (const book of store.state.books) {
     const data = store.notebookData(book.id);
@@ -56,7 +56,7 @@ beforeEach(() => {
 test('un trait est gardé dès que le stylet se lève (01)', () => {
   session.drafts = { 0: { to: `t|${TODAY}|`, e: ink() } };
   store.saveDrafts();
-  // coupure ici : la ligne n’existe pas encore
+  // cut here: the line does not exist yet
   assert.equal(storedKeys('c1/i/').length, 0);
   const after = reopen();
   assert.equal(after.items.length, 1);
@@ -160,7 +160,7 @@ test('un enregistrement refusé se signale tout de suite, et reprend (08)', () =
   disk.failing = true;
   store.save();
   assert.equal(seen.at(-1), 'stockage plein');
-  // un petit brouillon qui passe ne fait pas taire l’alerte
+  // a small draft that goes through does not silence the alert
   disk.failing = false;
   session.drafts = { 0: { to: 'q||', e: ink() } };
   store.saveDrafts();
@@ -204,7 +204,7 @@ test('une demande arrivée avant sa cible attend, puis s’applique une fois (10
   assert.equal(applyOperation(check), 'done');
   assert.equal(applyOperation(check), 'duplicate');
   assert.equal(state.items[0].done, TODAY);
-  // supprimée depuis : elle n’attendra pas pour toujours
+  // deleted since: it will not wait forever
   state.items = [];
   assert.equal(applyOperation(op('f', { a: 'chk', o: add.id, i: 999, on: false })), 'done');
 });
@@ -257,7 +257,7 @@ test('toute modification d’une ligne est vue par l’enregistrement, et elle s
       const written = [...disk.records].filter(([k, v]) => before.get(k) !== v).map(([k]) => k);
       assert.deepEqual(written, [row === state.meets[0] ? 'c1/m/m1' : 'c1/i/2']);
     }
-  // rouvrir, annuler : rien ne se perd, rien ne se réécrit pour rien
+  // reopen, undo: nothing is lost, nothing is written again for no reason
   reopen();
   const saves = disk.saves;
   store.save();
