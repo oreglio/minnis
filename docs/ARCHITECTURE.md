@@ -73,6 +73,8 @@ It never imports the page: the two meet through `web/remote.js` (what the page a
 
 ## Adding something
 
+- **A block of Home or Today**: its name and place in `settings/my-pages.js`, its drawing in `pages/blocks.js`, its room in `pages/compose.js`. `tests/t72.py` tries many combinations: nothing may overflow, no task may disappear.
+- **A size of text**: `var(--t)` in `font-size`, which follows the size chosen in Settings. Everything else uses `var(--u)`.
 - **A screen**: a function in `pages/`, declared in `pages/index.js`, opened with `go|name|`.
 - **A button**: a function in the `actions/` file for that subject, then `renderPill('Text', 'name|argument')`.
 - **A popup**: a function in `ui/popups/`, declared in `ui/popup.js`, opened with `session.popup = { t: 'name' }`.

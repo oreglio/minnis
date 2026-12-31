@@ -20,7 +20,8 @@ You write with the pen, as on paper. Minnis does what paper cannot: a line writt
 - **Nothing gets lost.** Unfinished tasks carry over by themselves.
 - **Ultrafocus.** One task on screen, the next ones below. Jot down a passing thought without leaving.
 - **Projects, lists, habits, several notebooks.**
-- **Handwriting recognition on the tablet**, to search your notes. Your ink is not sent anywhere to be read.
+- **Pages you compose.** Choose what Home and Today show, and in which order. 17 fonts, text size to your eyes.
+- **Handwriting recognition on the tablet**, to search your notes or turn them into text with one tap. Your ink is not sent anywhere to be read.
 - **Works offline.** Daily backups in your Downloads folder.
 - **Optional sync** to your phone or browser, end-to-end encrypted, through a server you host yourself.
 - Interface in English, French, German, Spanish, Italian, Portuguese, Dutch and Czech.

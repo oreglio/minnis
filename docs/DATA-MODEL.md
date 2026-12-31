@@ -16,6 +16,15 @@ Field names are short because they are stored thousands of times. Changing them 
 
 In memory, the open notebook sits directly in `state`; the others are in `state.shelf[id]`. `notebookData(id)` hides the difference.
 
+## Settings of the pages and text (`meta`)
+
+| Field | Contents |
+|---|---|
+| `pg` | Blocks shown, in order: `{ home: [...], day: [...] }`. Missing: the usual pages. Unknown names are ignored |
+| `op` | Page of the first opening of the day: `day`, `week` or `last`. Empty: Home |
+| `fn`, `fw` | Fonts of the app and of tasks |
+| `zf`, `zw` | Size of the text of the app and of tasks, in points. Missing: 10. The web keeps its own on each device |
+
 ## Notebook
 
 | Field | Contents |
@@ -48,8 +57,11 @@ In memory, the open notebook sits directly in `state`; the others are in `state.
 | `src` | Ink that came from a notes page: zone and strokes |
 | `tx` | Recognized text `{s, t}`: `s` is the signature of the ink that was read. If the ink changes, the text no longer counts |
 | `tv` | 1: show the text instead of the ink |
+| `av` | 1: to be read, then shown as text |
 | `c` | Day of creation |
 | `mt` | Last change of date or list, to settle between the tablet and the phone |
+
+`tx`, `tv` and `av` work the same on meetings and on names.
 
 An overdue task is **not copied**: `due` keeps its original date, and `tasksOfDay` shows it today.
 

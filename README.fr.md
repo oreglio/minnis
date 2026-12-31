@@ -20,7 +20,8 @@ Tu écris au stylet, comme sur du papier. Minnis fait ce que le papier ne sait p
 - **Rien ne se perd.** Les tâches non faites se reportent toutes seules.
 - **Ultrafocus.** Une tâche à l'écran, les suivantes dessous. Une idée passe ? Tu la notes sans quitter la page.
 - **Projets, listes, habitudes, plusieurs carnets.**
-- **Lecture de l'écriture sur la tablette**, pour chercher dans tes notes. Tes tracés ne partent nulle part pour être lus.
+- **Des pages à ta façon.** Choisis ce que montrent Accueil et Aujourd'hui, et dans quel ordre. 17 polices, et la taille de texte qui te va.
+- **Lecture de l'écriture sur la tablette**, pour chercher dans tes notes ou les passer en texte d'un appui. Tes tracés ne partent nulle part pour être lus.
 - **Marche sans internet.** Une sauvegarde par jour dans Téléchargements.
 - **Synchro en option** vers ton téléphone ou ton navigateur, chiffrée de bout en bout, par un serveur que tu héberges. [Voir la vidéo](https://oreglio.github.io/minnis/#pair) (en anglais, sous-titrée)
 - Interface en français, anglais, allemand, espagnol, italien, portugais, néerlandais et tchèque.
