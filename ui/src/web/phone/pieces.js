@@ -2,6 +2,7 @@
 import { app } from '../app.js';
 import { addDays, parseDate } from '../../lib/dates.js';
 import { can } from '../permissions.js';
+import { canAnnotate } from '../requests.js';
 
 const ROW_SIZE = 21;
 export const rowInk = thing => app.renderInk(thing, ROW_SIZE);
@@ -76,6 +77,6 @@ export const notePage = (key, minHeight = 200) => {
     : '';
 };
 export const emptyNote = (kind, id) =>
-  can.note
+  can.note && canAnnotate(kind, id)
     ? `<button class="wn" data-a="rnote|${kind}|${id}">+ Écrire une note</button>`
     : emptyText('Aucune note ici.');

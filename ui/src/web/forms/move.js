@@ -52,9 +52,11 @@ export const openMoveForm = id => {
     when = app.whenOf(task),
     place = task.place || '',
     choices = dateChoices(task),
-    places = [...app.shownPlaces('P'), ...app.allPlaces('B')].filter(
+    offered = [...app.shownPlaces('P'), ...app.allPlaces('B')].filter(
       code => !state.names[code].arch || code == place,
     ),
+    // Where it is now is always among the choices, even hidden: otherwise the form would take it out of there
+    places = place && !offered.includes(place) ? [place, ...offered] : offered,
     isProject = place[0] == 'P';
   const { box, form, close } = openDialog(
     `<h2>Déplacer</h2><fieldset><legend>Quand</legend>${choices.some(([value]) => value == when) ? '' : chip(when, app.whenLabel(when), 1, 'sien')}${choices.map(([value, label]) => chip(value, label, value == when)).join('')}</fieldset>

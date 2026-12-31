@@ -29,6 +29,7 @@ import {
 import {
   doneToggle,
   dropHereButton,
+  isDayView,
   renderMeetingRow,
   renderPaged,
   renderSection,
@@ -86,10 +87,13 @@ const contents = (page, on) => {
 const list = (rows, lines, row, kind, due, width) => {
   const shown = rows.length < lines ? rows.length : lines > 2 ? lines - 1 : lines,
     free = lines - shown;
-  if (currentNotebook().arch) return renderPaged(rows, lines, row) || '<div class="empty">Rien ici.</div>';
+  // Tasks of the week are not on the page of the whole day
+  const whole = kind == 't' && due[0] != 'W' && isDayView();
+  if (currentNotebook().arch)
+    return renderPaged(rows, lines, row, '', whole) || '<div class="empty">Rien ici.</div>';
   return free > 0 || state.ln?.[lineKey(kind, due)]
     ? renderSection(rows, shown, row, kind, due, '', width, Math.max(1, free), 1)
-    : renderPaged(rows, shown, row);
+    : renderPaged(rows, shown, row, '', whole);
 };
 const hideToggle = (label, n) => `<button class="hdt" data-a="hdn">${label}</button>${doneToggle(n)}`;
 

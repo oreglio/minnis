@@ -178,14 +178,15 @@ export const nextOccurrence = ({ k, a }, after) => {
     Math.max(0, Math.floor(Math.round((parseDate(after) - parseDate(a)) / 864e5) / p) + 1) * p,
   );
 };
-// The next one of a repeated task is removed only if nobody touched it: rewritten, moved or annotated, it
-// stays
+// The next one of a repeated task is removed only if nobody touched it: rewritten, corrected, moved or
+// annotated, it stays
 const isUntouchedCopy = (x, i, n) =>
   !n.done &&
   !n.pri &&
   !n.w &&
   !n.h?.length &&
   !n.links?.length &&
+  (!n.tx || JSON.stringify(n.tx) == JSON.stringify(i.tx)) &&
   n.due == n.first &&
   !(x.zones['i' + n.id] || []).length &&
   ['k', 'e', 'src', 'place', 'rep'].every(f => JSON.stringify(n[f]) == JSON.stringify(i[f]));

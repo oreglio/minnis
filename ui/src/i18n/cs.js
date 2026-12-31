@@ -937,6 +937,7 @@ export const PATTERNS = [
         .replace('Encre rapide absente sur cet appareil', 'Rychlý inkoust na tomto zařízení není')
         .replace('Encre rapide désactivée', 'Rychlý inkoust vypnutý')
         .replace('Encre rapide indisponible', 'Rychlý inkoust nedostupný')
+        .replace('la tablette est pleine', 'tablet je plný')
         .replace('elle a arrêté Minnis au dernier essai', 'minule ukončil Minnis')
         .replace('ce système la réserve à ses applis', 'tento systém ho vyhrazuje svým aplikacím')
         .replace('Encre rapide active, avec une erreur', 'Rychlý inkoust zapnutý, s chybou')

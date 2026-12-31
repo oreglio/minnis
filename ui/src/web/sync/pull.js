@@ -52,13 +52,21 @@ export const pull = async () => {
         items.delete(id);
         records.delete(id);
       }
-    const before = vault.position;
+    // Unlinked while this was being opened: nothing may be shown or written any more
+    if (vault.keys != keys) return false;
+    const before = vault.position,
+      whole = reset || vault.copyBehind;
     Object.assign(vault, { items, records, position, network: 'ok' });
     await transaction('readwrite', (stored, state) => {
-      if (reset) stored.clear();
-      for (const [id, sealed] of received) sealed ? stored.put(sealed, id) : stored.delete(id);
+      if (whole) stored.clear();
+      for (const [id, sealed] of whole ? items : received)
+        sealed ? stored.put(sealed, id) : stored.delete(id);
       state.put(position, 's');
-    }).catch(() => {});
+    }).then(
+      () => (vault.copyBehind = false),
+      // Refused: the next copy is written whole. Its position alone would hide what is missing from this one
+      () => (vault.copyBehind = true),
+    );
     return received.size > 0 || reset || !before || before.w != position.w;
   } catch (error) {
     if (error instanceof VaultGone) throw error;
@@ -80,7 +88,14 @@ export const openLocalItems = async items => {
 };
 
 export const forgetVault = async () => {
-  Object.assign(vault, { keys: null, items: new Map(), records: new Map(), position: null, queue: [] });
+  Object.assign(vault, {
+    keys: null,
+    items: new Map(),
+    records: new Map(),
+    position: null,
+    copyBehind: false,
+    queue: [],
+  });
   local.set('lien', null);
   local.set('code', null);
   await transaction('readwrite', (items, state) => {

@@ -248,6 +248,7 @@ export const createDemoState = () => ({
 });
 // In the Android app, window.Folio gives the database and the fast ink. In a browser, this file is still the
 // demo.
+export const STROKES_PER_CHUNK = 100;
 export const NOTEBOOK_FIELDS = ['items', 'meets', 'zones', 'zt', 'names', 'ocr', 'ln', 'zp', 'ord', 'hab'];
 export const createEmptyState = () => ({
   today: currentDate(),

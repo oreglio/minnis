@@ -27,8 +27,12 @@ class InkGuard(
         if (prefs.getBoolean(TRYING, false)) closed = "elle a arrêté Minnis au dernier essai"
         else if (!serviceOpen()) closed = "ce système la réserve à ses applis"
         if (closed.isNotEmpty()) return false
-        // On disk before the call: after it, there may be no app left to write anything
-        prefs.edit().putBoolean(TRYING, true).commit()
+        // On disk before the call: after it, there may be no app left to write anything. Without this
+        // mark, a crash would come back at every start
+        if (!prefs.edit().putBoolean(TRYING, true).commit()) {
+            closed = "la tablette est pleine"
+            return false
+        }
         val ready = acquire()
         prefs.edit().putBoolean(TRYING, false).commit()
         return ready

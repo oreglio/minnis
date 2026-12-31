@@ -8,7 +8,7 @@ import org.junit.Test
 
 class InkGuardTest {
     /** What is on disk; apply() is refused, it could be lost with the app. */
-    private class Disk : SharedPreferences, SharedPreferences.Editor {
+    private open class Disk : SharedPreferences, SharedPreferences.Editor {
         val saved = mutableMapOf<String, Any?>()
         private val waiting = mutableMapOf<String, Any?>()
 
@@ -93,6 +93,14 @@ class InkGuardTest {
         next.retry()
         assertTrue(next.start { true })
         assertEquals("", next.closed)
+    }
+
+    @Test
+    fun withoutAWrittenMarkNothingIsTried() {
+        val full = object : Disk() { override fun commit() = false }
+        val guard = InkGuard(full, true, 36) { true }
+        assertFalse(guard.start { error("could stop the app at every start") })
+        assertTrue(guard.closed.isNotEmpty())
     }
 
     @Test

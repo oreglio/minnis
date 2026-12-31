@@ -929,6 +929,7 @@ export const PATTERNS = [
         .replace('Encre rapide absente sur cet appareil', 'Tinta rápida no disponible en este dispositivo')
         .replace('Encre rapide désactivée', 'Tinta rápida desactivada')
         .replace('Encre rapide indisponible', 'Tinta rápida no disponible')
+        .replace('la tablette est pleine', 'la tableta está llena')
         .replace('elle a arrêté Minnis au dernier essai', 'cerró Minnis la última vez')
         .replace('ce système la réserve à ses applis', 'este sistema la reserva para sus apps')
         .replace('Encre rapide active, avec une erreur', 'Tinta rápida activa, con un error')

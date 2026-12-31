@@ -11,7 +11,7 @@ try:
     act = lambda g, a: (g.evaluate(ACT, a), g.wait_for_timeout(250)); add = lambda g, x: (act(g, 'radd|t|' + T + '|'), g.fill('.add input[name=t]', x), g.keyboard.press('Enter'), g.wait_for_timeout(700))
     t.push(base, full=True, p=t.door())
     # file refusée par l'appareil : IndexedDB en panne pour la file seulement
-    CASSE = "const P0=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(v,k){if(window.PLEIN&&k==='q')throw new DOMException('plein','QuotaExceededError');return P0.apply(this,arguments)}"
+    CASSE = "const P0=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(v,k){if(window.PLEIN&&String(k).startsWith('q:'))throw new DOMException('plein','QuotaExceededError');return P0.apply(this,arguments)}"
     g = new(CASSE); ok('nom avec < & " : entier', 'A < B & "C"' in g.inner_text('body') or (act(g, 'go|proj|P01') or 'A < B & "C"' in g.inner_text('body')), g.inner_text('body')); act(g, 'go|day|' + T)
     g.evaluate('window.PLEIN=1'); g.context.set_offline(True); add(g, 'Pain')
     ok('ni gardée ni envoyée : pas affichée', 'Pain' not in g.inner_text('.b'), g.inner_text('.b')); ok('le texte reste dans la fenêtre', g.locator('.add input[name=t]').count() == 1 and g.input_value('.add input[name=t]') == 'Pain'); ok('et c’est dit', 'refuse de garder ce texte' in g.inner_text('.alerte')); g.screenshot(path='m10.png')

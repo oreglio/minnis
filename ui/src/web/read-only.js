@@ -3,7 +3,7 @@
 // Runs after each drawing and before translation: the labels it reads are still in French.
 import { app } from './app.js';
 import { can, isAllowed } from './permissions.js';
-import { findTask, isEditable } from './requests.js';
+import { canAnnotate, findTask, isEditable } from './requests.js';
 import { paintStatus } from './sync/status-line.js';
 
 const INFORMATIVE = new Set(['hck', 'chk', 'xchk', 'when', 'kind', 'rew', 'mtime']);
@@ -30,7 +30,7 @@ const offerNote = page => {
     kind = { item: 'i', meet: 'm' }[view],
     zone = kind && page.querySelector('.col svg.zone[data-z]'),
     title = zone?.previousElementSibling;
-  if (title?.tagName == 'H3' && can.note && !app.inkBottom(zone.dataset.z))
+  if (title?.tagName == 'H3' && can.note && canAnnotate(kind, id) && !app.inkBottom(zone.dataset.z))
     title.insertAdjacentHTML(
       'beforeend',
       `<button class="more" data-a="rnote|${kind}|${id}">+ Écrire une note</button>`,

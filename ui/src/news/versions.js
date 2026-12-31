@@ -2,6 +2,23 @@
 // (npm run changelog). The first one must be the version in app/build.gradle.kts.
 export const versions = [
   {
+    v: '0.46.1',
+    fr: [
+      'Un trait écrit juste après un « Pas enregistré » n’efface plus le précédent en cas d’arrêt brutal',
+      'Cette semaine, sur Aujourd’hui : « de plus » montre bien la suite de cette liste',
+      'Sur le web : changer la date garde le projet, même si Projets est masqué',
+      'Sur le web : deux onglets sans réseau gardent chacun leurs ajouts, et Dissocier les ferme tous',
+      'Une sauvegarde où il manque de l’encre est refusée, au lieu d’en perdre',
+    ],
+    en: [
+      'A stroke written right after “Not saved” no longer erases the one before if the app stops suddenly',
+      'This week, on Today: “more” now shows the rest of that list',
+      'On the web: changing the date keeps the project, even when Projects is hidden',
+      'On the web: two tabs without a network each keep what you add, and Unlink closes them all',
+      'A backup with missing ink is refused, instead of losing some',
+    ],
+  },
+  {
     v: '0.46',
     fr: [
       'Réglages, Mes pages : choisis ce que montrent Accueil et Aujourd’hui, dans quel ordre, et la page d’ouverture',

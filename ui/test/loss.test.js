@@ -160,15 +160,14 @@ test('un enregistrement refusé se signale tout de suite, et reprend (08)', () =
   disk.failing = true;
   store.save();
   assert.equal(seen.at(-1), 'stockage plein');
-  // a small draft that goes through does not silence the alert
-  disk.failing = false;
+  // a new draft silences the alert only by saving all the rest with it
   session.drafts = { 0: { to: 'q||', e: ink() } };
   store.saveDrafts();
   assert.equal(store.saveError, 'stockage plein');
-  session.drafts = {};
   disk.failing = false;
-  store.save();
+  store.saveDrafts();
   assert.equal(seen.at(-1), '');
+  assert.equal(stored('draft').length, 1);
   assert.deepEqual(
     [0, 1, 2].map(n => stored('c1/z/m1/' + n).length),
     [100, 100, 1],

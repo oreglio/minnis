@@ -5,23 +5,18 @@ import { warn, warnNotSaved } from '../forms/dialog.js';
 import { say } from '../language.js';
 import { toHex } from '../vault/code.js';
 import { sealRequest } from '../vault/crypto.js';
-import { database, transaction } from '../vault/database.js';
+import { database, dropRequests, storeRequest, storeSent } from '../vault/database.js';
 import { vault } from '../vault/vault.js';
 import { paintStatus } from './status-line.js';
 
 const LIFETIME = 30 * 864e5;
 export const isExpired = entry => entry.at < Date.now() - LIFETIME;
 
-// True only if the queue really is written on this device
-const storeQueue = async () => {
+// True only if it really is written on this device
+const isStored = async work => {
   try {
     if (!(await database)) return false;
-    await transaction('readwrite', (_items, state) =>
-      state.put(
-        vault.queue.map(({ id, v, sent, at }) => ({ id, v, sent, at })),
-        'q',
-      ),
-    );
+    await work();
     return true;
   } catch {
     return false;
@@ -43,7 +38,7 @@ export const postQueue = async () => {
       });
       if (!response.ok || vault.keys != keys) break;
       entry.sent = 1;
-      await storeQueue();
+      await isStored(() => storeSent(entry));
     }
   } catch {
   } finally {
@@ -60,7 +55,7 @@ export const sendRequest = async fields => {
   const entry = { id: request.id, v: sealed, at: Date.now(), request };
   vault.queue.push(entry);
   // Nothing shows as noted before it is stored here or, failing that, received by the server
-  if (!(await storeQueue())) {
+  if (!(await isStored(() => storeRequest(entry)))) {
     await postQueue();
     if (!entry.sent) {
       vault.queue = vault.queue.filter(x => x != entry);
@@ -78,12 +73,13 @@ export const sendRequest = async fields => {
 
 // Removes what the tablet has done. What waited too long will be refused: give the text back rather than drop it.
 export const settleQueue = doneIds => {
-  const before = vault.queue.length,
+  const before = vault.queue,
     left = vault.queue.filter(entry => !doneIds.includes(entry.id)),
     lost = left.filter(isExpired);
   vault.queue = left.filter(entry => !isExpired(entry));
-  if (vault.queue.length != before) {
-    storeQueue();
+  const gone = before.filter(entry => !vault.queue.includes(entry));
+  if (gone.length) {
+    isStored(() => dropRequests(gone.map(entry => entry.id)));
     paintStatus();
   }
   if (lost.length)

@@ -2,6 +2,14 @@
 
 Written by `npm run changelog` from `ui/src/news/versions.js`. Do not edit by hand.
 
+## 0.46.1
+
+- A stroke written right after “Not saved” no longer erases the one before if the app stops suddenly
+- This week, on Today: “more” now shows the rest of that list
+- On the web: changing the date keeps the project, even when Projects is hidden
+- On the web: two tabs without a network each keep what you add, and Unlink closes them all
+- A backup with missing ink is refused, instead of losing some
+
 ## 0.46
 
 - Settings, My pages: choose what Home and Today show, in which order, and the page Minnis opens on

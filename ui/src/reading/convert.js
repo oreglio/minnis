@@ -70,7 +70,8 @@ export const readNext = () => {
           : /^[xhnt]/.test(e.k) && readableLines(notebookData(e.b.id)).find(i => readingKey(i) == e.k)?.av
             ? 1
             : 0;
-    l.sort((a, b) => w(b) - w(a));
+    const rank = new Map(l.map(e => [e, w(e)]));
+    l.sort((a, b) => rank.get(b) - rank.get(a));
   }
   session.readingStatus = `Lecture de ton écriture, encore ${l.length}…`;
   native.read(

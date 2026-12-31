@@ -5,6 +5,8 @@ export const vault = {
   records: new Map(), // the same ones, opened
   // { e, cur, at, w }: server epoch, last change seen, time of the last upload, whether requests are accepted
   position: null,
+  copyBehind: false, // the copy on this device misses something shown here
+  code: null, // the code kept by this browser, or null if it keeps none
   queue: [], // requests waiting for the tablet: { id, v (sealed), sent, at, request }
   busy: false,
   network: 'wait', // wait, ok or off

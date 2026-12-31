@@ -63,7 +63,7 @@ One exception: the two switches of the Ultrafocus note bar (`ulto`) neither save
 |---|---|
 | `link.js` | The screen that asks for the code, then the first opening |
 | `vault/` | The code, the keys, encryption, the local copy |
-| `sync/` | Receiving changes, the queue of requests, live updates |
+| `sync/` | Receiving changes, the queue of requests, live updates. Several tabs may be open: unlinking in one stops the others |
 | `permissions.js` | What the web may do |
 | `read-only.js` | On a computer: the tablet's page, without the buttons that would do nothing |
 | `phone/` | The phone screens |

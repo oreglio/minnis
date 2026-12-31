@@ -7,7 +7,7 @@ import { postQueue } from './sync/queue.js';
 import { paintStatus } from './sync/status-line.js';
 import { formatCode, normalizeCode } from './vault/code.js';
 import { deriveKeys, openRequest } from './vault/crypto.js';
-import { readLocalCopy } from './vault/database.js';
+import { readLocalCopy, splitOldQueue } from './vault/database.js';
 import { vault } from './vault/vault.js';
 import { isPhone } from './phone/phone.js';
 import { app } from './app.js';
@@ -25,6 +25,7 @@ const redrawWhenSizeChanges = () => {
 };
 const openPlanner = () => {
   vault.started = true;
+  vault.code = local.get('code');
   document.documentElement.classList.add('app', 'ro');
   $('#lien').remove();
   $('main').hidden = false;
@@ -68,6 +69,7 @@ const linkWith = async code => {
 
 // Opens what this device already holds, without waiting for the network. False if it cannot be read
 const openLocalCopy = async () => {
+  await splitOldQueue().catch(() => {});
   const copy = await readLocalCopy().catch(() => null);
   if (!copy?.position || !copy.items.size) return false;
   const queue = [];
@@ -104,6 +106,7 @@ const checkCode = async code => {
 
 // A link alone never replaces the notebooks of a linked device: anyone can send one. The person decides
 const askBeforeSwitching = async (known, next) => {
+  await splitOldQueue().catch(() => {});
   const waiting = (await readLocalCopy().catch(() => null))?.queue?.length,
     box = document.createElement('div');
   box.className = 'choix';
@@ -162,6 +165,8 @@ export const linkDevice = async () => {
     return linkWith(fromLink);
   }
   if (!known) {
+    // Another tab may have written a last copy while this device was being unlinked
+    await forgetVault();
     if (fromLink) $('#code').value = formatCode(fromLink);
     return showLinkScreen();
   }
