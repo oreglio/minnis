@@ -39,6 +39,9 @@ Ouvre ensuite `app/src/main/assets/index.html` : c'est toute l'app, avec des exe
 
 ## L'installer sur une tablette
 
+> [!WARNING]
+> **Firmware Viwoods 3.16.16 (Android 16) : ne mets pas encore à jour si tu utilises Minnis.** Un utilisateur signale que Minnis s'y ferme au démarrage, car les apps n'ont plus accès à l'encre rapide. Un correctif est prévu : suis l'[issue 3](https://github.com/oreglio/minnis/issues/3) (en anglais). Déjà à jour ? Ne désinstalle pas Minnis : tes notes sont toujours sur la tablette.
+
 1. **[Télécharge l'APK](https://github.com/oreglio/minnis/releases/latest)**, depuis la tablette ou un ordinateur. Depuis un ordinateur, copie-le sur la tablette en USB.
 2. Ouvre-le depuis le gestionnaire de fichiers de la tablette, et autorise les apps de cette source.
 3. Si Play Protect bloque, coupe-le le temps d'installer, puis réactive-le.
@@ -61,6 +64,7 @@ L'APK est dans `app/build/outputs/apk/debug/`. Cette version debug sert à essay
 | Appareil | État |
 |---|---|
 | Viwoods AiPaper 10,65″, Android 13 | Utilisé tous les jours, avec l'encre rapide |
+| Viwoods AiPaper, firmware 3.16.16 (Android 16) | [Se ferme au démarrage](https://github.com/oreglio/minnis/issues/3), d'après un utilisateur |
 | Autres tablettes Android 10 ou plus (ARM 64 bits) | Devrait marcher avec l'encre ordinaire. Pas essayé : dis-nous |
 
 ## Fais-en ta version avec tes agents

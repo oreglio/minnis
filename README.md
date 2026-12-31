@@ -39,6 +39,9 @@ Then open `app/src/main/assets/index.html`: it is the whole app, with sample dat
 
 ## Install it on a tablet
 
+> [!WARNING]
+> **Viwoods firmware 3.16.16 (Android 16): do not update yet if you use Minnis.** A user reports that Minnis closes at startup on it, because apps can no longer reach the fast ink. A fix is planned: follow [issue 3](https://github.com/oreglio/minnis/issues/3). Already updated? Do not uninstall Minnis: your notes are still on the tablet.
+
 1. **[Download the APK](https://github.com/oreglio/minnis/releases/latest)**, from the tablet or from a computer. From a computer, copy it to the tablet over USB.
 2. Open it from the tablet's file manager, and allow apps from this source.
 3. If Play Protect blocks it, turn it off for the install, then back on.
@@ -61,6 +64,7 @@ The APK is in `app/build/outputs/apk/debug/`. This debug build is for trying thi
 | Device | Status |
 |---|---|
 | Viwoods AiPaper 10.65″, Android 13 | Used every day, with fast ink |
+| Viwoods AiPaper, firmware 3.16.16 (Android 16) | Reported to [close at startup](https://github.com/oreglio/minnis/issues/3) |
 | Other Android 10+ tablets (64-bit ARM) | Should run with standard ink. Not tested: reports welcome |
 
 ## Sync with your phone
