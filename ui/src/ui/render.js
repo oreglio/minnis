@@ -85,7 +85,7 @@ export const paintPage = () => {
     for (const i of session.pickedTasks) session.movePicks.add(['i', state.book, i].join('|'));
     session.pickedTasks.clear();
   }
-  root.innerHTML = `<div class="pg ${state.side}${isInUltrafocus() ? (n == 'ult' ? ' ulx ull' : ' ulx') : ''}" style="--rh:${state.rh};--pw:${state.pw}"><div class="col${state.tool == 'lasso' ? ' lso' : ''}">${pages[n](a)}</div><nav class="rail" aria-label="Navigation"><div class="nb">${renderTools()}</div><b>SEMAINES</b><div class="rl w" id="rw">${ws.map(m => renderPill(weekLabel(m), goTo('week', m), m == act)).join('')}</div><b><button class="rt ${n == 'hub' && a[0] == 'B' ? 'on' : ''}" data-a="hub|B">BACKLOG</button></b><div class="rl" id="rb">${activePlaces(
+  root.innerHTML = `<div class="pg ${state.side}${isInUltrafocus() ? (n == 'ult' ? ' ulx ull' : ' ulx') : ''}" style="--rh:${state.rh};--pw:${state.pw}"><div class="col${state.tool == 'lasso' ? ' lso' : ''}">${pages[n](a)}</div><nav class="rail" aria-label="Navigation"><div class="nb">${renderTools()}</div><b><button class="rt ${n == 'wks' ? 'on' : ''}" data-a="${goTo('wks', '')}">SEMAINES</button></b><div class="rl w" id="rw">${ws.map(m => renderPill(weekLabel(m), goTo('week', m), m == act)).join('')}</div><b><button class="rt ${n == 'hub' && a[0] == 'B' ? 'on' : ''}" data-a="hub|B">BACKLOG</button></b><div class="rl" id="rb">${activePlaces(
     'B',
   )
     .map(k => renderPill(k, goTo('bl', k), a == k))

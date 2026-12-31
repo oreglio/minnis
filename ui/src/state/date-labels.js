@@ -6,6 +6,8 @@ import { state } from './store.js';
 // Weeks start on Monday and are stored by it: the number is only shown. state.wn 'jan1': the week holding
 // January 1 is number 1, as in many US calendars. Otherwise ISO: a week belongs to the year of its Thursday.
 const lastDayToCount = () => (state.wn == 'jan1' ? 6 : 3);
+// The month a week belongs to, by the same day as its number: a week is in one month only
+export const weekMonth = s => addDays(mondayOf(s), lastDayToCount()).slice(0, 7);
 export const weekYear = s => parseDate(addDays(mondayOf(s), lastDayToCount())).getFullYear();
 export const weekLabel = s => {
   const d = parseDate(addDays(mondayOf(s), lastDayToCount())),

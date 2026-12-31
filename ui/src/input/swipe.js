@@ -1,5 +1,6 @@
 import { actions } from '../actions/registry.js';
 import { habitMonths } from '../habits/habits.js';
+import { weeksShown } from '../notebooks/weeks.js';
 import { pageCount } from '../ink/zones.js';
 import { flushDrafts } from './drafts.js';
 import { addDays, mondayOf } from '../lib/dates.js';
@@ -15,7 +16,10 @@ export const turnPage = k => {
   session.message = '';
   if (n == 'day' || n == 'list') actions.go('day', addDays(a, k));
   else if (n == 'week' || n == 'rev') actions.go(n, addDays(a, 7 * k));
-  else if (n == 'hab')
+  else if (n == 'wks') {
+    const to = weeksShown(a)[k > 0 ? 'after' : 'before'];
+    if (to) actions.go(n, to);
+  } else if (n == 'hab')
     actions.go(
       n,
       a[0] == 'm'

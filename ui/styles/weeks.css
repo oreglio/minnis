@@ -1,0 +1,102 @@
+/* The Weeks page: a list with what is in each week, or a year at a glance */
+.tabs .gap {
+  width: calc(6 * var(--u));
+}
+.wl h4 {
+  font-size: calc(10.5 * var(--u));
+  font-weight: 600;
+  margin: calc(8 * var(--u)) 0 calc(1 * var(--u));
+}
+:is(.wl h4, .wy b) i {
+  font-style: normal;
+  font-weight: 400;
+  color: #5e5e5e;
+}
+.wk {
+  display: grid;
+  grid-template-columns: calc(31 * var(--u)) calc(66 * var(--u)) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: calc(7 * var(--u));
+  width: 100%;
+  height: calc(27.5 * var(--u));
+  padding: 0 calc(6 * var(--u)) 0 calc(2 * var(--u));
+  border-bottom: 1px solid #b5b5b5;
+  text-align: left;
+  font-size: calc(8.5 * var(--u));
+}
+.wk .p {
+  padding: 0;
+}
+.wk .wt {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.wk .wt svg {
+  flex: none;
+}
+.wk small {
+  font-size: calc(7.5 * var(--u));
+  color: #444;
+}
+.wy {
+  display: grid;
+  grid-template-columns: calc(56 * var(--u)) minmax(0, 1fr);
+  gap: calc(4.5 * var(--u)) 0;
+  align-items: center;
+  margin-top: calc(11 * var(--u));
+}
+.wy b {
+  font-size: calc(9 * var(--u));
+  font-weight: 600;
+  line-height: 1.3;
+}
+.wy b i {
+  display: block;
+  font-size: calc(7 * var(--u));
+}
+.wy > div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(4 * var(--u));
+}
+.wb {
+  flex-direction: column;
+  height: calc(29 * var(--u));
+  padding: 0;
+  font-size: calc(9 * var(--u));
+}
+.wb small {
+  font-size: calc(6.3 * var(--u));
+  font-weight: 400;
+  color: #444;
+}
+:is(.wk, .wk .p, .wb).past,
+.wk.past .p,
+:is(.wk, .wb).past small {
+  color: #6e6e6e;
+}
+.wb.past,
+.wk.past .p {
+  border-color: #d0d0d0;
+}
+.wk.past svg {
+  opacity: 0.6;
+}
+:is(.wk, .wb).now {
+  background: #1f1f1f;
+  border-color: #1f1f1f;
+  color: #fff;
+}
+.wk.now {
+  border-radius: calc(4 * var(--u));
+}
+.wk.now .p {
+  color: #1f1f1f;
+}
+:is(.wk, .wb).now small {
+  color: #fff;
+}
+.wk.now svg {
+  filter: invert(1);
+}

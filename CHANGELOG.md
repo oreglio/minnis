@@ -2,6 +2,11 @@
 
 Written by `npm run changelog` from `ui/src/news/versions.js`. Do not edit by hand.
 
+## 0.42
+
+- Tap WEEKS to see every week: a list with what is in each one, or the whole year
+- A notebook with a start and an end shows only its own weeks
+
 ## 0.41
 
 - Settings: ISO week numbers, or January 1 in week 1

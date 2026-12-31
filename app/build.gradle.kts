@@ -23,8 +23,8 @@ android {
         minSdk = 29
         // Must stay 30: beyond, Viwoods closes access to the fast ink
         targetSdk = 30
-        versionCode = (findProperty("vc") as String?)?.toInt() ?: 63
-        versionName = "0.41"
+        versionCode = (findProperty("vc") as String?)?.toInt() ?: 64
+        versionName = "0.42"
         buildConfigField("String", "SYNC_URL", syncValue("url"))
         buildConfigField("String", "SYNC_CODE", syncValue("code"))
         ndk { abiFilters += "arm64-v8a" }

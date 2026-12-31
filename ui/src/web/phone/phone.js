@@ -36,6 +36,8 @@ const phoneView = () => {
     case 'books':
       notebooksOpen = true;
       return today;
+    case 'wks':
+      return ['week', mondayOf(state.today)];
     case 'home':
     case 'inbox':
     case 'tri':

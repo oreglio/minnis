@@ -3,22 +3,25 @@ import { hasOwn } from '../lib/text.js';
 export let dayNames;
 export let longDayNames;
 export let monthNames;
+export let shortMonthNames;
 export let language = '';
 export const setLanguage = l => {
   if (l == language) return;
   language = l;
   document.documentElement.lang = l;
-  [dayNames, longDayNames, monthNames] = (
+  [dayNames, longDayNames, monthNames, shortMonthNames] = (
     l == 'en'
       ? [
           'Sun Mon Tue Wed Thu Fri Sat',
           'Sunday Monday Tuesday Wednesday Thursday Friday Saturday',
           'January February March April May June July August September October November December',
+          'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',
         ]
       : [
           'dim. lun. mar. mer. jeu. ven. sam.',
           'Dimanche Lundi Mardi Mercredi Jeudi Vendredi Samedi',
           'janvier février mars avril mai juin juillet août septembre octobre novembre décembre',
+          'janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.',
         ]
   ).map(x => x.split(' '));
 };

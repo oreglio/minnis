@@ -11,6 +11,7 @@ import { settingsPages } from './settings.js';
 import { tasksPages } from './tasks.js';
 import { triagePages } from './triage.js';
 import { weekPages } from './week.js';
+import { weeksPages } from './weeks.js';
 
 export const pages = {
   ...homePages,
@@ -24,6 +25,7 @@ export const pages = {
   ...notesPages,
   ...tasksPages,
   ...weekPages,
+  ...weeksPages,
   ...placesPages,
   ...settingsPages,
 };

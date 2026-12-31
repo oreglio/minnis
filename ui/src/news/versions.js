@@ -2,6 +2,17 @@
 // (npm run changelog). The first one must be the version in app/build.gradle.kts.
 export const versions = [
   {
+    v: '0.42',
+    fr: [
+      'Toucher SEMAINES ouvre toutes les semaines : en liste avec ce qu’il y a dedans, ou l’année entière',
+      'Un carnet avec un début et une fin ne montre que ses semaines',
+    ],
+    en: [
+      'Tap WEEKS to see every week: a list with what is in each one, or the whole year',
+      'A notebook with a start and an end shows only its own weeks',
+    ],
+  },
+  {
     v: '0.41',
     fr: ['Réglages : numéros de semaine ISO, ou 1er janvier en semaine 1'],
     en: ['Settings: ISO week numbers, or January 1 in week 1'],
