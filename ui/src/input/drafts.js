@@ -21,10 +21,14 @@ export const flushDrafts = () => {
   if (!ks.length) return false;
   saveUndoPoint();
   for (const k of ks) {
-    const { to, l } = session.drafts[k],
-      e = orderStrokes(session.drafts[k].e, session.drafts[k].k),
-      b = boundsOf(e);
-    if (b[2] < 10 && b[3] < 10) continue;
+    const { to, l, pen } = session.drafts[k],
+      e = orderStrokes(session.drafts[k].e, session.drafts[k].k);
+    // A tap with a finger or mouse is not a new line. A pressure-confirmed pen dot is ink.
+    if (!e.length) continue;
+    if (!pen) {
+      const b = boundsOf(e);
+      if (b[2] < 10 && b[3] < 10) continue;
+    }
     if (l && extraLines(l) > 0) state.ln[l]--;
     const [t, due, place] = to.split('|'),
       id = ++state.n;

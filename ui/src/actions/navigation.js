@@ -11,6 +11,12 @@ import { appliedOperations, applyOperation } from '../sync/operations.js';
 import { lateTasks } from '../tasks/queries.js';
 
 export const navigationActions = {
+  calrail() {
+    session.calendarWide = !session.calendarWide;
+  },
+  calzoom(step) {
+    session.calendarZoom = Math.max(100, Math.min(200, step ? session.calendarZoom + Number(step) : 100));
+  },
   go(n, a) {
     if (n == 'list') n = 'day';
     flushDrafts();

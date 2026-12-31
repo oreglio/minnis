@@ -4,6 +4,7 @@ import { longDayNames, monthNames } from '../i18n/language.js';
 import { renderInk } from '../ink/strokes.js';
 import { extraLines, lineCount, lineKey, renderEmptyLine } from '../ink/zones.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
+import { meetingsOfDay } from '../meetings/meetings.js';
 import { activePlaces } from '../notebooks/places.js';
 import { PAGE_WIDTH, remote } from '../platform/env.js';
 import { shortDay, weekLabel } from '../state/date-labels.js';
@@ -143,7 +144,7 @@ export const dayPages = {
       nd = [...now, ...L0].filter(i => i.done).length,
       pr = now.filter(i => i.pri && isVisible(i)).slice(0, 3),
       rest = now.filter(i => !pr.includes(i) && isVisible(i)),
-      ms = state.meets.filter(m => m.d == d).sort((a, b) => (a.h || 'z').localeCompare(b.h || 'z')),
+      ms = meetingsOfDay(d),
       k = notesOfDay(d),
       wn = tasksOfWeek(mondayOf(d)).filter(i => !i.done).length;
     // Tasks on the left, full height (and the day's decisions, if any); on the right, Meetings and Notes
@@ -260,7 +261,7 @@ export const dayPages = {
       up = d < state.today ? '' : dropHereButton(1),
       hl = habitsOfDay(d),
       k = notesOfDay(d),
-      ms = state.meets.filter(m => m.d == d).sort((a, b) => (a.h || 'z').localeCompare(b.h || 'z')),
+      ms = meetingsOfDay(d),
       t = al.filter(i => !pr.includes(i)),
       hn = Math.min(hl.length, 5),
       n =

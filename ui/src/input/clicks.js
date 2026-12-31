@@ -8,6 +8,8 @@ import { render } from '../ui/refresh.js';
 
 export function listenForClicks() {
   document.addEventListener('click', e => {
+    // A second pointer must not replace the writing surface while the pen still owns it.
+    if (session.stroke || session.clearing) return;
     if (session.holdFired) {
       session.holdFired = false;
       return;
@@ -85,6 +87,7 @@ export function listenForClicks() {
     session.message = '';
     if (f != 'go' && f != 'undo' && f != 'next') flushDrafts();
     actions[f](...r);
+    if (session.clearing) return root.replaceChildren();
     render();
   });
   root.addEventListener('keydown', e => {
@@ -94,6 +97,12 @@ export function listenForClicks() {
     }
   });
   root.addEventListener('input', e => {
+    if (e.target.id == 'calendarTitle' && session.popup?.t == 'calendarTitle') {
+      session.popup.pending = false;
+      session.popup.v = e.target.value;
+      root.querySelector('[data-a="calendarSend"]').disabled = !e.target.value.trim();
+      root.querySelector('#titleReading')?.remove();
+    }
     if (e.target.id == 'tx' && session.popup) session.popup.v = e.target.value;
     if (e.target.id == 'q') {
       session.query = e.target.value;

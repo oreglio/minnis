@@ -1,5 +1,8 @@
 // What only lasts for a session: nothing here is saved.
 export const session = {
+  clearing: false,
+  calendarWide: false,
+  calendarZoom: 100,
   habitPage: 0,
   habitSelection: null,
   notesFilter: {

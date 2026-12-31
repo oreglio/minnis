@@ -35,6 +35,33 @@ export const KIND_HELP = {
   d: 'Rien à faire, à retrouver. Va dans Décisions, au jour, à la semaine et au projet, et dans le bilan.',
   n: 'Une info à garder. Va dans Notes, au jour et au projet.',
 };
+export const renderMonthPanel = root => {
+  const rail = root.querySelector('.rail'),
+    wide = session.calendarWide,
+    zoom = session.calendarZoom,
+    toggle = `<button class="p month-toggle" data-a="calrail" aria-controls="month-panel" aria-expanded="${!wide}" aria-label="${wide ? 'Afficher le panneau' : 'Masquer le panneau'}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="2" y="3" width="20" height="18" rx="2"/>
+        <path d="M16 4v16M${wide ? '11 8l-4 4 4 4' : '7 8l4 4-4 4'}"/>
+      </svg></button>`;
+  rail.id = 'month-panel';
+  if (wide) {
+    root.querySelector('.col').insertAdjacentHTML('beforeend', toggle);
+    return;
+  }
+  rail.insertAdjacentHTML('afterbegin', toggle);
+  rail.insertAdjacentHTML(
+    'beforeend',
+    `<section class="month-zoom" aria-label="Zoom">
+      <b>Zoom</b>
+      <button class="p" data-a="calzoom|10" aria-label="Agrandir les cases" ${zoom == 200 ? 'disabled' : ''}>+</button>
+      <output>${zoom}%</output>
+      <button class="p" data-a="calzoom|-10" aria-label="Réduire les cases" ${zoom == 100 ? 'disabled' : ''}>−</button>
+      <button class="p" data-a="calzoom" aria-pressed="${zoom == 100}">Ajuster à la page</button>
+    </section>`,
+  );
+};
+
 export const renderTools = () => {
   const pen = '<path d="M4 15l1-4L13 3l3 3-8 8z" stroke-width="1.4"/>',
     l = state.tool == 'lasso';

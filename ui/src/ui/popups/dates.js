@@ -1,3 +1,4 @@
+import { renderInk } from '../../ink/strokes.js';
 import { escapeHtml } from '../../lib/text.js';
 import { notebookName } from '../../notebooks/names.js';
 import { activeNotebooks } from '../../notebooks/places.js';
@@ -41,11 +42,24 @@ export const dayPopup = () => {
   }${renderMonthPicker(session.popup.m, 'dset', v, free || (session.popup.w == 'mv' && !session.movePicks.size) ? '' : n)}<div class="go">${renderPill('Fermer', 'popx')}</div>`;
 };
 
+export const calendarTitlePopup = () => {
+  const { id, v, pending } = session.popup;
+  return `<h3>Titre de l’événement</h3>
+    <div class="orig"><span>${renderInk(
+      state.meets.find(m => m.id == id),
+      18,
+    )}</span></div>
+    <label class="fld"><input id="calendarTitle" type="text" maxlength="300" value="${escapeHtml(v)}" autocomplete="off" aria-label="Titre de l’événement" placeholder="Saisis ou corrige le titre" required></label>
+    ${pending ? '<p id="titleReading" role="status">Lecture du titre… Tu peux aussi le saisir.</p>' : ''}
+    <p>Vérifie le titre, puis choisis ton agenda et enregistre dans Android.</p>
+    <div class="go">${renderPill('Annuler', 'popx')}<button class="p on" data-a="calendarSend" ${v.trim() ? '' : 'disabled'}>Ouvrir l’éditeur d’agenda</button></div>`;
+};
+
 export const timePopup = () => {
   const m = state.meets.find(m => m.id == session.popup.id),
     [a, b] = (m.h || '').split(':'),
     G = n => `<div class="dg" style="grid-template-columns:repeat(${n},1fr)">`;
-  return `<h3>À quelle heure ? <span>${m.h || ''}</span></h3>${G(8)}${Array.from(
+  return `<h3>À quelle heure ? <span>${m.h || ''}</span></h3>${G(2)}${renderPill('Toute la journée', 'hset|day', !!m.allDay)}${renderPill('Sans heure', 'hset|x', !m.allDay && !m.h)}</div>${G(8)}${Array.from(
     {
       length: 16,
     },
@@ -54,21 +68,52 @@ export const timePopup = () => {
     .map(x => renderPill(+x + ' h', 'hset|h|' + x, x == a))
     .join(
       '',
-    )}</div>${G(6)}${renderPill('−5', 'hset|s|-5')}${['00', '15', '30', '45'].map(x => renderPill(':' + x, 'hset|m|' + x, x == b)).join('')}${renderPill('+5', 'hset|s|5')}</div><div class="go">${m.h ? renderPill('Sans heure', 'hset|x') : ''}${renderPill('Fermer', 'popx', !!m.h)}</div>`;
+    )}</div>${G(6)}${renderPill('−5', 'hset|s|-5')}${['00', '15', '30', '45'].map(x => renderPill(':' + x, 'hset|m|' + x, x == b)).join('')}${renderPill('+5', 'hset|s|5')}</div><div class="go">${renderPill('Fermer', 'popx', !!m.h)}</div>`;
+};
+
+// CalendarContract.Calendars.CAL_ACCESS_* describes the account, not our app permission.
+const calendarAccess = level => {
+  if (level == 500) return 'Android : contributeur · ajout possible';
+  if (level == 600) return 'Android : éditeur · ajout et modification possibles';
+  if (level == 700 || level == 800) return 'Android : propriétaire ou administrateur · ajout possible';
+  if (level === 0) return 'Android : aucun accès · pas d’ajout';
+  if ([100, 200].includes(level)) return 'Android : lecture seule · pas d’ajout';
+  if ([300, 400].includes(level)) return 'Android : accès limité · pas d’ajout';
+  return 'Android : droits inconnus';
 };
 
 export const calendarsPopup = () => {
-  return `<h3>Mes agendas <span>les 30 prochains jours</span></h3>${
-    session.popup.l
-      .map(
-        a =>
-          `<div class="lab"><b>${escapeHtml(a.name)}</b>${a.account && a.account != a.name ? ' / ' + escapeHtml(a.account) : ''}</div><div class="ps">${renderPill('Non affiché', `agset|${a.id}|`, !state.ag?.[a.id])}${activeNotebooks()
-            .map(b => renderPill(notebookName(b, 11), `agset|${a.id}|${b.id}`, state.ag?.[a.id] == b.id))
-            .join('')}</div>`,
-      )
-      .join('') ||
-    '<div class="empty">Aucun agenda sur la tablette. Ajoute ton compte dans les réglages Android, ouvre Google Agenda une fois, puis reviens ici.</div>'
-  }<div class="go">${renderPill('Fermer', 'popx', 1)}</div>`;
+  const { l, status } = session.popup,
+    message = {
+      denied:
+        'Accès à l’agenda refusé. Tu peux l’autoriser dans les réglages Android, à Applications puis Minnis.',
+      unavailable: 'Service d’agenda Android indisponible. Les réunions sont conservées.',
+      empty: 'Android ne partage aucun agenda avec Minnis.',
+      missing: 'Un agenda lié est absent. Réessaie ou choisis « Non affiché » pour le délier.',
+      choose: 'Choisis un carnet pour chaque agenda à afficher.',
+      ok: 'Lecture réussie. Réunions mises à jour.',
+      none: 'Lecture réussie. Aucun événement sur cette période.',
+    }[status];
+  return `<h3>Mes agendas <span>les 30 prochains jours</span></h3>
+    <p>${l.length ? 'Minnis demande un accès en écriture uniquement pour une suppression confirmée. La synchronisation vers Outlook dépend de l’agenda.' : 'Lecture seule. Les agendas privés de Daily ne sont pas accessibles.'}</p>
+    <div class="lab"><b>Carnet ouvert</b> · <span class="raw">${notebookName(currentNotebook())}</span></div>
+    <p role="status">${message}</p>
+    ${state.agAt ? `<div class="lab"><b>Dernière lecture réussie</b> <time>${new Date(state.agAt).toLocaleString()}</time></div>` : ''}
+    <div class="go">${renderPill(status == 'denied' ? 'Réessayer' : 'Synchroniser maintenant', 'ag')}${renderPill('Fermer', 'popx', 1)}</div>
+    ${l
+      .map(a => {
+        const name = a.missing ? 'Agenda indisponible' : escapeHtml(a.name),
+          account = a.account && a.account != a.name ? ' / ' + escapeHtml(a.account) : '',
+          books = a.missing ? [] : activeNotebooks();
+        const count =
+          a.count == null
+            ? ''
+            : `<b class="read-count">${a.count} événement${a.count == 1 ? '' : 's'} lu${a.count == 1 ? '' : 's'}</b>`;
+        return `<div class="lab" style="overflow-wrap:anywhere"><span class="${a.missing ? '' : 'raw'}"><b>${name}</b>${account}</span> ${count}</div><div class="calendar-access">${calendarAccess(a.access)}</div><div class="ps">${renderPill('Non affiché', `agset|${a.id}|`, !state.ag?.[a.id])}${books
+          .map(b => renderPill(notebookName(b, 11), `agset|${a.id}|${b.id}`, state.ag?.[a.id] == b.id))
+          .join('')}</div>`;
+      })
+      .join('')}`;
 };
 
 export const notebookDatePopup = () => {

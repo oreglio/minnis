@@ -1,4 +1,3 @@
-import { strokePath } from '../ink/strokes.js';
 import { flushDrafts } from './drafts.js';
 import { native, remote, root } from '../platform/env.js';
 import { session } from '../state/session.js';
@@ -39,11 +38,7 @@ export function listenForLongPress() {
       };
       holdTimers = [
         setTimeout(() => {
-          if (session.stroke?.q) {
-            session.stroke.q = false;
-            session.stroke.n?.setAttribute('d', strokePath(session.stroke.p));
-            native.cancel();
-          }
+          if (session.stroke?.pen) native?.cancel();
           t.classList.add('h');
           root
             .querySelector('.pg')

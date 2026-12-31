@@ -50,4 +50,20 @@ export const settingsActions = {
   nrest() {
     native.restore();
   },
+  clearData() {
+    if (native && state.view[0] == 'cfg') session.popup = { t: 'clearData' };
+  },
+  clearDataOk() {
+    if (!native || state.view[0] != 'cfg' || session.popup?.t != 'clearData') return;
+    session.popup = null;
+    if (!native.clearLocalData()) {
+      session.dataNotice = 'Android a refusé l’effacement des données.';
+      return;
+    }
+    // The process may live briefly after Android accepts the request.
+    clearTimeout(session.flushTimer);
+    session.drafts = {};
+    session.history = [];
+    session.clearing = true;
+  },
 };

@@ -1,4 +1,5 @@
 import { actions } from '../actions/registry.js';
+import { signatureOf } from '../ink/strokes.js';
 import { flushDrafts } from '../input/drafts.js';
 import { endStroke } from '../input/pen.js';
 import { syncCalendar } from '../meetings/meetings.js';
@@ -18,7 +19,7 @@ export const reportZones = () => {
   const k = devicePixelRatio,
     R = r => [r.left * k, r.top * k, r.right * k, r.bottom * k],
     cut = (a, b) => [Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.min(a[2], b[2]), Math.min(a[3], b[3])];
-  const c = R(root.querySelector('.col').getBoundingClientRect()),
+  const c = R((root.querySelector('.month-scroll') || root.querySelector('.col')).getBoundingClientRect()),
     l = [],
     meet = state.view[0] == 'meet' || state.view[0] == 'note';
   if (!(session.lassoDraft && !session.popup))
@@ -36,7 +37,7 @@ export const reportZones = () => {
       const m = z.getScreenCTM();
       l.push({
         r: a,
-        c: d.z || d.name ? a : session.popup ? R(root.getBoundingClientRect()) : c,
+        c: d.z || d.name || d.month ? a : session.popup ? R(root.getBoundingClientRect()) : c,
         w: state.pw * (state.bold ? 2.2 : 1) * m.a * k,
         h: [...z.querySelectorAll('[data-a]'), ...(z.closest('.qk')?.querySelectorAll('button') || [])].map(
           e => R(e.getBoundingClientRect()),
@@ -73,7 +74,15 @@ export function connectAndroid() {
     setInterval(day, 30000);
     const sync = () => {
       if (session.popup || session.lassoDraft) return;
-      if (syncCalendar()) state.view[0] == 'meet' || state.view[0] == 'note' ? save() : render();
+      const last = state.agAt;
+      if (syncCalendar()) {
+        // Returning from the calendar app can remove the occurrence we were looking at.
+        if (state.view[0] == 'meet' && !state.meets.some(m => m.id == state.view[1])) {
+          actions.back();
+          render();
+        } else if (state.view[0] == 'meet' || state.view[0] == 'note') save();
+        else render();
+      } else if (last != state.agAt) save();
     };
     setTimeout(sync, 1200);
     setInterval(() => document.hidden || sync(), 300000);
@@ -121,7 +130,29 @@ export function connectAndroid() {
         sync();
       },
       agenda() {
-        actions.ag();
+        actions.ag('result');
+        render();
+      },
+      calendarTitle(request, result) {
+        const p = session.popup;
+        if (p?.t != 'calendarTitle' || !p.pending || p.request != request || p.b != state.book) return;
+        const m = state.meets.find(x => x.id == p.id),
+          r = Array.isArray(result) && result[0];
+        p.pending = false;
+        root.querySelector('#titleReading')?.remove();
+        if (m && signatureOf(m.e) == p.sig && r && r.b == p.b && r.k == 't' + p.id && r.sig == p.sig) {
+          // Keep the keyboard open if the user has already focused the field.
+          const input = root.querySelector('#calendarTitle');
+          input.value = r.t.trim().slice(0, 300);
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      },
+      calendarEditorUnavailable() {
+        session.popup = { t: 'calendarEditorError' };
+        render();
+      },
+      calendarPermission(link, granted) {
+        actions.removalPermission(link, granted);
         render();
       },
       sleep() {

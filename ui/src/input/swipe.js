@@ -53,9 +53,10 @@ export function listenForSwipes() {
         !session.lassoDraft &&
         !session.movePicks.size &&
         !session.stroke &&
+        !e.target.closest('.month-track') &&
         Date.now() - session.lastPenAt > 1500 &&
         e.target.closest('.col') &&
-        (session.penSeen || !e.target.closest('svg.zone'))
+        (session.penSeen || !e.target.closest('svg.zone:not([data-month])'))
           ? {
               x: t.clientX,
               y: t.clientY,

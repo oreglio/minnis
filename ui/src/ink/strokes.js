@@ -49,18 +49,16 @@ export const boundsOf = es => {
     }
   return [a - 2, b - 2, c - a + 4, d - b + 4];
 };
-export const strokePath = p =>
-  'M' +
-  p[0] +
-  ' ' +
-  p[1] +
-  (p.length > 2
-    ? 'L' +
-      p
-        .slice(2)
-        .map(v => v.toFixed(1))
-        .join(' ')
-    : 'l.1 0');
+export const strokePath = (p, preview) => {
+  // Append only new samples during a drag. Finished paths never depend on preview state.
+  let d = preview?.path || 'M' + p[0] + ' ' + p[1];
+  for (let i = preview?.drawn || 2; i < p.length; i++) d += (i == 2 ? 'L' : ' ') + p[i].toFixed(1);
+  if (preview) {
+    preview.path = d;
+    preview.drawn = p.length;
+  }
+  return p.length > 2 ? d : d + 'l.1 0';
+};
 export const renderStroke = e =>
   e.t
     ? `<text class="hw" data-e="${e.i || ''}" x="${e.x}" y="${e.y}" font-size="${e.s * inkScale}">${escapeHtml(applyCase(e.t))}</text>`

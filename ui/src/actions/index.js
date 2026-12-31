@@ -1,4 +1,5 @@
 import { focusActions } from './focus.js';
+import { deletionActions } from './meeting-deletion.js';
 import { habitsActions } from './habits.js';
 import { inboxActions } from './inbox.js';
 import { meetingsActions } from './meetings.js';
@@ -25,6 +26,7 @@ export const registerActions = () =>
     readingActions,
     inboxActions,
     meetingsActions,
+    deletionActions,
     habitsActions,
     notebooksActions,
     placesActions,
