@@ -1,3 +1,4 @@
+import { isTranslated } from '../language.js';
 import { app } from '../app.js';
 import { addDays, mondayOf } from '../../lib/dates.js';
 import { escapeHtml } from '../../lib/text.js';
@@ -37,7 +38,7 @@ const chooseOtherDay = (box, form) => {
     box.querySelector('.libre')?.remove();
     form.querySelector('legend').insertAdjacentHTML('afterend', chip(day, app.whenLabel(day), 0, 'libre'));
     choice = box.querySelector('.libre input');
-    if (app.state.lang == 'en') app.translateTree(box);
+    if (isTranslated()) app.translateTree(box);
   }
   choice.checked = true;
 };
@@ -51,7 +52,7 @@ export const openMoveForm = id => {
     when = app.whenOf(task),
     place = task.place || '',
     choices = dateChoices(task),
-    places = [...app.allPlaces('P'), ...app.allPlaces('B')].filter(
+    places = [...app.shownPlaces('P'), ...app.allPlaces('B')].filter(
       code => !state.names[code].arch || code == place,
     ),
     isProject = place[0] == 'P';

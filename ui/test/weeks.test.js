@@ -3,7 +3,10 @@ import { test } from 'node:test';
 import { LIST_LENGTH, weekList, weekYearPage } from '../src/notebooks/weeks.js';
 import { weekMonth } from '../src/state/date-labels.js';
 import { currentNotebook, state } from '../src/state/store.js';
-import { newNotebook } from './state.js';
+import { actions } from '../src/actions/registry.js';
+import { notebooksActions } from '../src/actions/notebooks.js';
+import { applyMove } from '../src/sync/operations.js';
+import { newNotebook, task } from './state.js';
 
 // Today is 2026-12-30, in the week of Monday 28
 const notebook = (from, to) => {
@@ -88,4 +91,23 @@ test('a week belongs to the month of the day that numbers it', () => {
   assert.equal(weekMonth('2026-12-28'), '2027-01');
   assert.equal(weekYearPage('').year, 2027);
   assert.equal(weekYearPage('').weeks[0], '2026-12-28');
+});
+
+test('the title of a week is never taken for a project or a list', () => {
+  const x = newNotebook({ names: { B01: { t: 'À trier' }, 'W2026-12-28': { e: [] } } });
+  x.items = [task(1, { place: 'B01' })];
+  applyMove(x, { i: 1, p: 'W2026-12-28', q: '' }, Date.now() + 1000, () => true);
+  assert.equal(x.items[0].place, 'B01');
+});
+
+test('a new notebook keeps the titles of the weeks to come only when it goes on from the old one', () => {
+  Object.assign(actions, notebooksActions);
+  const titles = how => {
+    newNotebook({ names: { B01: { t: 'À trier' }, 'W2026-12-21': { e: [] }, 'W2027-01-04': { e: [] } } });
+    actions.newbook({ t: 'Suite' }, state.book, how);
+    return Object.keys(state.names).filter(k => k[0] == 'W');
+  };
+  assert.deepEqual(titles('K'), ['W2027-01-04']);
+  assert.deepEqual(titles('E'), []);
+  assert.deepEqual(titles('D'), ['W2026-12-21', 'W2027-01-04']);
 });

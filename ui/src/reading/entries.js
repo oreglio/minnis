@@ -1,5 +1,6 @@
 import { boundsOf, isSameInk, signatureOf } from '../ink/strokes.js';
 import { PAGE_HEIGHT } from '../ink/zones.js';
+import { isWeekTitle } from '../notebooks/weeks.js';
 import { notebookData, state } from '../state/store.js';
 
 // Reading and search index: one entry per line and per written page, in every notebook.
@@ -83,9 +84,10 @@ export const readingEntries = () =>
       push(
         'n' + k,
         x.names[k].e || [],
-        k[0] == 'P' ? 'Projet' : 'Liste',
-        [k[0] == 'P' ? 'proj' : 'bl', k],
-        k,
+        isWeekTitle(k) ? 'Semaine' : k[0] == 'P' ? 'Projet' : 'Liste',
+        isWeekTitle(k) ? ['week', k.slice(1)] : [k[0] == 'P' ? 'proj' : 'bl', k],
+        isWeekTitle(k) ? null : k,
+        isWeekTitle(k) ? k.slice(1) : undefined,
       );
       if (o[c] && v.tx && isSameInk(v.tx.s, o[c].sig)) {
         o[c].txt = v.tx.t;

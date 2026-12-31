@@ -48,7 +48,7 @@ class MainActivity : Activity() {
             Updater(this, sync, { if (!store.isEmpty()) backups.write("auto") }) {
                 runOnUiThread { js("folio.sync()") }
             }
-        reader = Reader { e -> runOnUiThread { js("folio.reader(${JSONObject.quote(e)})") } }
+        reader = Reader(getSharedPreferences("lecture", MODE_PRIVATE)) { e -> runOnUiThread { js("folio.reader(${JSONObject.quote(e)})") } }
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
         web =
             WebView(this).apply {
@@ -257,6 +257,10 @@ class MainActivity : Activity() {
 
         @JavascriptInterface fun getReader() = reader.download()
 
+        @JavascriptInterface fun readerLang(): String = reader.lang
+
+        @JavascriptInterface fun readIn(tag: String, get: Boolean) = reader.use(tag, get)
+
         @JavascriptInterface
         fun read(batch: String) = reader.read(batch) { r -> runOnUiThread { js("folio.read($r)") } }
 
@@ -345,6 +349,8 @@ class MainActivity : Activity() {
             when (what) {
                 "check" -> updater.check()
                 "go" -> updater.go()
+                "daily" -> updater.setDaily(true)
+                "manual" -> updater.setDaily(false)
                 else -> Unit
             }
 

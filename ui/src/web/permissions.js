@@ -64,7 +64,7 @@ export const isAllowed = action => {
     case 'dpick':
       return args[0] == 'mv';
     case 'cfg':
-      return args[0] == 'lang';
+      return ['lang', 'wv'].includes(args[0]);
   }
   return false;
 };
@@ -75,6 +75,8 @@ export const mayRun = (name, args, popup) => {
     local.set('lang', args[1]);
     return true;
   }
+  // Weeks as a list or a year: each device keeps its own choice
+  if (name == 'cfg' && args[0] == 'wv') local.set('semaines', args[1] || 'l');
   if (isAllowed([name, ...args].join('|'))) return true;
   return (
     (name == 'choose' && popup?.t == 'pick' && FILTERS.includes(popup.f[0])) ||

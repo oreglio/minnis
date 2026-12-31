@@ -46,7 +46,7 @@ export const openAddForm = (kind, when = '', place) => {
   if (k == 't') choices.push(['W' + mondayOf(today), 'Cette semaine'], ['', 'Sans date']);
   else when ||= today;
   if (!choices.some(([value]) => value == when)) choices.unshift([when, app.whenLabel(when)]);
-  const places = [...app.allPlaces('P'), ...app.allPlaces('B')].filter(code => !state.names[code].arch);
+  const places = [...app.shownPlaces('P'), ...app.allPlaces('B')].filter(code => !state.names[code].arch);
   openDialog(
     `<h2>${TITLES[k]}</h2><input name="t" maxlength="80" autocomplete="off" enterkeyhint="done" aria-label="Texte" required>
       <fieldset><legend>Quand</legend>${choices.map(([value, label]) => `<label><input type="radio" name="q" value="${value}" ${value == when ? 'checked' : ''}><span>${label}</span></label>`).join('')}</fieldset>

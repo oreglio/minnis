@@ -30,7 +30,12 @@ export const renderSettings = () => {
     line = (label, buttons) => `<div class="ln"><b>${label}</b><div class="ps">${buttons}</div></div>`;
   return `<section class="grp"><h3>Affichage</h3>${line(
     'Langue',
-    pill('Français', 'cfg|lang|fr', state.lang != 'en') + pill('English', 'cfg|lang|en', state.lang == 'en'),
+    `<select class="p lg raw" aria-label="Langue">${Object.entries(app.languages)
+      .map(
+        ([code, { name }]) =>
+          `<option value="${code}" ${code == app.languageCode() ? 'selected' : ''}>${name}</option>`,
+      )
+      .join('')}</select>`,
   )}${line('Police', pill(`<span class="raw">${app.fontName(app.currentFont())}</span>&nbsp;›`, 'go|pol|'))}${
     state.hbv
       ? line(
@@ -91,3 +96,12 @@ export const runSetting = name =>
     copy: copyLink,
     unlink,
   })[name]?.();
+
+// Each device keeps its own language
+export const listenToLanguage = () =>
+  document.addEventListener('change', e => {
+    if (!e.target.matches?.('select.lg')) return;
+    local.set('lang', e.target.value);
+    app.state.lang = e.target.value;
+    app.render();
+  });

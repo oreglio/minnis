@@ -14,7 +14,7 @@ try:
     CASSE = "const P0=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(v,k){if(window.PLEIN&&k==='q')throw new DOMException('plein','QuotaExceededError');return P0.apply(this,arguments)}"
     g = new(CASSE); ok('nom avec < & " : entier', 'A < B & "C"' in g.inner_text('body') or (act(g, 'go|proj|P01') or 'A < B & "C"' in g.inner_text('body')), g.inner_text('body')); act(g, 'go|day|' + T)
     g.evaluate('window.PLEIN=1'); g.context.set_offline(True); add(g, 'Pain')
-    ok('ni gardée ni envoyée : pas affichée', 'Pain' not in g.inner_text('.b'), g.inner_text('.b')); ok('le texte reste dans la fenêtre', g.locator('.add input[name=t]').count() == 1 and g.input_value('.add input[name=t]') == 'Pain'); ok('et c’est dit', 'Pas enregistré' in g.inner_text('.alerte')); g.screenshot(path='m10.png')
+    ok('ni gardée ni envoyée : pas affichée', 'Pain' not in g.inner_text('.b'), g.inner_text('.b')); ok('le texte reste dans la fenêtre', g.locator('.add input[name=t]').count() == 1 and g.input_value('.add input[name=t]') == 'Pain'); ok('et c’est dit', 'refuse de garder ce texte' in g.inner_text('.alerte')); g.screenshot(path='m10.png')
     g.click('.alerte button'); g.context.set_offline(False); g.focus('.add input[name=t]'); g.keyboard.press('Enter'); g.wait_for_timeout(900); ok('réseau revenu : envoyée, affichée, une fois', g.locator('.add').count() == 0 and g.inner_text('.b').count('Pain') == 1 and len(t.ops()) == 1, (g.inner_text('.b'), t.ops()))
     g.evaluate('window.PLEIN=0'); g.context.set_offline(True); add(g, 'Lait'); ok('hors ligne mais gardée ici : affichée', 'Lait' in g.inner_text('.b') and g.locator('.alerte').count() == 0); g.context.set_offline(False)
     # textes piégés : affichés, jamais exécutés

@@ -21,8 +21,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Updates from the sync server. Nothing is downloaded without a tap; Android itself refuses a file
- * signed with another key.
+ * Updates: from the sync server of a private app, or from the releases of the public one. Never
+ * both. Nothing is downloaded without a tap; Android itself refuses a file signed with another key.
  */
 class Updater(
     private val act: Activity,
@@ -30,6 +30,11 @@ class Updater(
     private val before: () -> Unit,
     private val changed: () -> Unit,
 ) {
+    private val releases = Releases(BuildConfig.UPDATE_URL)
+    private val open = BuildConfig.SYNC_URL.isEmpty() && releases.set
+    private val linked
+        get() = open || sync.linked
+
     private val prefs = act.getSharedPreferences("maj", Context.MODE_PRIVATE)
     private val line = Executors.newSingleThreadExecutor()
     private val dir = File(act.cacheDir, "maj")
@@ -109,12 +114,16 @@ class Updater(
         }
     }
 
+    /** Empty when this app has nowhere to get updates from. */
     fun state(): String =
-        JSONObject()
+        if (!open && BuildConfig.SYNC_URL.isEmpty()) ""
+        else JSONObject()
             .put("st", st)
             .put("pct", pct)
             .put("err", err)
-            .put("on", sync.linked)
+            .put("on", linked)
+            .put("src", if (open) "github" else "server")
+            .put("auto", daily)
             .put("v", BuildConfig.VERSION_NAME)
             .apply {
                 found?.let {
@@ -151,33 +160,47 @@ class Updater(
         }
     }
 
-    /** On opening: one question every six hours at most, and silent without a network. */
+    private val daily
+        get() = prefs.getBoolean("daily", false)
+
+    fun setDaily(v: Boolean) {
+        prefs.edit().putBoolean("daily", v).commit()
+        changed()
+    }
+
+    /**
+     * On opening, silent without a network: every six hours at most for a private app. The public
+     * one asks nothing by itself, unless told to, and then once a day.
+     */
     fun wake() {
         if (st == "allow" && act.packageManager.canRequestPackageInstalls()) return go()
         if (
-            !sync.linked ||
+            !linked ||
+                open && !daily ||
                 busy ||
                 st == "wait" ||
-                asked && System.currentTimeMillis() - prefs.getLong("at", 0) < 6 * 3600_000L
+                (asked || open) &&
+                    System.currentTimeMillis() - prefs.getLong("at", 0) <
+                        (if (open) 24 else 6) * 3600_000L
         )
             return
         check(true)
     }
 
     fun check(quiet: Boolean = false) = run {
-        if (!sync.linked) return@run
+        if (!linked) return@run
         if (!quiet) set("ask")
         try {
-            val j = sync.asker().json("/api/minnis/")
+            val j =
+                if (open) releases.latest(BuildConfig.VERSION_NAME)
+                else
+                    sync.asker().json("/api/minnis/").takeIf {
+                        it.optInt("code") > BuildConfig.VERSION_CODE
+                    }
             asked = true
             prefs.edit().putLong("at", System.currentTimeMillis()).apply()
-            if (j.optInt("code") > BuildConfig.VERSION_CODE) {
-                found = j
-                set("new")
-            } else {
-                found = null
-                set("none")
-            }
+            found = j
+            set(if (j != null) "new" else "none")
         } catch (e: Exception) {
             if (quiet) Log.i("Folio", "mise à jour : ${e.javaClass.simpleName}")
             else
@@ -220,19 +243,21 @@ class Updater(
                     dir.mkdirs()
                     val size = j.getLong("size")
                     if (size !in 1..MOST) throw IOException("taille $size")
-                    sync.asker().file("/api/minnis/", "/apk", f, size) { n ->
+                    val seen = { n: Long ->
                         val p = (n * 10 / size).toInt() * 10
                         if (p != pct) {
                             pct = p
                             changed()
                         }
                     }
+                    if (open) releases.file(j.getString("from"), f, size, seen)
+                    else sync.asker().file("/api/minnis/", "/apk", f, size, seen)
                     if (sum(f) != j.getString("sha")) {
                         f.delete()
                         return@run fail("Le téléchargement est abîmé. Réessaie.")
                     }
                 }
-                same(f, j.getInt("code"))?.let {
+                same(f, j)?.let {
                     f.delete()
                     return@run fail(it)
                 }
@@ -270,7 +295,7 @@ class Updater(
     }
 
     /** Android checks it too; this is to say it clearly before handing over. */
-    private fun same(f: File, code: Int): String? {
+    private fun same(f: File, j: JSONObject): String? {
         val pm = act.packageManager
         val k = PackageManager.GET_SIGNING_CERTIFICATES
         val a =
@@ -278,8 +303,9 @@ class Updater(
         val mine = pm.getPackageInfo(act.packageName, k)
         if (
             a.packageName != act.packageName ||
-                a.longVersionCode != code.toLong() ||
-                code <= BuildConfig.VERSION_CODE
+                a.versionName != j.getString("name") ||
+                j.has("code") && a.longVersionCode != j.getLong("code") ||
+                a.longVersionCode <= BuildConfig.VERSION_CODE
         )
             return "Ce fichier n’est pas la bonne version de Minnis."
         if (

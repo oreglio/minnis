@@ -1,3 +1,4 @@
+import { LANGUAGES, deviceLanguage } from '../i18n/languages.js';
 import { currentDate } from '../platform/env.js';
 
 export const DEMO_PROJECTS = {
@@ -295,16 +296,17 @@ export const createEmptyState = () => ({
   },
 });
 
-// The very first start: in the language of the device, French or else English. Its names are then the
-// person's: changing the language later does not touch them
-export const createFirstState = deviceLanguage => {
+// The very first start: in the language of the device, or else English. Its names are then the person's:
+// changing the language later does not touch them
+export const createFirstState = tag => {
   const state = createEmptyState(),
     [work, home] = state.books;
-  state.lang = /^fr\b/i.test(deviceLanguage || '') ? 'fr' : 'en';
+  state.lang = deviceLanguage(tag);
   work.n.t = 'Work ' + state.today.slice(0, 4);
-  if (state.lang == 'en') {
-    home.n.t = 'Personal';
-    for (const { names } of [state, ...Object.values(state.shelf)]) names.B01.t = 'To sort';
+  if (state.lang != 'fr') {
+    const [notebook, listName] = LANGUAGES[state.lang].first;
+    home.n.t = notebook;
+    for (const { names } of [state, ...Object.values(state.shelf)]) names.B01.t = listName;
   }
   return state;
 };

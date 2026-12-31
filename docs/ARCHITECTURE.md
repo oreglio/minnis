@@ -76,7 +76,8 @@ It never imports the page: the two meet through `web/remote.js` (what the page a
 - **A screen**: a function in `pages/`, declared in `pages/index.js`, opened with `go|name|`.
 - **A button**: a function in the `actions/` file for that subject, then `renderPill('Text', 'name|argument')`.
 - **A popup**: a function in `ui/popups/`, declared in `ui/popup.js`, opened with `session.popup = { t: 'name' }`.
-- **Some text**: written in French in the code, translated in `i18n/en.js`.
+- **Some text**: written in French in the code, translated in each file of `i18n/`. `test/languages.test.js` fails while a language misses one.
+- **A language**: its line in `i18n/languages.js` (name, days, months, handwriting model), its file copied from `i18n/de.js`, and its line in `i18n/index.js`. Check it with `SHOW=de node --import ./test/browser.js --test test/languages.test.js`, which prints every sentence that holds a number or a name.
 - **A saved setting**: its default value in `fillMissingFields`, so that older backups still open.
 
 ## Tests

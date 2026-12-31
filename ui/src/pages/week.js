@@ -1,9 +1,12 @@
 import { dayNames, monthNames } from '../i18n/language.js';
 import { fullPageLink, renderZone } from '../ink/zones.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
-import { shortDay, weekLabel, weekYear } from '../state/date-labels.js';
+import { placeName } from '../notebooks/names.js';
+import { weekTitle } from '../notebooks/weeks.js';
+import { remote } from '../platform/env.js';
+import { shortDay, shortDayAndMonth, weekLabel, weekYear } from '../state/date-labels.js';
 import { session } from '../state/session.js';
-import { state } from '../state/store.js';
+import { currentNotebook, state } from '../state/store.js';
 import { openPlaceTasks, sortTasks, tasksOfDay, tasksOfWeek } from '../tasks/queries.js';
 import { renderMeetingRow, renderPaged, renderSection, renderTaskRow } from '../tasks/rows.js';
 import { weekOf } from '../tasks/schedule.js';
@@ -27,11 +30,12 @@ export const weekPages = {
     return (
       renderHeader(
         `${weekLabel(m)} / ${weekYear(m)} / TÂCHES`,
-        'Ma semaine',
+        weekTitle(m) ? placeName('W' + m, 28) : 'Ma semaine',
         session.message
           ? session.message + ' &nbsp;<button data-a="undo"><b>Annuler</b></button>'
-          : `${shortDay(m)} au ${shortDay(e)} ${monthNames[parseDate(e).getMonth()]}`,
-        weekTabs(m, 'week'),
+          : `${shortDay(m)} au ${shortDayAndMonth(e)}`,
+        weekTabs(m, 'week') +
+          (remote || currentNotebook().arch || session.moveMode ? '' : renderPill('Titre', 'name|W' + m)),
       ) +
       `<div class="strip">${[0, 1, 2, 3, 4, 5, 6]
         .map(i => addDays(m, i))
@@ -64,7 +68,7 @@ export const weekPages = {
       renderHeader(
         `${weekLabel(m)} / ${weekYear(m)} / BILAN`,
         'Mon bilan',
-        `${shortDay(m)} au ${shortDay(e)} ${monthNames[parseDate(e).getMonth()]}`,
+        `${shortDay(m)} au ${shortDayAndMonth(e)}`,
         weekTabs(m, 'rev'),
       ) +
       `<h3>Terminé <span>${f.length}</span></h3>${z(f, 'Rien de coché pour l’instant.')}<h3>Reporté tout seul <span>${r.length}, rien à recopier</span></h3>${z(r, 'Rien à reporter.')}<h3>Décisions <span>${k.length}</span></h3>${z(k, 'Aucune décision notée.')}<h3>À retenir ${fullPageLink('rev' + m)}</h3>${renderZone('rev' + m, 90)}`

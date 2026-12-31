@@ -39,3 +39,14 @@ code=the-code-you-generated
 ```
 
 The code is built into the APK, and it lets a tablet open a vault on your server. Do not publish that APK.
+
+## 4. Updates inside the app, optional
+
+An app gets its updates from one place only:
+
+- **With a sync server**, from that server: see [Update the tablet over the air](SELF-HOSTING.md#update-the-tablet-over-the-air).
+- **Without one**, from the address in `updates.url`, in `gradle.properties`. It is empty by default, and the Updates button does not show.
+
+To offer your own releases, put `https://api.github.com/repos/<you>/<app>/releases/latest` there. A release needs a tag such as `v0.45`, one `.apk` file, and a higher `versionCode`. The first bullet list of its notes is shown on the tablet. Minnis checks the SHA-256 given by GitHub, then the signature: it refuses an APK signed with another key, so do not point it at someone else's releases.
+
+The page and the server never see this address. The app sends nothing but the question.

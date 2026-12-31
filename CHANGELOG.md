@@ -2,6 +2,20 @@
 
 Written by `npm run changelog` from `ui/src/news/versions.js`. Do not edit by hand.
 
+## 0.44
+
+- Settings, Sections: hide projects, habits or notebooks if you do not use them
+- Six more languages: German, Spanish, Italian, Portuguese, Dutch and Czech
+- Aa can read your handwriting in the language you choose
+- Without a sync server, updates come from GitHub, when you ask
+
+## 0.43
+
+- A title for the weeks that matter: tap the pencil in WEEKS, or Title on the week
+- Aa in the title window turns it to text
+- The list of weeks no longer shows one task at random
+- On a computer too: List or Year
+
 ## 0.42
 
 - Tap WEEKS to see every week: a list with what is in each one, or the whole year

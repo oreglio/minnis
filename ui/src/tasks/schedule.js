@@ -1,4 +1,4 @@
-import { language, longDayNames } from '../i18n/language.js';
+import { dayInSentence } from '../i18n/language.js';
 import { addDays, addMonths, mondayOf, parseDate } from '../lib/dates.js';
 import { activePlaces } from '../notebooks/places.js';
 import { shortDate, shortDay, weekLabel } from '../state/date-labels.js';
@@ -145,18 +145,7 @@ export const moveToPlace = (i, k) => {
 // Repeat {k, a}: a = start date, which sets the day. The next one is born on ticking; nx keeps its number, so
 // it can be unticked.
 export const repeatLabel = ({ k, a }) => {
-  if (language == 'en') {
-    const j = longDayNames[parseDate(a).getDay()],
-      n = parseDate(a).getDate();
-    return {
-      d: 'Every day',
-      wd: 'Monday to Friday',
-      w: 'Every ' + j,
-      w2: `Every other ${j}`,
-      m: `Monthly, on day ${n}`,
-    }[k];
-  }
-  const j = longDayNames[parseDate(a).getDay()].toLowerCase(),
+  const j = dayInSentence(parseDate(a).getDay()),
     n = parseDate(a).getDate();
   return {
     d: 'Tous les jours',

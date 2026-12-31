@@ -3,6 +3,38 @@ import { plural } from '../lib/text.js';
 
 // Langue : la page est écrite en français ; en anglais, chaque texte est traduit juste avant l’affichage. L’encre (.hw) n’est jamais touchée.
 export const EN_PHRASES = {
+  Sections: 'Sections',
+  Affichés: 'Shown',
+  Masqués: 'Hidden',
+  'Masquer n’efface rien : tout revient quand tu réaffiches.':
+    'Hiding erases nothing: everything comes back when you show it again.',
+  'Seul le carnet ouvert est affiché.': 'Only the open notebook is shown.',
+  'Ton écriture est lue en': 'Your handwriting is read in',
+  'Lire en': 'Read in',
+  'Un téléchargement d’environ 20 Mo. Ce qui est déjà lu ne change pas.':
+    'One download, about 20 MB. What is already read does not change.',
+  Vérifier: 'Check',
+  'Quand je le demande': 'When I ask',
+  'Une fois par jour': 'Once a day',
+  'Minnis demande seulement à GitHub s’il existe une version plus récente. Tes notes ne partent pas.':
+    'Minnis only asks GitHub whether there is a newer version. Your notes are not sent.',
+  Masquées: 'Hidden',
+  'Android a bloqué l’installation, sans doute Play Protect.':
+    'Android blocked the install, probably Play Protect.',
+  'Android n’a pas ouvert la confirmation.': 'Android did not open the confirmation.',
+  'Android refuse ce fichier.': 'Android refuses this file.',
+  'Autorise Minnis dans les réglages Android, à Installer des applis inconnues.':
+    'Allow Minnis in Android settings, under Install unknown apps.',
+  'Ce fichier n’est pas la bonne version de Minnis.': 'This file is not the right version of Minnis.',
+  'Ce fichier n’est pas signé par Minnis : refusé.': 'This file is not signed by Minnis: refused.',
+  'Ce fichier n’est pas une application.': 'This file is not an app.',
+  'La copie de sécurité a échoué : rien n’a été installé. Libère de la place, puis réessaie.':
+    'The safety backup failed: nothing was installed. Free some space, then try again.',
+  'Le téléchargement est abîmé. Réessaie.': 'The download is damaged. Try again.',
+  'L’installation a échoué.': 'The install failed.',
+  'Pas assez de place sur la tablette.': 'Not enough space on the tablet.',
+  'Pas de réseau.': 'No network.',
+  'Téléchargement interrompu. Réessaie.': 'Download interrupted. Try again.',
   Tout: 'All',
   'Tout est fait.': 'All done.',
   'Retirer du Focus': 'Remove from Focus',
@@ -16,7 +48,7 @@ export const EN_PHRASES = {
   'Faire maintenant': 'Do it now',
   'C’est fait.': 'All done.',
   'Avec des notes': 'With notes',
-  'Ultrafocus ›': 'Ultra focus ›',
+  Ultrafocus: 'Ultra focus',
   Quitter: 'Exit',
   'Aucune habitude cette semaine.': 'No habits this week.',
   'Semaine précédente': 'Previous week',
@@ -34,7 +66,6 @@ export const EN_PHRASES = {
   Police: 'Font',
   RÉGLAGES: 'SETTINGS',
   'Touche une colonne, puis choisis ses deux polices': 'Tap a column, then pick its two fonts',
-  '‹ Réglages': '‹ Settings',
   Nouveautés: 'What’s new',
   'Toutes les nouveautés': 'See all changes',
   'Plus récentes': 'Newer',
@@ -56,7 +87,6 @@ export const EN_PHRASES = {
   'Pour lire ton écriture, la tablette doit télécharger la lecture une seule fois, environ 20 Mo. Tes notes restent ici.':
     'To read your handwriting, the tablet needs a one-time download, about 20 MB. Your notes stay here.',
   'La lecture se prépare. Réessaie dans un instant.': 'Reading is getting ready. Try again in a moment.',
-  Vérifier: 'Check',
   'Mises à jour': 'Updates',
   installée: 'installed',
   'Téléchargement…': 'Downloading…',
@@ -83,8 +113,6 @@ export const EN_PHRASES = {
   'Habitude reprise': 'Habit resumed',
   dès: 'from',
   Terminer: 'Done',
-  'Copier ▾': 'Copy ▾',
-  'Déplacer ▾': 'Move ▾',
   'Touche les habitudes à choisir': 'Tap the habits to pick',
   'Copier dans quel carnet ?': 'Copy to which notebook?',
   'Les jours cochés suivent.': 'Ticked days move too.',
@@ -94,16 +122,8 @@ export const EN_PHRASES = {
   Copier: 'Copy',
   'Déplacer garde les jours cochés. Copier repart d’une grille vide.':
     'Moving keeps the ticked days. Copying starts with an empty grid.',
-  'Habitudes : dans Tâches': 'Habits: in Tasks',
-  'Habitudes : onglet en bas': 'Habits: bottom tab',
-  'Où ranger les habitudes ?': 'Where should habits go?',
   'Dans Tâches': 'In Tasks',
   'Onglet en bas': 'Bottom tab',
-  'Rien ne s’affiche. Celles déjà écrites sont gardées.': 'Nothing is shown. The ones you wrote are kept.',
-  'Un bouton en haut, à côté de Tâches, Réunions et Notes.':
-    'A button at the top, next to Tasks, Meetings and Notes.',
-  'Un onglet à part. Chaque appareil a son choix.': 'Its own tab. Each device has its own choice.',
-  'Habitudes : masquées': 'Habits: hidden',
   Habitudes: 'Habits',
   Habitude: 'Habit',
   Grille: 'Grid',
@@ -137,6 +157,7 @@ export const EN_PHRASES = {
   Ajoutée: 'Added',
   Ajouter: 'Add',
   Annuler: 'Cancel',
+  'Annuler (action)': 'Undo',
   'Rien de coché ce jour': 'Nothing ticked that day',
   'Rien de coché ce jour.': 'Nothing ticked that day.',
   '5 fois et plus': '5 times or more',
@@ -263,7 +284,8 @@ export const EN_PHRASES = {
   'Début du carnet': 'Notebook start',
   'Fin du carnet': 'Notebook end',
   Début: 'Start',
-  Fin: 'Fine',
+  Fin: 'End',
+  'Fin (trait)': 'Fine',
   Décision: 'Decision',
   Décisions: 'Decisions',
   'Décisions et notes': 'Decisions and notes',
@@ -344,6 +366,8 @@ export const EN_PHRASES = {
   PROJETS: 'PROJECTS',
   SEMAINES: 'WEEKS',
   Semaines: 'Weeks',
+  Titre: 'Title',
+  'Écrire le titre': 'Write the title',
   Année: 'Year',
   Avant: 'Earlier',
   Après: 'Later',
@@ -487,7 +511,7 @@ export const EN_PHRASES = {
   'Tâche créée': 'Task created',
   'Décision créée': 'Decision created',
   'Note créée': 'Note created',
-  '‹ Notes de la tâche': '‹ Task notes',
+  'Notes de la tâche': 'Task notes',
   Agenda: 'Calendar',
   'Relier un agenda': 'Link a calendar',
   'Mes agendas': 'My calendars',
@@ -555,6 +579,22 @@ export const EN_PHRASES = {
 };
 // Phrases à trous. Les noms et les dates (déjà en anglais) passent tels quels.
 export const EN_PATTERNS = [
+  [/^Fait (.+)$/, (_, x) => 'Done ' + x],
+  [/^Vu (.+)$/, (_, x) => 'Seen ' + x],
+  [
+    /^Le serveur ne répond pas comme prévu \((\d+)\)\.$/,
+    (_, n) => `The server gave an unexpected answer (${n}).`,
+  ],
+  [/^Mise à jour impossible : (.+)$/, (_, x) => 'Update failed: ' + x],
+  [
+    /^Restauration refusée, cette sauvegarde est abîmée : (.+)\. Tes notes d’avant sont revenues\.$/,
+    (_, x) => `Restore refused, this backup is damaged: ${x}. Your earlier notes are back.`,
+  ],
+  [/^Chaque (.+)$/, (_, j) => 'Every ' + j],
+  [/^Un (.+) sur deux$/, (_, j) => 'Every other ' + j],
+  [/^Le (\d+)(?:er)? du mois$/, (_, n) => 'Monthly, on day ' + n],
+  [/^à jour à (\S+)$/, (_, h) => 'up to date at ' + h],
+  [/^à jour le (.+) à (\S+)$/, (_, j, h) => `up to date on ${j} at ${h}`],
   [/^Version (\S+) disponible$/, (_, v) => `Version ${v} available`],
   [/^Téléchargement, (\d+) %$/, (_, n) => `Downloading, ${n}%`],
   [
@@ -578,32 +618,7 @@ export const EN_PATTERNS = [
   [/^Suivante, (.+)$/, (_, x) => 'Next, ' + translate(x)],
   [/^Passées, (\S+) (\d+)$/, (_, m, y) => `Past, ${translate(m)} ${y}`],
   [/^(\d+) à venir, (\d+) passées?$/, (_, a, b) => `${a} coming up, ${b} past`],
-  [
-    /^(?:Créée|Prévue|Reportée|Cochée|Sans (?:date|jour précis))\b.*$/,
-    x => {
-      const t = x
-        .split(', ')
-        .map(p => {
-          const q = p.toLowerCase();
-          return q.startsWith('créée ')
-            ? 'created ' + p.slice(6)
-            : q.startsWith('prévue en ')
-              ? 'planned for ' + p.slice(10)
-              : q.startsWith('prévue ')
-                ? 'planned ' + p.slice(7)
-                : q.startsWith('cochée ')
-                  ? 'done ' + p.slice(7)
-                  : q.startsWith('reportée ')
-                    ? p.replace(/^.eportée (\d+) fois$/, (_, n) => 'moved ' + plural(n, 'time'))
-                    : q == 'sans date'
-                      ? 'no date'
-                      : 'no set day';
-        })
-        .join(', ');
-      return t[0].toUpperCase() + t.slice(1);
-    },
-  ],
-  [/^(\S+ \d+(?: \S+)?), (\d+) fois$/, (_, d, n) => `${d}, ${n} times`],
+  [/^(\S+ \d+\.?(?: \D+)?), (\d+) fois$/, (_, d, n) => `${d}, ${n} times`],
   [/^(\d+) faites? ce jour$/, (_, n) => n + ' done that day'],
   [/^(\d+) lignes? choisies?$/, (_, n) => plural(n, 'line') + ' selected'],
   [/^À jour, (.+)$/, (_, x) => 'Up to date, ' + x],
@@ -616,7 +631,7 @@ export const EN_PATTERNS = [
   ],
   [/^(\d+) réunions? gardées?, sans projet\.$/, (_, n) => plural(n, 'meeting') + ' kept, with no project.'],
   [/^(.+) supprimés?$/, (_, x) => x + ' deleted'],
-  [/^archivée? (.+)$/, (_, x) => 'archived ' + x],
+  [/^archivée? ([^/].*)$/, (_, x) => 'archived ' + x],
   [
     /^(\d+) (liste|projet)s?, (\d+) tâches? ouvertes?$/,
     (_, n, k, t) => `${plural(n, k == 'liste' ? 'list' : 'project')}, ${plural(t, 'open task')}`,
@@ -721,7 +736,7 @@ export const EN_PATTERNS = [
   [/^(\d+) faites?$/, (_, n) => `${n} done`],
   [/^Archiver (.+) \?$/, (_, x) => `Archive ${x}?`],
   [/^(Archiver|Dupliquer|Renommer) (.+)$/, (_, v, x) => EN_PHRASES[v] + ' ' + x],
-  [/^(Début|Fin) : (.+)$/, (_, a, x) => (a == 'Fin' ? 'End' : 'Start') + ': ' + (EN_PHRASES[x] || x)],
+  [/^(Début|Fin) : (.+)$/, (_, a, x) => (a == 'Fin' ? 'End' : 'Start') + ': ' + translate(x)],
   [/^Déplacer les (\d+) lignes à quelle date \?$/, (_, n) => `Move the ${n} lines to which date?`],
   [/^Encore (\d+) après validation\.$/, (_, n) => n + ' more after you confirm.'],
   [/^(Ouvertes|Reportées|Sans date|Faites) (\d+)$/, (_, a, n) => EN_PHRASES[a] + ' ' + n],
@@ -755,11 +770,11 @@ export const EN_PATTERNS = [
       }[x] || x),
   ],
   [/^Rangée dans (.+)$/, (_, x) => 'Filed in ' + x],
+  [/^archivé \/ (.+)$/, (_, x) => 'archived / ' + translate(x)],
   [/^(.+) \/ BILAN$/, (_, x) => x + ' / REVIEW'],
   [/^(.+) \/ TÂCHES$/, (_, x) => x + ' / TASKS'],
   [/^Semaine : (\d+)$/, (_, n) => 'Week: ' + n],
   [/^Semaine (\S+)$/, (_, x) => 'Week ' + x.slice(1)],
-  [/^archivé \/ (.+)$/, (_, x) => 'archived / ' + translate(x)],
   [
     /^(carnet|projet|liste), archivée? (.+)$/,
     (_, a, x) =>
@@ -772,18 +787,18 @@ export const EN_PATTERNS = [
       x,
   ],
   [/^ce sera pour (.+)$/, (_, x) => 'will be for ' + x],
+  [/^Titre de ([SWT]\d+)$/, (_, w) => 'Title of ' + w],
   [/^(\d+) semaines? dans ce carnet$/, (_, n) => plural(n, 'week') + ' in this notebook'],
   [/^(\d+) semaines en (\d+)$/, (_, n, y) => `${n} weeks in ${y}`],
   [
-    /^(W\d+) à (W\d+)(?:, sur (\d+) semaines dans ce carnet)?$/,
+    /^([SWT]\d+) à ([SWT]\d+)(?:, sur (\d+) semaines dans ce carnet)?$/,
     (_, a, b, n) => `${a} to ${b}` + (n ? `, of ${n} weeks in this notebook` : ''),
   ],
   [/^(.+) au (.+)$/, (_, a, b) => a + ' to ' + b],
   [/^réunion (.+)$/i, (m, x) => (m[0] == 'R' ? 'Meeting ' : 'meeting ') + x],
   [/^À ranger : (\d+)$/, (_, n) => 'To sort: ' + n],
   [/^Bilan (.+)$/, (_, x) => 'Review ' + x],
-  [/^‹ Bilan (.+)$/, (_, x) => '‹ Review ' + x],
-  [/^‹ Notes ([BP]\d+)$/, (_, x) => '‹ Notes ' + x],
+  [/^Notes ([BP]\d+)$/, (_, x) => 'Notes ' + x],
   [/^dernière copie (.+)$/, (_, x) => 'last copy ' + x],
   [/^(\d+) agendas? reliés?$/, (_, n) => plural(n, 'calendar') + ' linked'],
   [/^Pas enregistré : (.*)$/, (_, x) => 'Not saved: ' + x],
@@ -810,6 +825,32 @@ export const EN_PATTERNS = [
         .replace('boutons', 'buttons')
         .replace('touche', 'key'),
   ],
+  // Last: takes what the more precise ones above left
+  [
+    /^(?:Créée|Prévue|Reportée|Cochée|Sans (?:date|jour précis))\b.*$/,
+    x => {
+      const t = x
+        .split(', ')
+        .map(p => {
+          const q = p.toLowerCase();
+          return q.startsWith('créée ')
+            ? 'created ' + p.slice(6)
+            : q.startsWith('prévue en ')
+              ? 'planned for ' + p.slice(10)
+              : q.startsWith('prévue ')
+                ? 'planned ' + p.slice(7)
+                : q.startsWith('cochée ')
+                  ? 'done ' + p.slice(7)
+                  : q.startsWith('reportée ')
+                    ? p.replace(/^.eportée (\d+) fois$/, (_, n) => 'moved ' + plural(n, 'time'))
+                    : q == 'sans date'
+                      ? 'no date'
+                      : 'no set day';
+        })
+        .join(', ');
+      return t[0].toUpperCase() + t.slice(1);
+    },
+  ],
 ];
 
-export const registerEnglish = () => addTranslations(EN_PHRASES, EN_PATTERNS);
+export const registerEnglish = () => addTranslations('en', EN_PHRASES, EN_PATTERNS);

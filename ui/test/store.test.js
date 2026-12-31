@@ -33,7 +33,7 @@ test('une base vide n’est pas un carnet', () => assert.equal(unpackRecords([])
 
 test('the first start follows the language of the device', () => {
   const [en, fr, de, none] = ['en-US', 'fr-CA', 'de', undefined].map(createFirstState);
-  assert.deepEqual([en.lang, fr.lang, de.lang, none.lang], ['en', 'fr', 'en', 'en']);
+  assert.deepEqual([en.lang, fr.lang, de.lang, none.lang], ['en', 'fr', 'de', 'en']);
   assert.equal(en.names.B01.t, 'To sort');
   assert.equal(en.shelf.c2.names.B01.t, 'To sort');
   assert.equal(fr.names.B01.t, 'À trier');

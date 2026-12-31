@@ -1,6 +1,10 @@
 import { app } from './app.js';
-import { local } from './storage.js';
 
-// This browser's choice, otherwise the tablet's
-export const currentLanguage = () => local.get('lang') || (app?.state.lang == 'en' ? 'en' : 'fr');
-export const isEnglish = () => currentLanguage() == 'en';
+// Everything is written in French, then translated by the page once it is there
+export const say = text => app?.translate(text) ?? text;
+export const isTranslated = () => !!app?.isTranslated();
+// For dates: the page's language, with a 24-hour clock in English
+export const dateLocale = () => {
+  const { lang } = document.documentElement;
+  return lang == 'en' ? 'en-GB' : lang || 'fr';
+};

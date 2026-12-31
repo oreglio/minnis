@@ -60,15 +60,15 @@ const tabOf = (name, argument) => {
 const renderMenu = () => {
   const { today } = app.state,
     entries = [
-      ['Jour', app.goTo('day', today)],
-      ['Semaine', app.goTo('week', mondayOf(today))],
-      ['Tâches', app.goTo('all', '')],
-      ['Backlog', 'hub|B'],
-      ['Projets', 'hub|P'],
-      ['Notes', app.goTo('notes', '')],
+      ['Jour', app.goTo('day', today), 0],
+      ['Semaine', app.goTo('week', mondayOf(today)), 1],
+      ['Tâches', app.goTo('all', ''), 2],
+      ['Backlog', 'hub|B', 3],
+      ...(app.state.hp ? [] : [['Projets', 'hub|P', 4]]),
+      ['Notes', app.goTo('notes', ''), 5],
+      ...(app.hasHabitTab() ? [['Habitudes', app.goTo('hab', ''), HABIT_TAB]] : []),
     ];
-  if (app.hasHabitTab()) entries.push(['Habitudes', app.goTo('hab', '')]);
-  return `<nav class="${app.hasHabitTab() ? 'n7' : ''}">${entries.map(([label, action], n) => `<button data-a="${action}" class="${n == currentTab ? 'on' : ''}">${label}</button>`).join('')}</nav>`;
+  return `<nav class="${entries.length > 6 ? 'n7' : ''}">${entries.map(([label, action, tab]) => `<button data-a="${action}" class="${tab == currentTab ? 'on' : ''}">${label}</button>`).join('')}</nav>`;
 };
 
 // The + button adds a task to what is on screen: that day, that week, that list
@@ -85,7 +85,7 @@ const renderAddButton = (name, argument) => {
 };
 
 const renderHeader = name =>
-  `<header><button data-s="1">${app.notebookName(app.currentNotebook(), 13)} ▾</button><span class="maj"></span><button class="lp ${name == 'find' ? 'on' : ''}" data-a="${app.goTo('find', '')}" data-s="0" aria-label="Chercher"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.7 12.7 18 18"/></svg></button></header>`;
+  `<header>${app.state.hc ? `<button data-a="${app.goTo('cfg', '')}" data-s="0">Réglages</button>` : `<button data-s="1">${app.notebookName(app.currentNotebook(), 13)} ▾</button>`}<span class="maj"></span><button class="lp ${name == 'find' ? 'on' : ''}" data-a="${app.goTo('find', '')}" data-s="0" aria-label="Chercher"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.7 12.7 18 18"/></svg></button></header>`;
 
 const notebookCard = book => {
   const { today, book: openId } = app.state,

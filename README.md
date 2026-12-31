@@ -48,7 +48,9 @@ Then open `app/src/main/assets/index.html`: it is the whole app, with sample dat
 
 No `adb` needed: some Viwoods firmware seems to block it (`not support command`).
 
-This APK has no sync and does not update itself: download the new version and install it over the old one, your notes stay. For sync with your phone, build your own.
+**Updates**: from version 0.44, open Settings, then Updates. Minnis asks GitHub for the latest version, and Android asks you before installing it. It only checks when you ask, unless you choose once a day. Coming from an older version? Download 0.44 once and install it over the old one: your notes stay.
+
+This APK has no sync. For sync with your phone, build your own.
 
 ### Build it yourself
 

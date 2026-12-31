@@ -9,7 +9,7 @@ import { whenLabel } from '../tasks/schedule.js';
 export const selectedPlaces = new Set();
 export const goTo = (...a) => 'go|' + a.join('|');
 export const renderHeader = (e, t, s, tabs = '') =>
-  `<div class="eye"><button data-a="bks" class="bk" aria-haspopup="dialog">${notebookName(currentNotebook())} ▾</button>${currentNotebook().arch ? 'archivé / ' : ''}${e}</div><h2>${t}</h2><div class="sub">${s || ''}</div><div class="tabs">${tabs}</div>`;
+  `<div class="eye">${state.hc ? '' : `<button data-a="bks" class="bk" aria-haspopup="dialog">${notebookName(currentNotebook())} ▾</button>`}${currentNotebook().arch ? 'archivé / ' : ''}${e}</div><h2>${t}</h2><div class="sub">${s || ''}</div><div class="tabs">${tabs}</div>`;
 export const renderPill = (l, a, on, c = '') =>
   `<button class="p ${on ? 'on' : ''} ${c}" data-a="${a}">${l}</button>`;
 export const weekTabs = (m, n) =>

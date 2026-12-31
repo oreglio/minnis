@@ -1,6 +1,7 @@
 import { actions } from './registry.js';
 import { applyFonts } from '../ink/strokes.js';
 import { native, remote } from '../platform/env.js';
+import { followLanguage } from '../reading/language.js';
 import { fontKey, isUppercaseFont } from '../settings/fonts.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
@@ -8,6 +9,17 @@ import { state } from '../state/store.js';
 export const settingsActions = {
   cfg(k, v) {
     state[k] = k == 'rh' || k == 'pw' ? +v : v;
+    if (k == 'lang') followLanguage();
+  },
+  lang() {
+    session.popup = { t: 'lang' };
+  },
+  sec() {
+    session.popup = { t: 'sec' };
+  },
+  rdlang() {
+    followLanguage(true);
+    session.popup = null;
   },
   fnt(k) {
     if (remote) remote.chosenFont(session.fontTarget, k);

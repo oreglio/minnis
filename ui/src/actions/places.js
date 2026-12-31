@@ -1,6 +1,8 @@
 import { actions } from './registry.js';
+import { readTextOf } from '../ink/strokes.js';
 import { autoReadFlag } from '../input/drafts.js';
 import { allPlaces, nextPlaceCode } from '../notebooks/places.js';
+import { isWeekTitle } from '../notebooks/weeks.js';
 import { startAutoReading } from '../reading/convert.js';
 import { saveUndoPoint } from '../state/history.js';
 import { session } from '../state/session.js';
@@ -49,17 +51,48 @@ export const placesActions = {
     session.popup = null;
   },
   name(k) {
+    const title = isWeekTitle(k) && state.names[k];
     session.popup = {
       t: 'name',
       k,
       f: session.popup?.f,
-      e: [],
+      // A title is completed or erased; a name is written again
+      e: title ? [...(title.e || [])] : [],
+      asText: title ? !!readTextOf(title) || !!title.av : !!state.aa,
     };
+  },
+  nameaa() {
+    session.popup.asText = !session.popup.asText;
+  },
+  // Saved empty, the title goes away
+  titleok() {
+    const { k, e, asText } = session.popup,
+      old = state.names[k];
+    session.popup = null;
+    if (!e.length && !old) return;
+    saveUndoPoint();
+    state.names = { ...state.names };
+    delete state.names[k];
+    if (!e.length) return;
+    const title = { e };
+    if (old?.tx) title.tx = old.tx;
+    // Already read, or corrected by hand, and the ink has not moved: nothing to read again
+    if (asText && !readTextOf({ ...title, tv: 1 })) title.av = 1;
+    else if (asText) title.tv = 1;
+    state.names[k] = title;
+    setTimeout(startAutoReading);
+  },
+  // Keeps what was just written, then corrects its text; ink that changed is read again instead
+  namefix() {
+    const k = session.popup.k;
+    actions.titleok();
+    if (readTextOf(state.names[k] || {})) actions.txe('n' + k);
   },
   nameclr() {
     session.popup.e = [];
   },
   nameok() {
+    if (isWeekTitle(session.popup.k)) return actions.titleok();
     if (!session.popup.e.length) return;
     saveUndoPoint();
     let k = session.popup.k;

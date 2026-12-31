@@ -1,5 +1,6 @@
+import { longDayAndMonth } from '../state/date-labels.js';
 import { isQuickNoteOn, ultrafocusItems, ultrafocusOrder } from '../focus/focus.js';
-import { dayNames, longDayNames, monthNames } from '../i18n/language.js';
+import { dayNames } from '../i18n/language.js';
 import { applyCase, inkOf, readTextOf, renderInk } from '../ink/strokes.js';
 import { parseDate } from '../lib/dates.js';
 import { escapeHtml } from '../lib/text.js';
@@ -49,7 +50,7 @@ export const focusPages = {
         ? `<div class="ulw"><div class="qk ulq"><svg class="zone" data-new="q||" viewBox="0 0 ${PAGE_WIDTH - 158} 34" role="img" aria-label="Écrire une note rapide"><rect width="${PAGE_WIDTH - 158}" height="34" fill="#fff" fill-opacity="0"/></svg><button class="p on" data-a="keepq">Garder</button></div><button class="ulto" data-a="ulto|day" aria-pressed="${isQuickNoteOn('day')}" aria-label="Ranger dans Aujourd’hui"><small>${dayNames[parseDate(d).getDay()]}</small><b>${parseDate(d).getDate()}</b></button><button class="ulto" data-a="ulto|focus" aria-pressed="${isQuickNoteOn('focus')}" aria-label="Ajouter au Focus"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1.500v8M8.500 6.500l3.500 3.500 3.500-3.500M2 20s3.700-6 10-6 10 6 10 6-3.700 6-10 6-10-6-10-6z"/><circle cx="12" cy="20" r="2.600"/></svg></button></div>`
         : `<div class="ulp">${t.length > 1 ? `<span role="img" aria-label="${dn.length} faite${dn.length > 1 ? 's' : ''} sur ${t.length}">${t.map((_, k) => `<i class="${k < dn.length ? 'on' : ''}"></i>`).join('')}</span>` : ''}<button class="uln2" data-a="ulq" aria-label="Noter vite">${note == 'kept' ? `<b>✓ <span>${kept}</span></b>` : ''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5 16l1-4L16.500 1.500l3 3L9 15z"/></svg></button></div>`;
     return (
-      `<div class="ulh"><span>${longDayNames[parseDate(d).getDay()]} ${parseDate(d).getDate()} ${monthNames[parseDate(d).getMonth()]}</span><button data-a="back">Quitter</button></div>` +
+      `<div class="ulh"><span>${longDayAndMonth(d)}</span><button data-a="back">Quitter</button></div>` +
       (cur
         ? `<section class="ulz" style="--h:calc(${H}*var(--u));--z:${(n < 16 ? 34 : n < 34 ? 27 : n < 70 ? 21 : H < 200 ? 13 : 16) * big}"><div><span>Maintenant</span><span>${cur.k ? cur.place || '' : cur.h || ''}</span></div><button class="ulk" data-a="${op(cur)}" aria-label="Ouvrir la fiche">${ty ? `<span class="tw raw">${escapeHtml(applyCase(ty))}</span>` : renderInk(cur, 60)}</button><div>${cur.k ? `<button class="ulf" data-a="chk|${cur.id}">✓ <span>Fait</span></button>` : '<span></span>'}<span>${hasNotes(cur) ? 'Avec des notes' : ''}</span></div></section>`
         : `<div class="ule" style="flex:none;height:calc(${H}*var(--u))">C’est fait.</div>`) +

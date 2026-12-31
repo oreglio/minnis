@@ -1,7 +1,8 @@
 import { actions } from './registry.js';
 import { flushDrafts } from '../input/drafts.js';
-import { isRealDate, periodEnd } from '../lib/dates.js';
+import { isRealDate, mondayOf, periodEnd } from '../lib/dates.js';
 import { hasDates } from '../notebooks/places.js';
+import { isWeekTitle } from '../notebooks/weeks.js';
 import { remote } from '../platform/env.js';
 import { saveUndoPoint } from '../state/history.js';
 import { NOTEBOOK_FIELDS } from '../state/schema.js';
@@ -93,13 +94,19 @@ export const notebooksActions = {
       to = Object.fromEntries(NOTEBOOK_FIELDS.map(k => [k, notebookData(src)[k] || {}]));
       to.meets = to.meets.map(({ ev, ...m }) => m);
     } else if (how == 'E')
-      to.names = Object.fromEntries(Object.entries(notebookData(src).names).filter(([, v]) => !v.arch));
+      to.names = Object.fromEntries(
+        Object.entries(notebookData(src).names).filter(([k, v]) => !v.arch && !isWeekTitle(k)),
+      );
     else if (src) {
       const f = {
         ...notebookData(src),
         id: src,
       };
-      to.names = Object.fromEntries(Object.entries(f.names).filter(([, v]) => !v.arch));
+      to.names = Object.fromEntries(
+        Object.entries(f.names).filter(
+          ([k, v]) => !v.arch && (!isWeekTitle(k) || k.slice(1) >= mondayOf(state.today)),
+        ),
+      );
       to.hab = Object.fromEntries(
         Object.entries(f.hab || {}).filter(([, h]) => !h.to || h.to >= state.today),
       );

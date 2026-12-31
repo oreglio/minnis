@@ -8,10 +8,12 @@ import { session } from '../state/session.js';
 import { state } from '../state/store.js';
 import { renderPill } from '../ui/components.js';
 
+// With the notebooks hidden, only the open one is searched: a tap must not lead to another
+const shownEntries = () => readingEntries().filter(e => !state.hc || e.b.id == state.book);
 export const searchEntries = () => {
   const w = normalizeText(session.query).split(' ').filter(Boolean);
   if (!w.length) return [];
-  return readingEntries()
+  return shownEntries()
     .map(e => ({
       e,
       s: Math.min(...w.map(x => matchScore(e.txt + ' ' + e.alt, x))),
@@ -21,12 +23,12 @@ export const searchEntries = () => {
     .map(x => x.e);
 };
 export const renderHits = () => {
-  const E = readingEntries(),
+  const E = shownEntries(),
     mine = E.filter(e => e.mine.length && e.read),
     l = session.query.trim() ? searchEntries() : mine,
     n = Math.floor(300 / 42);
   return (
-    `<h3>${session.query.trim() ? `${l.length} résultat${l.length > 1 ? 's' : ''}` : native || remote ? 'Ce que Minnis a lu' : 'Ce que Claude a lu'} <span>${session.query.trim() ? 'dans tous les carnets' : mine.length ? 'vérifie ici la qualité de lecture' : ''}</span></h3>` +
+    `<h3>${session.query.trim() ? `${l.length} résultat${l.length > 1 ? 's' : ''}` : native || remote ? 'Ce que Minnis a lu' : 'Ce que Claude a lu'} <span>${session.query.trim() ? (state.hc ? '' : 'dans tous les carnets') : mine.length ? 'vérifie ici la qualité de lecture' : ''}</span></h3>` +
     (l
       .slice(0, n)
       .map(
@@ -42,7 +44,7 @@ export const renderHits = () => {
                   e: e.e,
                 },
             24,
-          )}</span><small>${escapeHtml(e.t)}${e.p ? ' ' + e.p : ''}${e.d ? ', ' + shortDay(e.d) : ''}${state.books.length > 1 ? ', ' + (e.b.n.t || readTextOf(notebookAsReadable(e.b)) ? escapeHtml(e.b.n.t || readTextOf(notebookAsReadable(e.b))) : 'autre carnet') : ''}</small><em>${e.mine.length ? 'Lu : ' + escapeHtml(e.txt.trim() || 'rien de lisible') : ''}</em></button>`,
+          )}</span><small>${escapeHtml(e.t)}${e.p ? ' ' + e.p : ''}${e.d ? ', ' + shortDay(e.d) : ''}${state.books.length > 1 && !state.hc ? ', ' + (e.b.n.t || readTextOf(notebookAsReadable(e.b)) ? escapeHtml(e.b.n.t || readTextOf(notebookAsReadable(e.b))) : 'autre carnet') : ''}</small><em>${e.mine.length ? 'Lu : ' + escapeHtml(e.txt.trim() || 'rien de lisible') : ''}</em></button>`,
       )
       .join('') ||
       `<div class="empty">${session.query.trim() ? 'Rien trouvé. Un mot mal lu peut échapper à la recherche.' : 'Écris quelques lignes dans le carnet, puis reviens ici.'}</div>`) +

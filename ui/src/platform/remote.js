@@ -16,12 +16,23 @@ import {
   habitWeek,
   habitWeekHead,
 } from '../habits/view.js';
-import { addTranslations, dayNames, longDayNames, monthNames, translateTree } from '../i18n/language.js';
+import {
+  addTranslations,
+  dayNames,
+  dayNumber,
+  isTranslated,
+  language,
+  longDayNames,
+  monthNames,
+  translate,
+  translateTree,
+} from '../i18n/language.js';
+import { LANGUAGES } from '../i18n/languages.js';
 import { boundsOf, inkOf, readTextOf, renderInk, renderStroke } from '../ink/strokes.js';
 import { inkBottom, renderZone } from '../ink/zones.js';
 import { groupMeetings, openTasksOf } from '../meetings/meetings.js';
 import { notebookName, placeLabel, placeName } from '../notebooks/names.js';
-import { activePlaces, allPlaces } from '../notebooks/places.js';
+import { activePlaces, allPlaces, shownPlaces } from '../notebooks/places.js';
 import { currentDate, remote } from './env.js';
 import { refreshSearch, renderHits } from '../reading/search.js';
 import { renderFontPicker } from '../settings/font-picker.js';
@@ -154,13 +165,19 @@ export function connectRemote() {
       taskHistory,
       tasksOfDay,
       tasksOfWeek,
+      dayNumber,
+      isTranslated,
+      languages: LANGUAGES,
+      languageCode: () => language,
+      shownPlaces,
+      translate,
       translateTree,
       weekLabel,
       weekOf,
       whenLabel,
       whenOf,
     });
-    addTranslations(remote.translations, []);
+    addTranslations('en', remote.translations);
     applyPendingOperations();
     // New data: keep the notebook and the page open on this device
     window.folio = {

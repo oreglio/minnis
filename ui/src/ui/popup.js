@@ -1,9 +1,10 @@
 import { session } from '../state/session.js';
 import { renderSyncPopup, renderUpdatePopup } from '../sync/status.js';
 import { calendarsPopup, dayPopup, notebookDatePopup, timePopup } from './popups/dates.js';
-import { habitPopup, habitTargetPopup, habitsPlacePopup, moveHabitPopup } from './popups/habits.js';
+import { habitPopup, habitTargetPopup, moveHabitPopup } from './popups/habits.js';
 import { duplicatePopup, moveToNotebookPopup, notebooksPopup } from './popups/notebooks.js';
 import { archivePlacePopup, deletePlacesPopup, namePopup, placePickerPopup } from './popups/places.js';
+import { languagePopup, sectionsPopup } from './popups/settings.js';
 import {
   editTextPopup,
   kindPopup,
@@ -25,7 +26,6 @@ const popups = {
   time: timePopup,
   date: notebookDatePopup,
   ag: calendarsPopup,
-  hbv: habitsPlacePopup,
   hab: habitPopup,
   dup: duplicatePopup,
   mv: moveToNotebookPopup,
@@ -35,6 +35,8 @@ const popups = {
   pick: placePickerPopup,
   hbto: () => (session.popup.how ? moveHabitPopup() : habitTargetPopup()),
   sync: renderSyncPopup,
+  sec: sectionsPopup,
+  lang: languagePopup,
   maj: renderUpdatePopup,
 };
 

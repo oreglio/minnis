@@ -24,12 +24,6 @@ export const habitsActions = {
   hbv(k) {
     state.hbv = k ? 1 : 0;
     state.hbt = k == 2 ? 1 : 0;
-    session.popup = null;
-  },
-  hbp0() {
-    session.popup = {
-      t: 'hbv',
-    };
   },
   hbto(id) {
     session.popup = {

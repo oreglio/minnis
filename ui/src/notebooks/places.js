@@ -33,3 +33,10 @@ export const notebookWeeks = () => {
   for (let m = mondayOf(b.from); m <= b.to && l.length < 530; m = addDays(m, 7)) l.push(m);
   return l;
 };
+
+// Sections hidden in Settings. Nothing is erased: a task keeps its project, and all comes back with them.
+export const showsProjects = () => !state.hp;
+export const showsNotebooks = () => !state.hc;
+export const shownPlaces = c => (c == 'P' && !showsProjects() ? [] : activePlaces(c));
+// Other notebooks to offer, for a copy or a move
+export const hasOtherNotebooks = () => showsNotebooks() && activeNotebooks().length > 1;

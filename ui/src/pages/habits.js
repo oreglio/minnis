@@ -25,7 +25,7 @@ import { monthNames } from '../i18n/language.js';
 import { readTextOf, renderInk } from '../ink/strokes.js';
 import { renderEmptyLine } from '../ink/zones.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
-import { activeNotebooks } from '../notebooks/places.js';
+import { hasOtherNotebooks } from '../notebooks/places.js';
 import { remote } from '../platform/env.js';
 import { isBeingRead } from '../reading/convert.js';
 import { shortDate, weekLabel } from '../state/date-labels.js';
@@ -62,7 +62,7 @@ export const habitsPages = {
       })
       .join(
         '',
-      )}</div>${remote ? '' : `<h3 class="air">Réglages</h3>${habitSettings(h)}<div class="ps hfin">${pausedSince(h) ? '' : renderPill('Mettre en pause', 'hpz|' + id)}${activeNotebooks().length > 1 ? renderPill('Autre carnet ▾', 'hbto|' + id) : ''}${renderPill('Supprimer', 'hbdel|' + id)}</div>`}`;
+      )}</div>${remote ? '' : `<h3 class="air">Réglages</h3>${habitSettings(h)}<div class="ps hfin">${pausedSince(h) ? '' : renderPill('Mettre en pause', 'hpz|' + id)}${hasOtherNotebooks() ? renderPill('Autre carnet ▾', 'hbto|' + id) : ''}${renderPill('Supprimer', 'hbdel|' + id)}</div>`}`;
   },
   hab(a) {
     const T = state.today,
@@ -122,7 +122,7 @@ export const habitsPages = {
               .join('') || '<div class="empty">Aucune habitude ce mois-ci.</div>'
           }</div>`) +
       (pg > 1 || session.habitSelection
-        ? `<div class="bar" style="height:calc(26*var(--u))">${!session.habitSelection ? '' : `<div class="ps hba">${session.habitSelection.size ? `<b class="ct">${session.habitSelection.size}${pg > 1 ? '' : ` sélectionnée${session.habitSelection.size > 1 ? 's' : ''}`}</b>${renderPill('✕', 'hbno')}${activeNotebooks().length > 1 ? renderPill('Copier ▾', 'hbmp|c') + renderPill('Déplacer ▾', 'hbmp|m') : ''}${renderPill('Aa', 'hbtx')}${renderPill('Supprimer', 'hbdm')}` : `<span class="ct">Touche les habitudes à choisir</span>${renderPill('Tout sélectionner', 'hbal|' + l.map(h => h.id))}`}</div>`}${pg > 1 ? `<div class="ps pgn">${renderPill('‹', 'hbp|' + Math.max(0, p - 1))}<span>${p + 1} / ${pg}</span>${renderPill('›', 'hbp|' + Math.min(pg - 1, p + 1))}</div>` : ''}</div>`
+        ? `<div class="bar" style="height:calc(26*var(--u))">${!session.habitSelection ? '' : `<div class="ps hba">${session.habitSelection.size ? `<b class="ct">${session.habitSelection.size}${pg > 1 ? '' : ` sélectionnée${session.habitSelection.size > 1 ? 's' : ''}`}</b>${renderPill('✕', 'hbno')}${hasOtherNotebooks() ? renderPill('Copier ▾', 'hbmp|c') + renderPill('Déplacer ▾', 'hbmp|m') : ''}${renderPill('Aa', 'hbtx')}${renderPill('Supprimer', 'hbdm')}` : `<span class="ct">Touche les habitudes à choisir</span>${renderPill('Tout sélectionner', 'hbal|' + l.map(h => h.id))}`}</div>`}${pg > 1 ? `<div class="ps pgn">${renderPill('‹', 'hbp|' + Math.max(0, p - 1))}<span>${p + 1} / ${pg}</span>${renderPill('›', 'hbp|' + Math.min(pg - 1, p + 1))}</div>` : ''}</div>`
         : '')
     );
   },

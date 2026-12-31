@@ -64,7 +64,8 @@ export const dayStrip = (monday, target, selected) => {
   return `<div class="days">${arrow(-7, 'Semaine précédente', '‹')}${weekDays(monday).map(dayButton).join('')}${arrow(7, 'Semaine suivante', '›')}</div>`;
 };
 export const weekDays = monday => [0, 1, 2, 3, 4, 5, 6].map(n => addDays(monday, n));
-export const dayTitle = day => `${app.longDayNames[parseDate(day).getDay()]} ${parseDate(day).getDate()}`;
+export const dayTitle = day =>
+  `${app.longDayNames[parseDate(day).getDay()]} ${app.dayNumber(parseDate(day).getDate())}`;
 export const monthName = day => app.monthNames[parseDate(day).getMonth()];
 
 // The handwritten page behind a task, a meeting or a project

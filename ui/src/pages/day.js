@@ -1,12 +1,12 @@
+import { longDayNames } from '../i18n/language.js';
 import { habitsOfDay } from '../habits/habits.js';
 import { habitColumn, habitStrip, habitStripHeight } from '../habits/view.js';
-import { longDayNames, monthNames } from '../i18n/language.js';
 import { renderInk } from '../ink/strokes.js';
 import { extraLines, lineCount, lineKey, renderEmptyLine } from '../ink/zones.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
-import { activePlaces } from '../notebooks/places.js';
+import { shownPlaces } from '../notebooks/places.js';
 import { PAGE_WIDTH, remote } from '../platform/env.js';
-import { shortDay, weekLabel } from '../state/date-labels.js';
+import { longDate, longDay, shortDay, weekLabel } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { currentNotebook, state } from '../state/store.js';
 import {
@@ -89,8 +89,8 @@ export const dayPages = {
       w = one ? PAGE_WIDTH - 20 : 190;
     return (
       renderHeader(
-        `${weekLabel(d)} / ${parseDate(d).getDate()} ${monthNames[parseDate(d).getMonth()].toUpperCase()} ${parseDate(d).getFullYear()}`,
-        d == n0 ? 'Aujourd’hui' : longDayNames[parseDate(d).getDay()] + ' ' + parseDate(d).getDate(),
+        `${weekLabel(d)} / ${longDate(d).toUpperCase()}`,
+        d == n0 ? 'Aujourd’hui' : longDay(d),
         `${longDayNames[parseDate(d).getDay()]} / ${dn.length} faite${dn.length > 1 ? 's' : ''} sur ${al.length}`,
         d == n0
           ? ''
@@ -162,7 +162,7 @@ export const dayPages = {
     const kd = lt(dc, 2),
       dh = kd ? kd + 1 : 0,
       cards =
-        activePlaces('P').length && fit(303) - 1 >= Math.max(lt(rest, 3) + dh, lt(ms, 2) + lt(nn, 2) + 2),
+        shownPlaces('P').length && fit(303) - 1 >= Math.max(lt(rest, 3) + dh, lt(ms, 2) + lt(nn, 2) + 2),
       n = fit(cards ? 303 : 378) - 1,
       tl = n + 1 - dh;
     // Half and half; a short list leaves its lines to the other
@@ -182,7 +182,7 @@ export const dayPages = {
         b > 0 || extraLines(lineKey(q, d)) > 0
           ? renderSection(l, k, f, q, d, '', w, Math.max(1, b - plus(o)), 1)
           : renderPaged(l, k, f);
-    const pj = activePlaces('P')
+    const pj = shownPlaces('P')
       .map(c => [
         c,
         sortTasks(
@@ -194,7 +194,7 @@ export const dayPages = {
       .slice(0, 4);
     return (
       renderHeader(
-        `${weekLabel(d)} / ${parseDate(d).getDate()} ${monthNames[parseDate(d).getMonth()].toUpperCase()} ${parseDate(d).getFullYear()}`,
+        `${weekLabel(d)} / ${longDate(d).toUpperCase()}`,
         'Aujourd’hui',
         session.message
           ? session.message + ' &nbsp;<button data-a="undo"><b>Annuler</b></button>'
@@ -273,8 +273,8 @@ export const dayPages = {
       late = al.filter(i => !i.done && i.due < state.today).length;
     return (
       renderHeader(
-        `${weekLabel(d)} / ${parseDate(d).getDate()} ${monthNames[parseDate(d).getMonth()].toUpperCase()} ${parseDate(d).getFullYear()}`,
-        d == state.today ? 'Aujourd’hui' : longDayNames[parseDate(d).getDay()] + ' ' + parseDate(d).getDate(),
+        `${weekLabel(d)} / ${longDate(d).toUpperCase()}`,
+        d == state.today ? 'Aujourd’hui' : longDay(d),
         d == state.today
           ? longDayNames[parseDate(d).getDay()] +
               (late

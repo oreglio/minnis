@@ -60,7 +60,7 @@ test('pages et sujets passent par le registre pour déclencher une action', () =
 });
 
 test('un fichier reste lisible d’une traite', () => {
-  for (const file of files.filter(name => name !== 'i18n/en.js')) {
+  for (const file of files.filter(name => !name.startsWith('i18n/'))) {
     const lines = readFileSync(join(source, file), 'utf8').split('\n').length;
     assert.ok(lines <= 460, `${relative(source, join(source, file))} : ${lines} lignes, à découper`);
   }

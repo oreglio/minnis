@@ -1,4 +1,5 @@
 import { language } from '../i18n/language.js';
+import { LANGUAGES } from '../i18n/languages.js';
 import { renderZone } from '../ink/zones.js';
 import { escapeHtml } from '../lib/text.js';
 import { newsPages } from '../news/pages.js';
@@ -25,7 +26,7 @@ export const settingsPages = {
   },
   // news|<page>
   news(a) {
-    const lang = language == 'en' ? 'en' : 'fr',
+    const lang = language == 'fr' ? 'fr' : 'en',
       pages = newsPages(lang),
       p = Math.min(Math.max(+a || 0, 0), pages.length - 1);
     return (
@@ -39,7 +40,7 @@ export const settingsPages = {
   },
   cfg() {
     if (remote) return renderHeader('MINNIS', 'Réglages', '') + remote.renderSettings();
-    const o = (k, l) => l.map(([v, t]) => renderPill(t, `cfg|${k}|${v}`, (state[k] || 'fr') == v)).join(''),
+    const o = (k, l) => l.map(([v, t]) => renderPill(t, `cfg|${k}|${v}`, state[k] == v)).join(''),
       L = (t, h) => `<div class="ln"><b>${t}</b><div class="ps">${h}</div></div>`,
       G = (t, x, h) => `<section class="grp"><h3>${t} <span>${x}</span></h3>${h}</section>`,
       f = native?.fast(),
@@ -89,20 +90,8 @@ export const settingsPages = {
         '',
         L(
           'Langue',
-          o('lang', [
-            ['fr', 'Français'],
-            ['en', 'English'],
-          ]) +
-            renderPill(
-              (state.hbv
-                ? state.hbt
-                  ? 'Habitudes : onglet en bas'
-                  : 'Habitudes : dans Tâches'
-                : 'Habitudes : masquées') + ' ▾',
-              'hbp0',
-              state.hbv,
-              'end',
-            ),
+          renderPill(`<span class="raw">${LANGUAGES[language].name}</span>&nbsp;▾`, 'lang') +
+            renderPill('Sections ▾', 'sec', 0, 'end'),
         ) +
           L(
             'Barre',

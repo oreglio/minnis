@@ -74,7 +74,7 @@ export const applyMove = (x, o, at, day, pend) => {
   )
     return;
   const L = Object.keys(x.names)
-      .filter(k => !x.names[k].arch)
+      .filter(k => /^[BP]/.test(k) && !x.names[k].arch)
       .sort(),
     w = typeof o.q == 'string' && o.q[0] == 'W',
     q = o.q === '' ? '' : day(w ? o.q.slice(1) : o.q) ? (w ? 'W' + mondayOf(o.q.slice(1)) : o.q) : null;
@@ -116,7 +116,7 @@ export const applyOperation = (o, pend) => {
     }
   } else if (x && o.a == 'add' && ['t', 'd', 'n'].includes(o.k) && typeof o.t == 'string' && o.t.trim()) {
     const L = Object.keys(x.names)
-        .filter(k => !x.names[k].arch)
+        .filter(k => /^[BP]/.test(k) && !x.names[k].arch)
         .sort(),
       p = requestedPlace(x, o),
       place = L.includes(p) ? p : null,

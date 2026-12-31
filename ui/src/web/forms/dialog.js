@@ -1,5 +1,5 @@
 import { app } from '../app.js';
-import { isEnglish } from '../language.js';
+import { isTranslated, say } from '../language.js';
 
 // A message that stays until it is closed
 export const warn = (text, lines = []) => {
@@ -17,9 +17,9 @@ export const warn = (text, lines = []) => {
 };
 export const warnNotSaved = () =>
   warn(
-    isEnglish()
-      ? 'Not saved: this device refused to store it and there is no network. Your text is still here, try again.'
-      : 'Pas enregistré : cet appareil refuse de le garder et il n’y a pas de réseau. Ton texte est toujours là, réessaie.',
+    say(
+      'Cet appareil refuse de garder ce texte, et il n’y a pas de réseau. Ton texte est toujours là, réessaie.',
+    ),
   );
 
 export const isDialogOpen = () => !!document.querySelector('.add');
@@ -53,7 +53,7 @@ export const openDialog = (content, submit) => {
       },
     );
   };
-  if (app.state.lang == 'en') app.translateTree(box);
+  if (isTranslated()) app.translateTree(box);
   document.body.append(box);
   (form.elements.t || form.querySelector('[name=q]:checked'))?.focus();
   return { box, form, close };

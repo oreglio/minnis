@@ -2,7 +2,7 @@
 // They stay in the queue until the tablet confirms them.
 import { app } from '../app.js';
 import { warn, warnNotSaved } from '../forms/dialog.js';
-import { isEnglish } from '../language.js';
+import { say } from '../language.js';
 import { toHex } from '../vault/code.js';
 import { sealRequest } from '../vault/crypto.js';
 import { database, transaction } from '../vault/database.js';
@@ -88,9 +88,7 @@ export const settleQueue = doneIds => {
   }
   if (lost.length)
     warn(
-      isEnglish()
-        ? 'Waited more than 30 days, the tablet never received:'
-        : 'En attente depuis plus de 30 jours, jamais reçu par la tablette :',
-      lost.map(entry => '• ' + (entry.request.t || (isEnglish() ? 'a change' : 'une modification'))),
+      say('En attente depuis plus de 30 jours, jamais reçu par la tablette :'),
+      lost.map(entry => '• ' + (entry.request.t || say('une modification'))),
     );
 };

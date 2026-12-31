@@ -1,14 +1,15 @@
+import { knownLanguage } from '../i18n/languages.js';
 import { canFocus, isInUltrafocus, paintFocus, ultrafocusItems } from '../focus/focus.js';
 import { hasHabitTab } from '../habits/habits.js';
-import { language, monthNames, setLanguage, translateTree, translationObserver } from '../i18n/language.js';
+import { isTranslated, setLanguage, translateTree, translationObserver } from '../i18n/language.js';
 import { applyFonts } from '../ink/strokes.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
 import { createNextMeetings } from '../meetings/meetings.js';
-import { activePlaces, notebookWeeks } from '../notebooks/places.js';
+import { activePlaces, notebookWeeks, showsProjects } from '../notebooks/places.js';
 import { pages } from '../pages/index.js';
 import { reportZones } from '../platform/android.js';
 import { native, remote, root } from '../platform/env.js';
-import { shortDay, weekLabel } from '../state/date-labels.js';
+import { shortDay, shortDayAndMonth, weekLabel } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { currentNotebook, save, state } from '../state/store.js';
 import { orderKey } from '../tasks/queries.js';
@@ -29,19 +30,27 @@ export const renderSafely = () => {
     paintPage();
   }
 };
+const renderProjectRail = (n, a) =>
+  showsProjects()
+    ? `<b><button class="rt ${n == 'hub' && a[0] == 'P' ? 'on' : ''}" data-a="hub|P">PROJETS</button></b><div class="rl" id="rp">${activePlaces(
+        'P',
+      )
+        .map(k => renderPill(k, goTo('proj', k), a == k))
+        .join('')}${renderPill('+', 'name|+P', 0, 'dim')}</div>`
+    : '';
 // The "List" view no longer exists: an old state or a way back leading to it opens the day
 export const paintPage = () => {
   if (state.view[0] == 'list') state.view = ['day', state.view[1]];
   if (remote) applyFonts();
   else createNextMeetings();
-  setLanguage(state.lang == 'en' ? 'en' : 'fr');
+  setLanguage(knownLanguage(state.lang));
   if (state.view[0] == 'ult' && (remote || !ultrafocusItems().length)) state.view = ['day', state.today];
   const [n, a] = state.view,
     ws = notebookWeeks();
   if (remote?.isPhone()) {
     remote.renderPhone(
       root,
-      language == 'en'
+      isTranslated()
         ? () => {
             translateTree(root);
             translationObserver.takeRecords();
@@ -91,13 +100,7 @@ export const paintPage = () => {
     .map(k => renderPill(k, goTo('bl', k), a == k))
     .join(
       '',
-    )}${renderPill('+', 'name|+B', 0, 'dim')}</div><b><button class="rt ${n == 'hub' && a[0] == 'P' ? 'on' : ''}" data-a="hub|P">PROJETS</button></b><div class="rl" id="rp">${activePlaces(
-    'P',
-  )
-    .map(k => renderPill(k, goTo('proj', k), a == k))
-    .join(
-      '',
-    )}${renderPill('+', 'name|+P', 0, 'dim')}</div></nav>${session.moveMode ? `<div class="mb"><b>${session.moveMessage || (session.movePicks.size ? `${session.movePicks.size} choisie${session.movePicks.size > 1 ? 's' : ''} : où ${session.movePicks.size > 1 ? 'les' : 'la'} mettre ?` : 'Touche une ligne, puis sa destination. − supprime')}</b>${session.movePicks.size == 1 && orderKey() ? '<button class="p" data-a="ord|-1" aria-label="Monter">↑</button><button class="p" data-a="ord|1" aria-label="Descendre">↓</button>' : ''}${session.movePicks.size ? ([...session.movePicks].some(q => q[0] == 'i') ? '<button class="p" data-a="pkok">Fait</button>' : '') + (session.movePicks.size > 1 && !session.moveCount && canFocus() && [...session.movePicks].every(q => q.split('|')[1] == state.book) ? '<button class="p" data-a="fopk">Focus</button>' : '') + '<button class="p" data-a="pkdel">Supprimer</button>' : ''}${session.moveCount > 0 ? '<button class="p an" data-a="undo">Annuler</button>' : ''}<button class="p on end" data-a="rmend">Terminé</button></div>` : ''}${
+    )}${renderPill('+', 'name|+B', 0, 'dim')}</div>${renderProjectRail(n, a)}</nav>${session.moveMode ? `<div class="mb"><b>${session.moveMessage || (session.movePicks.size ? `${session.movePicks.size} choisie${session.movePicks.size > 1 ? 's' : ''} : où ${session.movePicks.size > 1 ? 'les' : 'la'} mettre ?` : 'Touche une ligne, puis sa destination. − supprime')}</b>${session.movePicks.size == 1 && orderKey() ? '<button class="p" data-a="ord|-1" aria-label="Monter">↑</button><button class="p" data-a="ord|1" aria-label="Descendre">↓</button>' : ''}${session.movePicks.size ? ([...session.movePicks].some(q => q[0] == 'i') ? '<button class="p" data-a="pkok">Fait</button>' : '') + (session.movePicks.size > 1 && !session.moveCount && canFocus() && [...session.movePicks].every(q => q.split('|')[1] == state.book) ? '<button class="p" data-a="fopk">Focus</button>' : '') + '<button class="p" data-a="pkdel">Supprimer</button>' : ''}${session.moveCount > 0 ? '<button class="p an" data-a="undo">Annuler</button>' : ''}<button class="p on end" data-a="rmend">Terminé</button></div>` : ''}${
     session.moveMode
       ? `<div class="ft dd"><span>${session.movePicks.size ? 'Vers' : 'Voir'}</span><div class="dl" id="dl">${Array.from(
           {
@@ -107,9 +110,7 @@ export const paintPage = () => {
         )
           .map((d, i) =>
             renderPill(
-              i
-                ? shortDay(d) + (parseDate(d).getDate() == 1 ? ' ' + monthNames[parseDate(d).getMonth()] : '')
-                : 'Auj.',
+              i ? (parseDate(d).getDate() == 1 ? shortDayAndMonth(d) : shortDay(d)) : 'Auj.',
               goTo('day', d),
               !session.movePicks.size && n == 'day' && a == d,
             ),
@@ -163,7 +164,7 @@ export const paintPage = () => {
       }
     }
   remote?.adaptPage(root);
-  if (language == 'en') {
+  if (isTranslated()) {
     translateTree(root);
     translationObserver.takeRecords();
   }
@@ -188,9 +189,16 @@ export const paintPage = () => {
       i = j < 0 ? ws.length - 1 : j;
     const place = () => (rw.scrollTop = rw.children[i].offsetTop - rw.children[0].offsetTop);
     place();
-    // On the very first start the page is drawn before it has its width: again once it does
-    const width = innerWidth;
-    addEventListener('resize', () => innerWidth != width && rw.isConnected && place(), { once: true });
+    // The page can be drawn before it has its final size, on the very first start or while Android hides
+    // its bars: again once it does
+    let width = rw.clientWidth;
+    const resized = new ResizeObserver(() => {
+      if (!rw.isConnected) return resized.disconnect();
+      if (rw.clientWidth == width) return;
+      width = rw.clientWidth;
+      place();
+    });
+    resized.observe(rw);
   }
   session.justAdded = 0;
   save();

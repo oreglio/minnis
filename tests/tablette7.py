@@ -66,7 +66,7 @@ if True:
     def ouvrir(p): global PKG, g, ev; PKG = p; start(); g = page(); ev = g.evaluate; time.sleep(1)
     T = db()['meta']['today']; J = lambda n: str(dt.date.fromisoformat(T) + dt.timedelta(n)); L = str(dt.date.fromisoformat(T) - dt.timedelta(dt.date.fromisoformat(T).weekday()))
     trait = lambda i, x=0: {'i': i, 'p': [x, 20, x+8, 4, x+16, 20.5, x+24, 8]}; gras = lambda i: {**trait(i, 40), 'w': 3}; texte = lambda t, i=1: {'i': i, 't': t, 'x': 0, 'y': 15, 's': 17}
-    reglages = {'n': 5000, 'pw': 1.6, 'bg': 'dots', 'rh': 26, 'side': 'L', 'lang': 'fr', 'wn': 'jan1', 'fn': 'inter', 'fw': 'plexc', 'cap': 4, 'aa': True, 'bold': 1, 'hdn': True, 'hbf': '', 'hbv': 1, 'hbt': 1, 'pen': 1, 'ag': {'12': None}, 'agx': ['c1|77'], 'fo': {'d': T, 'b': 'c1', 'l': ['1', '3']}, 'rec': [], 'ops': ['a'*32 + '@1798000000000'],
+    reglages = {'n': 5000, 'pw': 1.6, 'bg': 'dots', 'rh': 26, 'side': 'L', 'lang': 'fr', 'wn': 'jan1', 'wv': 'y', 'hp': '1', 'hc': '1', 'fn': 'inter', 'fw': 'plexc', 'cap': 4, 'aa': True, 'bold': 1, 'hdn': True, 'hbf': '', 'hbv': 1, 'hbt': 1, 'pen': 1, 'ag': {'12': None}, 'agx': ['c1|77'], 'fo': {'d': T, 'b': 'c1', 'l': ['1', '3']}, 'rec': [], 'ops': ['a'*32 + '@1798000000000'],
         'inbox': [{'id': 4000, 'e': [trait(1), gras(2)], 'd': T, 'b': 'c1'}, {'id': 4001, 'e': [texte('idée tapée & notée')], 'd': J(-3), 'b': 'c2'}],
         'books': [{'id': 'c1', 'n': {'t': 'Travail'}}, {'id': 'c2', 'n': {'e': [trait(1), trait(2, 30)], 'tx': {'s': '8.0.8', 't': 'Perso'}, 'tv': 1}}, {'id': 'c3', 'n': {'t': 'Vieux carnet'}, 'arch': J(-90)}]}
     P = {'meta': {**db()['meta'], **reglages}}
@@ -78,7 +78,7 @@ if True:
         long = [trait(i, i % 300) if i % 9 else {**trait(i, i % 300), 'w': 3} for i in range(1, 251)]
         for c in range(3): P[f'{b}/z/m1/{c}'] = long[c*100:c*100+100]
         P[f'{b}/z/i1/0'] = [trait(1), texte('note tapée', 2)]; P[f'{b}/z/P01/0'] = [trait(1), {'i': 2, 'p': [5, 900, 50, 905]}]; P[f'{b}/z/B01/0'] = [trait(1)]; P[f'{b}/z/rev{L}/0'] = [trait(1)]
-        X = {'names': {'B01': {'t': 'À trier'}, 'B02': {'e': [trait(1)]}, 'B03': {'t': 'Du téléphone', 'o': 'a' * 32}, 'P01': {'e': [trait(1)], 'tx': {'s': '8.0.24', 't': 'Site'}, 'tv': 1}, 'P02': {'t': 'Fini', 'arch': J(-10)}}, 'zt': {'m1': T, 'i1': T, 'P01': J(-2)}, 'ocr': {'x1': {'sig': '8.0.24,8.30.54', 't': 'acheter du pain', 'a': 'acheter du bain'}, 'zm1': {'sig': '8.1.25', 't': 'compte rendu'}},
+        X = {'names': {'B01': {'t': 'À trier'}, 'B02': {'e': [trait(1)]}, 'B03': {'t': 'Du téléphone', 'o': 'a' * 32}, 'P01': {'e': [trait(1)], 'tx': {'s': '8.0.24', 't': 'Site'}, 'tv': 1}, 'P02': {'t': 'Fini', 'arch': J(-10)}, 'W' + L: {'e': [trait(1), trait(2, 30)]}, 'W2027-01-18': {'e': [trait(1)], 'tx': {'s': '8.0.24', 't': 'Séminaire'}, 'tv': 1}}, 'zt': {'m1': T, 'i1': T, 'P01': J(-2)}, 'ocr': {'x1': {'sig': '8.0.24,8.30.54', 't': 'acheter du pain', 'a': 'acheter du bain'}, 'zm1': {'sig': '8.1.25', 't': 'compte rendu'}},
             'ln': {'d|' + T: 2}, 'zp': {'m1': 3}, 'ord': {'d|' + T: [9, 1, 2]}, 'hab': {'h90': {'id': 'h90', 'e': [trait(1)], 'days': [1, 2, 3, 4, 5], 'from': J(-30), 'to': None, 'log': {J(-1): 1, T: 1}}, 'h91': {'id': 'h91', 'e': [texte('Lire')], 'days': [0, 6], 'from': J(-60), 'to': J(-5), 'log': {}, 'off': [[J(-50), J(-40)], [J(-20), None]]}}}
         for f, v in X.items(): P[f'{b}/x/{f}'] = v
     [carnet(b) for b in ('c1', 'c2', 'c3')]
@@ -99,6 +99,6 @@ if True:
         F = (f,) if isinstance(f, str) else f; q = lambda d: {x: v for x, v in d.items() if any(y in x for y in F)}; e = ecart(q(A), q(B)); ok(f'importé : {t} ({len(q(A))})', q(A) and not e, e[:3])
     ok('rien en plus, rien en moins', set(A) == set(B), set(A) ^ set(B)); err = []
     ev("window.addEventListener('error',e=>(window.ER??=[]).push(e.message)),0")
-    for v in ('home|', 'day|' + T, 'week|' + L, 'cal|' + T, 'all|', 'notes|', 'meets|', 'meet|m1', 'item|1', 'proj|P01', 'bl|B01', 'rev|' + L, 'hab|', 'habit|h90', 'books|', 'inbox|', 'find|', 'cfg|'): ev("v=>{const b=document.createElement('button');b.dataset.a='go|'+v;document.body.append(b);b.click();b.remove()}", v); time.sleep(.12)
+    for v in ('home|', 'day|' + T, 'week|' + L, 'wks|', 'cal|' + T, 'all|', 'notes|', 'meets|', 'meet|m1', 'item|1', 'proj|P01', 'bl|B01', 'rev|' + L, 'hab|', 'habit|h90', 'books|', 'inbox|', 'find|', 'cfg|'): ev("v=>{const b=document.createElement('button');b.dataset.a='go|'+v;document.body.append(b);b.click();b.remove()}", v); time.sleep(.12)
     ok('tous les écrans s’ouvrent', not ev('window.ER||null') and ev("!!document.querySelector('#dev .pg')"), ev('window.ER||null')); ok('et n’ont rien changé', not ecart(A, db()), ecart(A, db())[:3])
     nom2, C = exporter('Minnis'); ok('exportées de nouveau par Minnis : identiques', C and not ecart(A, C), ecart(A, C)[:3] if C else nom2); log = sh('logcat -d -s Folio:* AndroidRuntime:E'); bad = [l for l in log.splitlines() if ' E ' in l]; ok('journal sans erreur', not bad, bad[:5])

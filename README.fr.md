@@ -48,7 +48,9 @@ Ouvre ensuite `app/src/main/assets/index.html` : c'est toute l'app, avec des exe
 
 Pas besoin d'`adb` : certains firmwares Viwoods semblent le bloquer (`not support command`).
 
-Cet APK n'a pas de synchro et ne se met pas à jour seul : télécharge la nouvelle version et installe-la par-dessus, tes notes restent. Pour la synchro avec ton téléphone, construis la tienne.
+**Mises à jour** : à partir de la version 0.44, ouvre Réglages, puis Mises à jour. Minnis demande la dernière version à GitHub, et Android te demande avant de l'installer. Il ne vérifie que quand tu le demandes, sauf si tu choisis une fois par jour. Tu as une version plus ancienne ? Télécharge la 0.44 une fois et installe-la par-dessus : tes notes restent.
+
+Cet APK n'a pas de synchro. Pour la synchro avec ton téléphone, construis la tienne.
 
 ### La construire soi-même
 

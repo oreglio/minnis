@@ -1,10 +1,9 @@
-import { longDayNames, monthNames } from '../i18n/language.js';
 import { boundsOf, renderInk, renderStroke, resolveInk } from '../ink/strokes.js';
-import { mondayOf, parseDate } from '../lib/dates.js';
+import { mondayOf } from '../lib/dates.js';
 import { notebookName, placeNameIn } from '../notebooks/names.js';
-import { activeNotebooks } from '../notebooks/places.js';
+import { activeNotebooks, hasOtherNotebooks, showsNotebooks, showsProjects } from '../notebooks/places.js';
 import { PAGE_WIDTH } from '../platform/env.js';
-import { shortDay } from '../state/date-labels.js';
+import { longDayAndMonth, shortDay } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { notebookData, state } from '../state/store.js';
 import { inboxHere, recentNotes, todayEverywhere } from '../tasks/queries.js';
@@ -21,14 +20,13 @@ export const homePages = {
       n = Math.floor(270 / state.rh),
       R = recentNotes(),
       N = inboxHere().length,
-      cut2 = !session.showAllNow && l.length > n,
-      D8 = parseDate(d);
+      cut2 = !session.showAllNow && l.length > n;
     const vis = cut2 ? l.slice(0, n - 1) : l;
     return (
       renderHeader(
         '',
         'Accueil',
-        `${session.message || `${longDayNames[D8.getDay()]} ${D8.getDate()} ${monthNames[D8.getMonth()]}`}${session.message && !/^Écris/.test(session.message) ? ' &nbsp;<button data-a="undo"><b>Annuler</b></button>' : ''}`,
+        `${session.message || `${longDayAndMonth(d)}`}${session.message && !/^Écris/.test(session.message) ? ' &nbsp;<button data-a="undo"><b>Annuler</b></button>' : ''}`,
       ) +
       `
  <h3>Noter vite <span style="margin-left:auto">${N ? `<button class="more" data-a="go|inbox|"><b>À ranger : ${N} ›</b></button>` : 'à ranger plus tard'}</span></h3><div class="qk"><svg class="zone" data-new="q||" viewBox="0 0 ${PAGE_WIDTH - 58} 30" role="img" aria-label="Écrire une note rapide"><rect width="${PAGE_WIDTH - 58}" height="30" fill="#fff" fill-opacity="0"/></svg><button class="p on" data-a="keepq">Garder</button></div>
@@ -64,7 +62,7 @@ export const homePages = {
     }
     const x = notebookData(session.inboxChoice.b),
       c = Object.keys(x.names)
-        .filter(k => /^[PB]/.test(k) && !x.names[k].arch)
+        .filter(k => (showsProjects() ? /^[PB]/ : /^B/).test(k) && !x.names[k].arch)
         .sort((a, b) => (b[0] == 'P') - (a[0] == 'P') || a.localeCompare(b)),
       n = Math.floor(180 / state.rh),
       ln = (t, h, x = '') => `<div class="ln ${x}"><b>${t}</b>${h}</div>`,
@@ -87,13 +85,17 @@ export const homePages = {
      ['d', 'Décision'],
      ['n', 'Note'],
    ]),
- )}${ln(
-   'Carnet',
-   opts(
-     'b',
-     A.map(b => [b.id, notebookName(b, 11)]),
-   ),
- )}${ln(
+ )}${
+   showsNotebooks()
+     ? ln(
+         'Carnet',
+         opts(
+           'b',
+           A.map(b => [b.id, notebookName(b, 11)]),
+         ),
+       )
+     : ''
+ }${ln(
    'Quand',
    opts('due', [
      ['0', 'Aujourd’hui'],
@@ -116,7 +118,7 @@ export const homePages = {
        : session.inboxChoice.due == '1'
          ? 'Demain'
          : 'Aujourd’hui',
-   A.length > 1
+   hasOtherNotebooks()
      ? notebookName(
          A.find(b => b.id == session.inboxChoice.b),
          8.5,
