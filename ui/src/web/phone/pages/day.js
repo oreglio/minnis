@@ -90,7 +90,10 @@ export const dayPages = {
       days.map(day => section(dayTitle(day), taskRows(visible(tasksOf(day))))).join('') +
       section('Décisions prises', taskRows(decisions));
     return (
-      pageTitle('Ma semaine', weekRange(monday) + (canHide && all.length ? app.doneToggle(doneCount) : '')) +
+      pageTitle(
+        state.names['W' + monday] ? app.placeName('W' + monday, 30) : 'Ma semaine',
+        weekRange(monday) + (canHide && all.length ? app.doneToggle(doneCount) : ''),
+      ) +
       weekTabs(monday, 'week') +
       dayStrip(monday, 'week') +
       (content || emptyText())

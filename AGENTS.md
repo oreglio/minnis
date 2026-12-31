@@ -11,7 +11,7 @@ Minnis is a handwritten planner for e-ink tablets. Read [CONTRIBUTING.md](CONTRI
 | A small window | `ui/src/ui/popups/` |
 | A screen on the phone | `ui/src/web/phone/pages/`, styles in `web/web.css` |
 | What the web may change | `ui/src/web/permissions.js` (what is allowed), `ui/src/web/read-only.js` (what is removed from the tablet's page) and `ui/src/sync/operations.js` (how the tablet applies it) |
-| English text | `ui/src/i18n/en.js`: the interface is written in French, then translated |
+| Text in every language | `ui/src/i18n/`: the interface is written in French, then translated. A new text goes in all the files: `ui/test/languages.test.js` names the missing ones |
 
 ## Working loop
 

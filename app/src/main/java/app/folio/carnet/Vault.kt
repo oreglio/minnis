@@ -233,21 +233,7 @@ class Courier(
             c.setRequestProperty("User-Agent", "Folio")
             c.setRequestProperty("Accept-Encoding", "identity")
             if (c.responseCode != 200) throw Refused(c.responseCode)
-            var n = 0L
-            c.inputStream.use { i ->
-                to.outputStream().use { o ->
-                    val b = ByteArray(65536)
-                    while (true) {
-                        val k = i.read(b)
-                        if (k < 0) break
-                        n += k
-                        if (n > size) throw IOException("trop long")
-                        o.write(b, 0, k)
-                        seen(n)
-                    }
-                }
-            }
-            if (n != size) throw IOException("incomplet")
+            save(c, to, size, seen)
         } finally {
             c.disconnect()
         }
@@ -291,7 +277,26 @@ class Courier(
         }
     }
 
-    private companion object {
-        const val PART = 1 shl 20
+    companion object {
+        private const val PART = 1 shl 20
+
+        /** Writes the answer into [to]: exactly [size] bytes, or an error. */
+        fun save(c: HttpURLConnection, to: File, size: Long, seen: (Long) -> Unit) {
+            var n = 0L
+            c.inputStream.use { i ->
+                to.outputStream().use { o ->
+                    val b = ByteArray(65536)
+                    while (true) {
+                        val k = i.read(b)
+                        if (k < 0) break
+                        n += k
+                        if (n > size) throw IOException("trop long")
+                        o.write(b, 0, k)
+                        seen(n)
+                    }
+                }
+            }
+            if (n != size) throw IOException("incomplet")
+        }
     }
 }

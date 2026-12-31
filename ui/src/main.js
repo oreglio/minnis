@@ -1,5 +1,5 @@
 import { registerActions } from './actions/index.js';
-import { registerEnglish } from './i18n/en.js';
+import { registerLanguages } from './i18n/index.js';
 import { listenForClicks } from './input/clicks.js';
 import { keepDraftsOnExit } from './input/drafts.js';
 import { listenForLongPress } from './input/long-press.js';
@@ -12,7 +12,7 @@ import { onRender } from './ui/refresh.js';
 import { renderSafely } from './ui/render.js';
 
 registerActions();
-registerEnglish();
+registerLanguages();
 onRender(renderSafely);
 
 loadState();

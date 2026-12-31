@@ -63,7 +63,7 @@ One exception: the two switches of the Ultrafocus note bar (`ulto`) neither save
 |---|---|
 | `link.js` | The screen that asks for the code, then the first opening |
 | `vault/` | The code, the keys, encryption, the local copy |
-| `sync/` | Receiving changes, the queue of requests, live updates |
+| `sync/` | Receiving changes, the queue of requests, live updates. Several tabs may be open: unlinking in one stops the others |
 | `permissions.js` | What the web may do |
 | `read-only.js` | On a computer: the tablet's page, without the buttons that would do nothing |
 | `phone/` | The phone screens |
@@ -73,10 +73,13 @@ It never imports the page: the two meet through `web/remote.js` (what the page a
 
 ## Adding something
 
+- **A block of Home or Today**: its name and place in `settings/my-pages.js`, its drawing in `pages/blocks.js`, its room in `pages/compose.js`. `tests/t72.py` tries many combinations: nothing may overflow, no task may disappear.
+- **A size of text**: `var(--t)` in `font-size`, which follows the size chosen in Settings. Everything else uses `var(--u)`.
 - **A screen**: a function in `pages/`, declared in `pages/index.js`, opened with `go|name|`.
 - **A button**: a function in the `actions/` file for that subject, then `renderPill('Text', 'name|argument')`.
 - **A popup**: a function in `ui/popups/`, declared in `ui/popup.js`, opened with `session.popup = { t: 'name' }`.
-- **Some text**: written in French in the code, translated in `i18n/en.js`.
+- **Some text**: written in French in the code, translated in each file of `i18n/`. `test/languages.test.js` fails while a language misses one.
+- **A language**: its line in `i18n/languages.js` (name, days, months, handwriting model), its file copied from `i18n/de.js`, and its line in `i18n/index.js`. Check it with `SHOW=de node --import ./test/browser.js --test test/languages.test.js`, which prints every sentence that holds a number or a name.
 - **A saved setting**: its default value in `fillMissingFields`, so that older backups still open.
 
 ## Tests

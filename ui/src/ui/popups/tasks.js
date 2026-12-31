@@ -2,6 +2,8 @@ import { inkOf, renderInk, renderStroke } from '../../ink/strokes.js';
 import { escapeHtml } from '../../lib/text.js';
 import { native } from '../../platform/env.js';
 import { findReadable } from '../../reading/readable.js';
+import { canReadTitle } from '../../reading/title.js';
+import { readingLine } from './reading.js';
 import { session } from '../../state/session.js';
 import { state } from '../../state/store.js';
 import { openPlaceTasks, sortTasks } from '../../tasks/queries.js';
@@ -19,7 +21,7 @@ export const kindPopup = () => {
 };
 
 export const rewritePopup = () => {
-  return `<h3>Réécrire <span>Complète, gomme avec le bouton du stylet, ou efface tout</span></h3><svg class="zone" data-name="1" viewBox="0 0 ${session.popup.b[0]} ${session.popup.b[1]}" role="img" aria-label="Réécrire la ligne" style="margin-top:calc(6*var(--u))"><rect x=".5" y=".5" width="${session.popup.b[0] - 1}" height="${session.popup.b[1] - 1}" rx="4" fill="#fff" stroke="#9a9a9a"/>${session.popup.e.map(renderStroke).join('')}</svg><div class="go">${renderPill('Annuler', 'popx')}${renderPill('Effacer tout', 'nameclr')}${renderPill('Enregistrer', 'rewok', 1)}</div>`;
+  return `<h3>Réécrire <span>Complète, gomme avec le bouton du stylet, ou efface tout</span></h3><svg class="zone" data-name="1" viewBox="0 0 ${session.popup.b[0]} ${session.popup.b[1]}" role="img" aria-label="Réécrire la ligne" style="margin-top:calc(6*var(--u))"><rect x=".5" y=".5" width="${session.popup.b[0] - 1}" height="${session.popup.b[1] - 1}" rx="4" fill="#fff" stroke="#9a9a9a"/>${session.popup.e.map(renderStroke).join('')}</svg>${readingLine()}<div class="go">${canReadTitle() ? renderPill('Aa', 'nameaa', session.popup.asText) : ''}${renderPill('Annuler', 'popx')}${renderPill('Effacer tout', 'nameclr')}${renderPill('Enregistrer', 'rewok', 1)}</div>`;
 };
 
 export const repeatPopup = () => {

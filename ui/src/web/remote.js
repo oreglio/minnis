@@ -8,7 +8,14 @@ import { can, mayRun } from './permissions.js';
 import { isPhone, listenToNotebooks, renderPhone } from './phone/phone.js';
 import { adaptPage } from './read-only.js';
 import { tickHabit, tickTask, togglePriority } from './requests.js';
-import { chosenFont, isHabitTabChosen, renderSettings, runSetting } from './settings.js';
+import {
+  chosenFont,
+  chosenSize,
+  isHabitTabChosen,
+  listenToLanguage,
+  renderSettings,
+  runSetting,
+} from './settings.js';
 import { local } from './storage.js';
 import { settleQueue } from './sync/queue.js';
 import { paintStatus } from './sync/status-line.js';
@@ -21,6 +28,7 @@ export const remote = {
     remote.app = page;
     setApp(page);
     listenToNotebooks();
+    listenToLanguage();
   },
 
   // Data
@@ -40,6 +48,8 @@ export const remote = {
     state.shelf ??= {};
     const language = local.get('lang');
     if (language) state.lang = language;
+    const weeks = local.get('semaines');
+    if (weeks) state.wv = weeks == 'y' ? 'y' : '';
     return state;
   },
   rememberNotebook: id => local.set('carnet', id),
@@ -55,6 +65,7 @@ export const remote = {
   adaptPage,
   renderSettings,
   chosenFont,
+  chosenSize,
   isHabitTabChosen,
   translations: webTranslations,
 

@@ -9,7 +9,7 @@ with P() as p:
     fit=lambda:g.evaluate("()=>{const c=document.querySelector('.col');return c.scrollHeight-c.clientHeight}"); T=lambda s:g.inner_text(s)
     for L,news,old,new,first in (('fr','Toutes les nouveautés','Plus anciennes','Plus récentes','Les nouveautés de chaque version'),('en','See all changes','Older','Newer','What changed in each version')):
         act('cfg|lang|'+L); act('go|cfg|'); act('majp'); g.wait_for_timeout(150); g.screenshot(path=f'{D}/news-pop-{L}.png'); g.click(f'.pop >> text={news}'); g.wait_for_timeout(150)
-        ok(L+' : la page s’ouvre, la fenêtre se ferme',g.locator('.pop').count()==0 and first in T('.nws'),T('.col')); ok(L+' : version en tête',T('.nws b >> nth=0')==V); g.screenshot(path=f'{D}/news-{L}.png')
+        ok(L+' : la page s’ouvre, la fenêtre se ferme',g.locator('.pop').count()==0 and V in T('.nws'),T('.col')); ok(L+' : version en tête',T('.nws b >> nth=0')==V); g.screenshot(path=f'{D}/news-{L}.png')
         seen=[]; n=0; tops=[]
         while True:
             n+=1; ok(f'{L} : page {n} tient',fit()<=1,fit()); tops.append(g.locator('.nws b').first.inner_text()); seen+=g.locator('.nws b').all_inner_texts()

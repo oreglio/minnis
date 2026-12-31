@@ -2,6 +2,7 @@
 import { app } from '../app.js';
 import { addDays, parseDate } from '../../lib/dates.js';
 import { can } from '../permissions.js';
+import { canAnnotate } from '../requests.js';
 
 const ROW_SIZE = 21;
 export const rowInk = thing => app.renderInk(thing, ROW_SIZE);
@@ -64,7 +65,8 @@ export const dayStrip = (monday, target, selected) => {
   return `<div class="days">${arrow(-7, 'Semaine précédente', '‹')}${weekDays(monday).map(dayButton).join('')}${arrow(7, 'Semaine suivante', '›')}</div>`;
 };
 export const weekDays = monday => [0, 1, 2, 3, 4, 5, 6].map(n => addDays(monday, n));
-export const dayTitle = day => `${app.longDayNames[parseDate(day).getDay()]} ${parseDate(day).getDate()}`;
+export const dayTitle = day =>
+  `${app.longDayNames[parseDate(day).getDay()]} ${app.dayNumber(parseDate(day).getDate())}`;
 export const monthName = day => app.monthNames[parseDate(day).getMonth()];
 
 // The handwritten page behind a task, a meeting or a project
@@ -75,6 +77,6 @@ export const notePage = (key, minHeight = 200) => {
     : '';
 };
 export const emptyNote = (kind, id) =>
-  can.note
+  can.note && canAnnotate(kind, id)
     ? `<button class="wn" data-a="rnote|${kind}|${id}">+ Écrire une note</button>`
     : emptyText('Aucune note ici.');

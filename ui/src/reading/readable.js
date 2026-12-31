@@ -1,18 +1,21 @@
 import { inkOf, isSameInk, signatureOf } from '../ink/strokes.js';
 import { notebookData, state } from '../state/store.js';
 
-// Everything that is read the same way: tasks, habits, names of lists, projects and notebooks.
+// Everything that is read the same way: tasks, meetings, habits, names of lists, projects and notebooks.
 
 // Tasks and habits are read the same way. A habit has a text identifier ("h12"), which is also its reading
 // key; it is replaced, never changed in place
-export const readingKey = i => (typeof i.id == 'string' ? i.id : 'x' + i.id);
+// A meeting ("m12") keeps the key it has always been read under: its own is the one of its notes
+export const readingKey = i => (typeof i.id != 'string' ? 'x' + i.id : i.id[0] == 'm' ? 't' + i.id : i.id);
 export const readableLines = x => [
   ...(x?.items || []),
+  ...(x?.meets || []),
   ...Object.values(x?.hab || {}),
   ...Object.keys(x?.names || {}).map(k => placeAsReadable(x, k)),
 ];
 export const findReadable = id =>
   state.items.find(x => x.id == id) ||
+  state.meets.find(x => x.id == id) ||
   state.hab?.[id] ||
   (state.names[String(id).slice(1)] && id[0] == 'n'
     ? placeAsReadable(state, id.slice(1))
@@ -33,7 +36,11 @@ export const notebookAsReadable = b =>
       }
     : undefined;
 export const updateReadable = (x, i, o) => {
-  if (typeof i.id != 'string') return Object.assign(i, o);
+  if (typeof i.id != 'string' || i.id[0] == 'm') {
+    Object.assign(i, o);
+    if (o.av === null) delete i.av;
+    return;
+  }
   if (i.bk) {
     const b = state.books.find(b => b.id == i.bk);
     b.n = {

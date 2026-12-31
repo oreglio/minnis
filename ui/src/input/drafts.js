@@ -70,6 +70,7 @@ export const flushDrafts = () => {
           h: '',
           place: place || null,
           e,
+          ...autoReadFlag(),
         }));
     else
       ((session.justAdded = id),

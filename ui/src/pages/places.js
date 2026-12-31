@@ -1,7 +1,7 @@
 import { renderInk } from '../ink/strokes.js';
 import { fullPageLink, lineCount, renderZone } from '../ink/zones.js';
 import { placeName } from '../notebooks/names.js';
-import { activePlaces, allPlaces } from '../notebooks/places.js';
+import { activePlaces, allPlaces, showsProjects } from '../notebooks/places.js';
 import { nameTextButtons } from '../reading/convert.js';
 import { shortDay } from '../state/date-labels.js';
 import { session } from '../state/session.js';
@@ -114,7 +114,7 @@ export const placesPages = {
           : Z
             ? 'Touche un rond pour rouvrir ou supprimer'
             : `${K.length} ${B ? 'liste' : 'projet'}${K.length > 1 ? 's' : ''}, ${tot} tâche${tot > 1 ? 's' : ''} ouverte${tot > 1 ? 's' : ''}`,
-        renderPill('Backlog', 'hub|B', B) + renderPill('Projets', 'hub|P', !B),
+        showsProjects() || !B ? renderPill('Backlog', 'hub|B', B) + renderPill('Projets', 'hub|P', !B) : '',
       ) +
       `<div class="hub">${renderPaged(L, 9, line) || '<div class="empty">Rien ici.</div>'}</div><div class="ps" style="margin-top:calc(9*var(--u))">${Z ? renderPill('‹ ' + (B ? 'Backlog' : 'Projets'), 'hub|' + c) : (ro ? '' : renderPill(B ? '+ Nouvelle liste' : '+ Nouveau projet', 'name|+' + c)) + (arc ? renderPill(`Archives ${arc} ›`, 'hub|' + c + 'a') : '')}</div>` +
       (n

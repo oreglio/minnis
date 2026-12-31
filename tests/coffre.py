@@ -34,7 +34,7 @@ class Tablette:
     def ops(s): return [json.loads(AESGCM(s.k).decrypt(b[:12], b[12:], b'op/' + i.encode())) for i, b in ((i, base64.b64decode(v)) for i, v in s.req('GET', '/api/op/' + s.sid, Authorization='Bearer ' + s.w)[1]['ops'])]
     def door(s): return hashlib.sha256(s.p.encode()).hexdigest()
     def pull(s, q='', r=None): return s.req('GET', f'/api/pull/{s.sid}?{q}', Authorization='Bearer ' + (r or s.r))
-F5 = ['items', 'meets', 'zones', 'zt', 'names', 'ocr', 'ln', 'zp', 'ord']
+F5 = ['items', 'meets', 'zones', 'zt', 'names', 'ocr', 'ln', 'zp', 'ord', 'hab']
 def rec(S):
     """L'état de la page vers les enregistrements de la tablette."""
     out = [['meta', {k: v for k, v in S.items() if k not in F5 + ['shelf', 'view', 'back', 'tool', 'today']}]]

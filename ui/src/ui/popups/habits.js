@@ -2,7 +2,7 @@ import { habitStreak } from '../../habits/habits.js';
 import { habitSettings } from '../../habits/view.js';
 import { readTextOf, renderInk } from '../../ink/strokes.js';
 import { notebookName } from '../../notebooks/names.js';
-import { activeNotebooks } from '../../notebooks/places.js';
+import { activeNotebooks, hasOtherNotebooks } from '../../notebooks/places.js';
 import { isBeingRead } from '../../reading/convert.js';
 import { session } from '../../state/session.js';
 import { state } from '../../state/store.js';
@@ -30,23 +30,10 @@ export const habitTargetPopup = () => {
     )}</div><div class="empty">Déplacer garde les jours cochés. Copier repart d’une grille vide.</div><div class="go">${renderPill('Fermer', 'popx')}</div>`;
 };
 
-export const habitsPlacePopup = () => {
-  return `<h3>Où ranger les habitudes ?</h3>${[
-    ['', 'Masquées', 'Rien ne s’affiche. Celles déjà écrites sont gardées.'],
-    ['1', 'Dans Tâches', 'Un bouton en haut, à côté de Tâches, Réunions et Notes.'],
-    ['2', 'Onglet en bas', 'Un onglet à part. Chaque appareil a son choix.'],
-  ]
-    .map(
-      ([k, t, x]) =>
-        `<button class="kb ${k == (state.hbv ? (state.hbt ? '2' : '1') : '') ? 'on' : ''}" data-a="hbv|${k}"><b>${t}</b>${x}</button>`,
-    )
-    .join('')}<div class="go">${renderPill('Fermer', 'popx')}</div>`;
-};
-
 export const habitPopup = () => {
   const h = state.hab[session.popup.id],
     n = habitStreak(h);
-  return `<h3>Habitude <span>${n ? `${n} de suite` : ''}</span></h3><div class="ps" style="align-items:center;margin-top:calc(8*var(--u))">${renderInk(h, 24)}<span class="ps" style="margin-left:auto">${activeNotebooks().length > 1 ? renderPill('Autre carnet ▾', 'hbto|' + h.id) : ''}${renderPill(session.wantedReading?.l.has(h.id) ? 'Lecture…' : 'Aa', 'txm|' + h.id, !!readTextOf(h))}${renderPill('Réécrire', 'rew|' + h.id)}</span></div>${
+  return `<h3>Habitude <span>${n ? `${n} de suite` : ''}</span></h3><div class="ps" style="align-items:center;margin-top:calc(8*var(--u))">${renderInk(h, 24)}<span class="ps" style="margin-left:auto">${hasOtherNotebooks() ? renderPill('Autre carnet ▾', 'hbto|' + h.id) : ''}${renderPill(session.wantedReading?.l.has(h.id) ? 'Lecture…' : 'Aa', 'txm|' + h.id, !!readTextOf(h))}${renderPill('Réécrire', 'rew|' + h.id)}</span></div>${
     readTextOf(h)
       ? `<div class="orig">Original<span>${renderInk(
           {

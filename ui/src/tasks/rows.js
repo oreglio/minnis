@@ -18,7 +18,8 @@ export const meetingLink = (m, o) => {
 };
 export const renderTaskRow = (i, o = {}) => {
   const m = sourceMeeting(i),
-    late = i.k == 't' && !i.done && i.due && i.due <= state.today && i.first < state.today && !o.half;
+    late =
+      i.k == 't' && !i.done && i.due && i.due <= state.today && i.first < state.today && (!o.half || o.late);
   return `<div class="row ${i.done ? 'done' : ''}"><button data-a="chk|${i.id}" aria-label="${i.k == 't' ? 'Fait' : 'Vu'}"><span class="bx ${i.k} ${i.done ? 'on' : ''}">${i.done && i.k != 'n' ? '✓' : ''}</span></button><button class="ik" data-a="${goTo('item', i.id)}" aria-label="Ouvrir la fiche">${renderInk(i)}</button><span class="mt">${i.pend ? '<span class="re">en attente</span>' : ''}${i.rep && !i.done && !o.half && i.k == 't' ? `<span>${repeatLabel(i.rep).toLowerCase()}</span>` : ''}${late && !o.nolate ? `<span class="re">${postponedLabel(i)}</span>` : isWeekLate(i) && !o.half ? `<span class="re">↻ ${weekLabel(i.first)}</span>` : ''}${o.day && i.due && !late ? `<span>${shortDate(i.due)}</span>` : o.day && i.w ? `<span>${weekLabel(weekOf(i))}</span>` : ''}${o.un && !i.done ? `<button class="tag" data-a="unplan|${i.id}">Déplanifier</button>` : ''}${o.plan && !i.due && !i.done ? `<button class="tag" data-a="plan|${i.id}">Aujourd’hui</button>` : ''}${m && !o.nom && !o.half ? `<button data-a="${meetingLink(m, i)}">‹ réunion ${shortDay(m.d)}</button>` : ''}${i.k == 't' && (hasNotes(i) || !o.half) ? `<button data-a="${goTo('item', i.id)}" aria-label="${hasNotes(i) ? 'Voir la note' : 'Ajouter une note'}">${noteIcon(hasNotes(i))}</button>` : ''}${i.place && !o.nop ? `<button class="tag" data-a="${goTo(i.place[0] == 'P' ? 'proj' : 'bl', i.place)}">${i.place}</button>` : ''}</span></div>`;
 };
 export const renderMeetingRow = (m, day, half) => {
@@ -41,7 +42,9 @@ export const doneToggle = n =>
     ? `<button class="hdp" data-a="hdn" aria-pressed="${!!state.hdn}" aria-label="${state.hdn ? 'Tâches faites masquées' : 'Masquer les tâches faites'}">${state.hdn ? `<i>${n || 0}</i>` : HIDE_ICON}</button>`
     : '';
 export const isDayView = () => state.view[0] == 'day' || state.view[0] == 'list';
-export const renderPaged = (l, n, f, mid = '') => {
+// whole: the page of the whole day holds these lines, so « Tout voir » leads there. Otherwise, the list turns its
+// own pages
+export const renderPaged = (l, n, f, mid = '', whole = isDayView() && l[0]?.k == 't') => {
   const k = session.listCount++;
   session.listContents.push(l.map(i => i.id));
   if (l.length <= n) return l.map(f).join('') + mid;
@@ -56,14 +59,20 @@ export const renderPaged = (l, n, f, mid = '') => {
       .map(f)
       .join('') +
     mid +
-    `<div class="row mr"><i></i><span>${p ? `<button data-a="cutp|${k}|${p - 1}"><b>‹ Précédentes</b></button>` : ''}${left > 0 || (p && isDayView() && l[0].k == 't') ? (isDayView() && l[0].k == 't' ? `<button data-a="dallon"><b>Tout voir, ${l.length - c} de plus ›</b></button>` : `<button data-a="cutp|${k}|${p + 1}"><b>${left} de plus ›</b></button>`) : ''}</span></div>`
+    `<div class="row mr"><i></i><span>${p ? `<button data-a="cutp|${k}|${p - 1}"><b>‹ Précédentes</b></button>` : ''}${left > 0 || (p && whole) ? (whole ? `<button data-a="dallon"><b>Tout voir, ${l.length - c} de plus ›</b></button>` : `<button data-a="cutp|${k}|${p + 1}"><b>${left} de plus ›</b></button>`) : ''}</span></div>`
   );
 };
 // A section: its lines, then room to write. If tasks are still hidden, added empty lines give them their
 // place.
 export const renderSection = (l, n, f, k, due, place, w, base = 1, fill) => {
   const u = Math.min(Math.max(0, extraLines(lineKey(k, due, place))), Math.max(0, l.length - n));
-  return renderPaged(l, n + u, f, renderEmptyLines(k, due, place, w, base - u, fill));
+  return renderPaged(
+    l,
+    n + u,
+    f,
+    renderEmptyLines(k, due, place, w, base - u, fill),
+    isDayView() && k == 't' && due?.[0] != 'W',
+  );
 };
 export const dropHereButton = on =>
   session.moveMode &&

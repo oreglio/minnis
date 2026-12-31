@@ -73,6 +73,24 @@ test('cocher une tâche répétée crée la suivante, décocher la retire', () =
   assert.deepEqual(ids(state.items), [1]);
 });
 
+test('unticking keeps the next one if its text was corrected', () => {
+  const state = newNotebook();
+  const item = task(1, { due: TODAY, first: TODAY, rep: { k: 'd', a: TODAY }, tx: { s: 'a', t: 'Arroser' } });
+  state.items = [item];
+  setDone(state, item, true);
+  state.items[1].tx = { s: 'a', t: 'Arroser les plantes' };
+  setDone(state, item, false);
+  assert.equal(state.items[1]?.tx.t, 'Arroser les plantes');
+  assert.equal(item.rep, null);
+  // Only the first one corrected since: the next one is still an untouched copy
+  const first = task(5, { due: TODAY, first: TODAY, rep: { k: 'd', a: TODAY } });
+  state.items = [first];
+  setDone(state, first, true);
+  first.tx = { s: 'a', t: 'Lire' };
+  setDone(state, first, false);
+  assert.deepEqual(ids(state.items), [5]);
+});
+
 test('les jours ouvrés, par calcul, valent le compte jour par jour', () => {
   const byHand = (a, b) => {
     let n = 0;

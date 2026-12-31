@@ -20,10 +20,11 @@ You write with the pen, as on paper. Minnis does what paper cannot: a line writt
 - **Nothing gets lost.** Unfinished tasks carry over by themselves.
 - **Ultrafocus.** One task on screen, the next ones below. Jot down a passing thought without leaving.
 - **Projects, lists, habits, several notebooks.**
-- **Handwriting recognition on the tablet**, to search your notes. Your ink is not sent anywhere to be read.
+- **Pages you compose.** Choose what Home and Today show, and in which order. 17 fonts, text size to your eyes.
+- **Handwriting recognition on the tablet**, to search your notes or turn them into text with one tap. Your ink is not sent anywhere to be read.
 - **Works offline.** Daily backups in your Downloads folder.
 - **Optional sync** to your phone or browser, end-to-end encrypted, through a server you host yourself.
-- English and French interface.
+- Interface in English, French, German, Spanish, Italian, Portuguese, Dutch and Czech.
 
 ## Try it in a browser
 
@@ -40,7 +41,7 @@ Then open `app/src/main/assets/index.html`: it is the whole app, with sample dat
 ## Install it on a tablet
 
 > [!WARNING]
-> **Viwoods firmware 3.16.16 (Android 16): do not update yet if you use Minnis.** A user reports that Minnis closes at startup on it, because apps can no longer reach the fast ink. A fix is planned: follow [issue 3](https://github.com/oreglio/minnis/issues/3). Already updated? Do not uninstall Minnis: your notes are still on the tablet.
+> **Viwoods firmware 3.16.16 (Android 16): do not update yet if you use Minnis.** A user reports that Minnis closes at startup on it, because apps can no longer reach the fast ink. Since 0.46 Minnis checks first and starts without the fast ink, but nobody has tried it on that firmware yet: follow [issue 3](https://github.com/oreglio/minnis/issues/3). Already updated? Do not uninstall Minnis: your notes are still on the tablet.
 
 1. **[Download the APK](https://github.com/oreglio/minnis/releases/latest)**, from the tablet or from a computer. From a computer, copy it to the tablet over USB.
 2. Open it from the tablet's file manager, and allow apps from this source.
@@ -48,7 +49,9 @@ Then open `app/src/main/assets/index.html`: it is the whole app, with sample dat
 
 No `adb` needed: some Viwoods firmware seems to block it (`not support command`).
 
-This APK has no sync and does not update itself: download the new version and install it over the old one, your notes stay. For sync with your phone, build your own.
+**Updates**: from version 0.44, open Settings, then Updates. Minnis asks GitHub for the latest version, and Android asks you before installing it. It only checks when you ask, unless you choose once a day. Coming from an older version? Download 0.44 once and install it over the old one: your notes stay.
+
+This APK has no sync. For sync with your phone, build your own.
 
 ### Build it yourself
 
@@ -64,7 +67,7 @@ The APK is in `app/build/outputs/apk/debug/`. This debug build is for trying thi
 | Device | Status |
 |---|---|
 | Viwoods AiPaper 10.65″, Android 13 | Used every day, with fast ink |
-| Viwoods AiPaper, firmware 3.16.16 (Android 16) | Reported to [close at startup](https://github.com/oreglio/minnis/issues/3) |
+| Viwoods AiPaper, firmware 3.16.16 (Android 16) | Reported to [close at startup](https://github.com/oreglio/minnis/issues/3) before 0.46; not tried since |
 | Other Android 10+ tablets (64-bit ARM) | Should run with standard ink. Not tested: reports welcome |
 
 ## Sync with your phone

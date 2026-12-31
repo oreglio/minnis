@@ -1,3 +1,4 @@
+import { showsProjects } from '../notebooks/places.js';
 import { hasHabitTab } from '../habits/habits.js';
 import { boundsOf, renderInk, renderStroke } from '../ink/strokes.js';
 import { MAX_PAGES, PAGE_HEIGHT, inkBottom, pageCount, renderZone } from '../ink/zones.js';
@@ -37,7 +38,7 @@ export const notesPages = {
         ['m', 'Réunions'],
         ['t', 'Tâches'],
         ['d', 'Décisions et notes'],
-        ['p', 'Projets'],
+        ...(showsProjects() ? [['p', 'Projets']] : []),
       ]
         .map(([k, t]) => renderPill(t, 'nf|f|' + k, session.notesFilter.f == k))
         .join(

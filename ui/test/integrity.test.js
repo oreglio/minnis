@@ -47,3 +47,20 @@ test('une sauvegarde que la page ne saurait pas afficher est refusée', () => {
   ])
     assert.notEqual(findDamage(records), '');
 });
+
+const strokes = n => Array.from({ length: n }, (_, i) => ({ i, p: [1, 2] }));
+const page = (...chunks) => [
+  ...good.filter(([k]) => k != 'c1/z/m1/0'),
+  ...chunks.map(([n, size]) => ['c1/z/m1/' + n, strokes(size)]),
+];
+
+test('a page of ink with all its chunks is accepted, in any order', () =>
+  assert.equal(findDamage(page([1, 100], [2, 3], [0, 100])), ''));
+
+test('a page of ink with a missing, short or doubled chunk is refused', () => {
+  assert.match(findDamage(page([0, 100], [2, 3])), /c1\/z\/m1/);
+  assert.match(findDamage(page([1, 3])), /c1\/z\/m1/);
+  assert.match(findDamage(page([0, 40], [1, 3])), /c1\/z\/m1/);
+  assert.match(findDamage(page([0, 100], [1, 3], [1, 3])), /c1\/z\/m1/);
+  assert.match(findDamage(page([0, 100], ['x', 3])), /c1\/z\/m1/);
+});

@@ -1,11 +1,22 @@
 // The server holds the question and answers as soon as the tablet has sent something.
+import { local } from '../storage.js';
 import { openedRecords, vault } from '../vault/vault.js';
 import { VaultGone, forgetVault, pull } from './pull.js';
 import { isExpired, postQueue } from './queue.js';
 
 const wait = delay => new Promise(resolve => setTimeout(resolve, delay));
 
+// The browser no longer keeps the code opened here: another tab has unlinked this device, or linked it elsewhere
+export const leaveIfUnlinked = () => {
+  if (!vault.code || local.get('code') == vault.code) return false;
+  vault.keys = null;
+  stopListening();
+  location.reload();
+  return true;
+};
+
 export const refresh = async () => {
+  if (leaveIfUnlinked()) return;
   try {
     await postQueue();
     const fresh = await pull();
@@ -59,6 +70,7 @@ export const stopListening = () => {
 export const keepFresh = () => {
   setInterval(() => document.hidden || refresh(), 60000);
   setInterval(() => document.hidden || !vault.queue.length || refresh(), 15000);
+  addEventListener('storage', leaveIfUnlinked);
   addEventListener('online', () => {
     stopListening();
     refresh();

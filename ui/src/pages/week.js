@@ -1,13 +1,15 @@
 import { dayNames, monthNames } from '../i18n/language.js';
-import { boundsOf, renderStroke } from '../ink/strokes.js';
+import { boundsOf, readTextOf, renderStroke, typedTextOf } from '../ink/strokes.js';
 import { fullPageLink, renderZone } from '../ink/zones.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
 import { escapeHtml } from '../lib/text.js';
 import { meetingsOfDay } from '../meetings/meetings.js';
+import { placeName } from '../notebooks/names.js';
+import { weekTitle } from '../notebooks/weeks.js';
 import { remote } from '../platform/env.js';
-import { shortDay, weekLabel, weekYear } from '../state/date-labels.js';
+import { shortDay, shortDayAndMonth, weekLabel, weekYear } from '../state/date-labels.js';
 import { session } from '../state/session.js';
-import { state } from '../state/store.js';
+import { currentNotebook, state } from '../state/store.js';
 import { openPlaceTasks, sortTasks, tasksOfDay, tasksOfWeek } from '../tasks/queries.js';
 import { renderMeetingRow, renderPaged, renderSection, renderTaskRow } from '../tasks/rows.js';
 import { weekOf } from '../tasks/schedule.js';
@@ -41,11 +43,12 @@ export const weekPages = {
     return (
       renderHeader(
         `${weekLabel(m)} / ${weekYear(m)} / TÂCHES`,
-        'Ma semaine',
+        weekTitle(m) ? placeName('W' + m, 28) : 'Ma semaine',
         session.message
           ? session.message + ' &nbsp;<button data-a="undo"><b>Annuler</b></button>'
-          : `${shortDay(m)} au ${shortDay(e)} ${monthNames[parseDate(e).getMonth()]}`,
-        weekTabs(m, 'week'),
+          : `${shortDay(m)} au ${shortDayAndMonth(e)}`,
+        weekTabs(m, 'week') +
+          (remote || currentNotebook().arch || session.moveMode ? '' : renderPill('Titre', 'name|W' + m)),
       ) +
       `<div class="strip">${[0, 1, 2, 3, 4, 5, 6]
         .map(i => addDays(m, i))
@@ -78,7 +81,7 @@ export const weekPages = {
       renderHeader(
         `${weekLabel(m)} / ${weekYear(m)} / BILAN`,
         'Mon bilan',
-        `${shortDay(m)} au ${shortDay(e)} ${monthNames[parseDate(e).getMonth()]}`,
+        `${shortDay(m)} au ${shortDayAndMonth(e)}`,
         weekTabs(m, 'rev'),
       ) +
       `<h3>Terminé <span>${f.length}</span></h3>${z(f, 'Rien de coché pour l’instant.')}<h3>Reporté tout seul <span>${r.length}, rien à recopier</span></h3>${z(r, 'Rien à reporter.')}<h3>Décisions <span>${k.length}</span></h3>${z(k, 'Aucune décision notée.')}<h3>À retenir ${fullPageLink('rev' + m)}</h3>${renderZone('rev' + m, 90)}`
@@ -114,7 +117,7 @@ export const weekPages = {
           previews = shown
             .map(
               y =>
-                `<button class="appointment" data-a="${goTo('meet', y.id)}"><span>${y.allDay ? 'Journée' : y.h || 'Sans heure'}</span><span class="raw">${y.e?.[0]?.t ? escapeHtml(y.e[0].t) : 'Réunion'}</span></button>`,
+                `<button class="appointment" data-a="${goTo('meet', y.id)}"><span>${y.allDay ? 'Journée' : y.h || 'Sans heure'}</span><span class="raw">${escapeHtml(readTextOf(y) || typedTextOf(y) || 'Réunion')}</span></button>`,
             )
             .join('');
         c += `<div class="c ${i > 4 ? 'we' : ''} ${parseDate(x).getMonth() != mo ? 'out' : ''} ${x == state.today ? 'now' : ''}" data-a="${goTo('day', x)}"><span><button aria-label="${x}">${parseDate(x).getDate()}</button>${entry ? `<button data-a="${goTo('meet', entry.id)}" aria-label="Ouvrir la réunion"><small>${entry.h || '✎'}</small></button>` : ''}${more ? `<small class="more">+${more}</small>` : ''}</span>${previews}<svg class="zone" data-month="${x}" viewBox="${monthBox(entry?.e)}">${entry ? entry.e.map(renderStroke).join('') : ''}</svg><small class="totals">${counts.map(label => `<span>${label}</span>`).join(' ')}</small></div>`;

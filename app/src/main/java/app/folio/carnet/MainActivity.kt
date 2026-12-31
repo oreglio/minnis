@@ -51,7 +51,7 @@ class MainActivity : Activity() {
             Updater(this, sync, { if (!store.isEmpty()) backups.write("auto") }) {
                 runOnUiThread { js("folio.sync()") }
             }
-        reader = Reader { e -> runOnUiThread { js("folio.reader(${JSONObject.quote(e)})") } }
+        reader = Reader(getSharedPreferences("lecture", MODE_PRIVATE)) { e -> runOnUiThread { js("folio.reader(${JSONObject.quote(e)})") } }
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
         web =
             WebView(this).apply {
@@ -99,7 +99,7 @@ class MainActivity : Activity() {
                     }
             }
         setContentView(web)
-        ink = FastInk(web, window)
+        ink = FastInk(web, window, prefs)
         ink.wanted = prefs.getBoolean("fast", true)
         web.loadUrl("file:///android_asset/index.html")
         web.postDelayed(
@@ -271,6 +271,10 @@ class MainActivity : Activity() {
 
         @JavascriptInterface fun getReader() = reader.download()
 
+        @JavascriptInterface fun readerLang(): String = reader.lang
+
+        @JavascriptInterface fun readIn(tag: String, get: Boolean) = reader.use(tag, get)
+
         @JavascriptInterface
         fun read(batch: String) = reader.read(batch) { r -> runOnUiThread { js("folio.read($r)") } }
 
@@ -399,7 +403,7 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun setFast(on: Boolean) {
             prefs.edit().putBoolean("fast", on).apply()
-            runOnUiThread { ink.wanted = on }
+            runOnUiThread { if (on) ink.retry() else ink.wanted = false }
         }
 
         @JavascriptInterface fun refresh() = runOnUiThread { ink.refresh() }
@@ -449,6 +453,8 @@ class MainActivity : Activity() {
             when (what) {
                 "check" -> updater.check()
                 "go" -> updater.go()
+                "daily" -> updater.setDaily(true)
+                "manual" -> updater.setDaily(false)
                 else -> Unit
             }
 

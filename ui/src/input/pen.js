@@ -6,6 +6,7 @@ import { endLasso, lassoInk, moveLasso } from './lasso.js';
 import { cancelHold } from './long-press.js';
 import { SVG_NS, toZonePoint } from './svg.js';
 import { native, remote, root } from '../platform/env.js';
+import { readTitleSoon } from '../reading/title.js';
 import { saveUndoPoint } from '../state/history.js';
 import { session } from '../state/session.js';
 import { currentNotebook, save, saveDrafts, state } from '../state/store.js';
@@ -45,11 +46,13 @@ export const endStroke = () => {
   if (native) native.painted(false);
   if (c.z.dataset.name && !c.es) {
     session.popup?.e.push(finishStroke(c));
+    readTitleSoon();
     return;
   }
   if (c.g) session.holdFired = true;
   if (c.es) {
     c.fin(c.es, c.was);
+    readTitleSoon();
     saveDrafts();
     if (Object.keys(session.drafts).length) scheduleFlush();
     else render();

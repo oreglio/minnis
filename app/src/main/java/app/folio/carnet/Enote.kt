@@ -22,6 +22,10 @@ class Enote private constructor(private val target: Any) {
     private val init = method("initWriting")
     private val appContext = method("setApplicationContext", Context::class.java)
 
+    /** The maker's own component, not the stand-in of the test builds. */
+    val fromSystem
+        get() = target.javaClass.classLoader == Context::class.java.classLoader
+
     val usable
         get() = listOf(setBitmap, render, start, end, enable, init).all { it != null }
 

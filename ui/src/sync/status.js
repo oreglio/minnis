@@ -24,7 +24,7 @@ export const syncLabel = () => {
 };
 export const updateStatus = () => {
   try {
-    return syncStatus() && native.maj && JSON.parse(native.maj());
+    return native?.maj && JSON.parse(native.maj() || 'null');
   } catch {
     return null;
   }
@@ -62,6 +62,10 @@ export const renderUpdatePopup = () => {
                     : m.st == 'none'
                       ? p('Minnis est à jour.')
                       : '')) +
+    (m.src == 'github'
+      ? `<div class="ln"><b>Vérifier</b><div class="ps">${renderPill('Quand je le demande', 'majdo|manual', !m.auto)}${renderPill('Une fois par jour', 'majdo|daily', !!m.auto)}</div></div>` +
+        b('Minnis demande seulement à GitHub s’il existe une version plus récente. Tes notes ne partent pas.')
+      : '') +
     `<div class="ps">${renderPill('Toutes les nouveautés ›', goTo('news', ''))}</div><div class="go">${renderPill('Fermer', 'popx')}${!m.on || ['ask', 'down'].includes(m.st) ? '' : m.name ? renderPill(m.st == 'err' ? 'Réessayer' : m.st == 'allow' || m.st == 'wait' ? 'Continuer' : 'Mettre à jour', 'majdo|go', 1) : renderPill('Vérifier', 'majdo|check', 1)}</div>`
   );
 };

@@ -5,6 +5,10 @@ import { hasDates } from './places.js';
 
 // The Weeks page: which weeks it shows. A notebook with dates stops at its first and last week; without
 // dates, there is no end on either side.
+// The title of a week is kept with the names of projects and lists, under W and its Monday: it is backed up,
+// synced, searched and turned to text the same way.
+export const isWeekTitle = k => /^W\d{4}-/.test(k);
+export const weekTitle = m => state.names['W' + m];
 export const LIST_LENGTH = 13;
 const MONTHS_PER_PAGE = 12;
 

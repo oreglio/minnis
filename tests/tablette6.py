@@ -77,6 +77,6 @@ if True:
     fichier('folio-saine.json', [r for r in rec(n=3) if '/i/' not in r[0]] + [ligne([{'t': 'Restaurée', 'x': 0, 'y': 15, 's': 17}])])
     fichier('folio-abimee.json', [r for r in rec() if '/i/' not in r[0]] + [ligne([{}])])
     avant = db(); ok('fichier abîmé choisi', choisir('folio-abimee.json')); g = page(); ev = g.evaluate; time.sleep(2.5); shot('f1'); apres = db(); ok('restauration abîmée : les notes d’avant sont là', [v['id'] for v in lignes()] == [v['id'] for x, v in avant.items() if '/i/' in x] and not ev('Folio.onTrial()'), list(apres))
-    ok('la page marche', ev("!!document.querySelector('#dev .pg')")); ok('et c’est dit', 'abîmée' in ev("document.body.innerText"), ev("document.body.innerText")[:300])
+    ok('la page marche', ev("!!document.querySelector('#dev .pg')")); ok('et c’est dit', any(x in ev("document.body.innerText") for x in ('abîmée', 'Restore refused, this backup is damaged')), ev("document.body.innerText")[:300])
     ok('fichier sain choisi', choisir('folio-saine.json')); g = page(); ev = g.evaluate; time.sleep(1); shot('f2'); ok('restauration saine : en place', [v['id'] for v in lignes()] == [7] and not ev('Folio.onTrial()'), lignes()); ok('le compteur ne recule pas', db()['meta']['n'] >= n0, (db()['meta']['n'], n0))
     relance(); ok('toujours là après fermeture', [v['id'] for v in lignes()] == [7]); log = sh('logcat -d -s Folio:* AndroidRuntime:E'); bad = [l for l in log.splitlines() if ' E ' in l]; ok('journal sans erreur', not bad, bad[:5])

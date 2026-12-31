@@ -3,6 +3,7 @@ import { focusPages } from './focus.js';
 import { habitsPages } from './habits.js';
 import { homePages } from './home.js';
 import { meetingsPages } from './meetings.js';
+import { myPages } from './my-pages.js';
 import { notebooksPages } from './notebooks.js';
 import { notesPages } from './notes.js';
 import { placesPages } from './places.js';
@@ -28,4 +29,5 @@ export const pages = {
   ...weeksPages,
   ...placesPages,
   ...settingsPages,
+  ...myPages,
 };

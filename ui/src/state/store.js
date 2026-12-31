@@ -1,11 +1,10 @@
 import { addDays } from '../lib/dates.js';
 import { DEMO_STORAGE_KEY, native, remote } from '../platform/env.js';
-import { DEMO_LISTS, DEMO_PROJECTS, NOTEBOOK_FIELDS, typedInk } from './schema.js';
+import { DEMO_LISTS, DEMO_PROJECTS, NOTEBOOK_FIELDS, STROKES_PER_CHUNK, typedInk } from './schema.js';
 import { session } from './session.js';
 
 // Records: meta, then notebook/i/task, notebook/m/meeting, notebook/z/zone/block of 100 strokes,
 // notebook/x/field
-export const STROKES_PER_CHUNK = 100;
 export const savedRecords = new Map();
 export let saveError = '';
 let onSave = () => {};
@@ -30,6 +29,9 @@ const draftRecord = () =>
   }));
 export const saveDrafts = () => {
   if (!native || session.clearing) return;
+  // The last save failed: strokes that became a task are only in memory, and still in the draft on disk. Writing a
+  // new draft alone would erase them: everything goes in one save
+  if (saveError) return saveToDevice();
   const drafts = draftRecord(),
     text = JSON.stringify(drafts);
   if (drafts.length ? savedRecords.get('draft') === text : !savedRecords.has('draft')) return;

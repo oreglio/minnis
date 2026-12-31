@@ -47,10 +47,10 @@ svg.zone[data-z] {
   overflow: hidden;
 }
 .bks b {
-  font-size: calc(10 * var(--u));
+  font-size: calc(10 * var(--t));
 }
 .bks small {
-  font-size: calc(7.5 * var(--u));
+  font-size: calc(7.5 * var(--t));
   font-weight: 400;
 }
 .ivp {
@@ -85,7 +85,7 @@ svg.zone[data-z] {
   overflow: hidden;
   white-space: nowrap;
   font-weight: 600;
-  font-size: calc(14 * var(--u));
+  font-size: calc(14 * var(--t));
 }
 svg.zone {
   display: block;

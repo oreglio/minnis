@@ -1,9 +1,10 @@
-import { readTextOf, signatureOf } from '../ink/strokes.js';
+import { signatureOf } from '../ink/strokes.js';
 import { isRealDate, shiftTime } from '../lib/dates.js';
 import { syncCalendar } from '../meetings/meetings.js';
 import { native } from '../platform/env.js';
 import { splitRows } from '../reading/convert.js';
-import { readingOf } from '../reading/readable.js';
+import { readingKey, readingOf } from '../reading/readable.js';
+import { titleText } from '../reading/title.js';
 import { saveUndoPoint } from '../state/history.js';
 import { session } from '../state/session.js';
 import { currentNotebook, state } from '../state/store.js';
@@ -34,8 +35,8 @@ export const meetingsActions = {
       return;
     }
     // Only the title (t), never the private notes (z).
-    const k = 't' + id,
-      v = readTextOf(m) || readingOf({ id: k, e: m.e }),
+    const k = readingKey(m),
+      v = titleText(m) || readingOf(m),
       sig = signatureOf(m.e),
       pending = v == null && !!sig && native.reader() == 'ready';
     session.popup = {

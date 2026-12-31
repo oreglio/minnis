@@ -37,6 +37,7 @@ export const addNextMeeting = (x, m) => {
     ...(m.allDay ? { allDay: 1 } : {}),
     place: m.place,
     e: inkInNotebook(x, m),
+    ...(m.tv && { tx: m.tx, tv: 1 }),
     rep: m.rep,
     pv: m.id,
   });

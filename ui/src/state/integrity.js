@@ -1,4 +1,5 @@
 import { isRealDate } from '../lib/dates.js';
+import { STROKES_PER_CHUNK } from './schema.js';
 
 // A restored backup replaces everything: before accepting it, check that every screen can read it.
 // Returns the first fault found, or ''. An unknown or missing field is not a fault: older versions have
@@ -44,6 +45,27 @@ const checks = {
       )),
 };
 
+// The ink of a page is cut into chunks of 100 strokes, numbered from 0. With one missing, the page would look
+// right, and the first save would erase what follows. Returns the page at fault, or ''.
+const findBrokenPage = (records, books) => {
+  const pages = new Map();
+  for (const [key, value] of records) {
+    const [book, type, zone, n] = key.split('/');
+    if (type != 'z' || !books.has(book)) continue;
+    const page = book + '/z/' + zone;
+    if (!pages.has(page)) pages.set(page, []);
+    pages.get(page).push([n, value.length]);
+  }
+  for (const [page, chunks] of pages) {
+    chunks.sort((a, b) => a[0] - b[0]);
+    if (
+      chunks.some(([n, size], i) => n !== String(i) || (i < chunks.length - 1 && size != STROKES_PER_CHUNK))
+    )
+      return page;
+  }
+  return '';
+};
+
 export const findDamage = records => {
   const meta = records.find(([k]) => k == 'meta')?.[1],
     books = new Set();
@@ -63,6 +85,8 @@ export const findDamage = records => {
     const [book, type, field] = key.split('/');
     if (type && books.has(book) && !checks[type]?.(value, field)) return 'élément abîmé (' + key + ')';
   }
+  const page = findBrokenPage(records, books);
+  if (page) return 'page incomplète (' + page + ')';
   for (const id of books)
     if (!records.some(([k]) => k == id + '/x/names')) return 'listes absentes du carnet ' + id;
   return '';

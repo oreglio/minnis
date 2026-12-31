@@ -10,7 +10,8 @@
   min-height: calc(30 * var(--u));
 }
 .strip small {
-  font-size: calc(6.5 * var(--u));
+  /* The busiest day just fits: it never grows */
+  font-size: calc(6.5 * min(var(--t), var(--u)));
   font-weight: 400;
   line-height: 1.3;
 }
@@ -28,7 +29,7 @@
   align-items: center;
   gap: calc(5 * var(--u));
   height: calc(28 * var(--u));
-  font-size: calc(10 * var(--u));
+  font-size: calc(10 * var(--t));
   font-weight: 600;
 }
 .late header b {
@@ -55,7 +56,7 @@
   min-height: calc(20 * var(--u));
 }
 .more {
-  font-size: calc(8 * var(--u));
+  font-size: calc(8 * var(--t));
   font-weight: 600;
   padding: calc(6 * var(--u)) 0 calc(1 * var(--u)) calc(14 * var(--u));
 }
@@ -84,7 +85,7 @@
   display: flex;
   justify-content: space-between;
   width: 100%;
-  font-size: calc(7.5 * var(--u));
+  font-size: calc(7.5 * var(--t));
 }
 .pj svg,
 .p svg {
@@ -101,7 +102,10 @@
 .tri .p {
   width: calc(41 * var(--u));
   padding: 0;
-  font-size: calc(7.2 * var(--u));
+  font-size: calc(7.2 * min(var(--t), var(--u)));
+}
+.tri > b {
+  font-size: calc(8 * min(var(--t), var(--u)));
 }
 .p.on .ink {
   stroke: #fff;

@@ -77,8 +77,9 @@ export function listenForClicks() {
           'hbdel',
           'hbmv',
           'hbdm',
+          'hpz',
         ].includes(f)) ||
-      (currentNotebook().arch && f == 'name' && /^(\+[PB]|[PB])/.test(r[0]))
+      (currentNotebook().arch && f == 'name' && /^(\+[PB]|[PBW])/.test(r[0]))
     ) {
       session.message = 'Carnet archivé : rouvre-le pour le modifier';
       render();

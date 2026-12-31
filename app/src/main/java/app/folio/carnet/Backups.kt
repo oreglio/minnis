@@ -93,7 +93,11 @@ class Backups(private val context: Context, private val store: Store) {
         if (!store.isEmpty()) write("avant-restauration")
         val was = store.load()
         before.writeText(was)
-        prefs.edit().putBoolean("trial", true).commit()
+        // Without this mark, a backup that cannot be shown would not be undone
+        if (!prefs.edit().putBoolean("trial", true).commit()) {
+            before.delete()
+            throw IllegalStateException("la tablette est pleine")
+        }
         try {
             store.replace(newer(rec, JSONArray(was)))
         } catch (e: Throwable) {

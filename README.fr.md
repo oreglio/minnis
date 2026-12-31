@@ -20,10 +20,11 @@ Tu écris au stylet, comme sur du papier. Minnis fait ce que le papier ne sait p
 - **Rien ne se perd.** Les tâches non faites se reportent toutes seules.
 - **Ultrafocus.** Une tâche à l'écran, les suivantes dessous. Une idée passe ? Tu la notes sans quitter la page.
 - **Projets, listes, habitudes, plusieurs carnets.**
-- **Lecture de l'écriture sur la tablette**, pour chercher dans tes notes. Tes tracés ne partent nulle part pour être lus.
+- **Des pages à ta façon.** Choisis ce que montrent Accueil et Aujourd'hui, et dans quel ordre. 17 polices, et la taille de texte qui te va.
+- **Lecture de l'écriture sur la tablette**, pour chercher dans tes notes ou les passer en texte d'un appui. Tes tracés ne partent nulle part pour être lus.
 - **Marche sans internet.** Une sauvegarde par jour dans Téléchargements.
 - **Synchro en option** vers ton téléphone ou ton navigateur, chiffrée de bout en bout, par un serveur que tu héberges. [Voir la vidéo](https://oreglio.github.io/minnis/#pair) (en anglais, sous-titrée)
-- Interface en français et en anglais.
+- Interface en français, anglais, allemand, espagnol, italien, portugais, néerlandais et tchèque.
 
 ## L'essayer dans un navigateur
 
@@ -40,7 +41,7 @@ Ouvre ensuite `app/src/main/assets/index.html` : c'est toute l'app, avec des exe
 ## L'installer sur une tablette
 
 > [!WARNING]
-> **Firmware Viwoods 3.16.16 (Android 16) : ne mets pas encore à jour si tu utilises Minnis.** Un utilisateur signale que Minnis s'y ferme au démarrage, car les apps n'ont plus accès à l'encre rapide. Un correctif est prévu : suis l'[issue 3](https://github.com/oreglio/minnis/issues/3) (en anglais). Déjà à jour ? Ne désinstalle pas Minnis : tes notes sont toujours sur la tablette.
+> **Firmware Viwoods 3.16.16 (Android 16) : ne mets pas encore à jour si tu utilises Minnis.** Un utilisateur signale que Minnis s'y ferme au démarrage, car les apps n'ont plus accès à l'encre rapide. Depuis la 0.46, Minnis vérifie d'abord et démarre sans l'encre rapide, mais personne ne l'a encore essayée sur ce firmware : suis l'[issue 3](https://github.com/oreglio/minnis/issues/3) (en anglais). Déjà à jour ? Ne désinstalle pas Minnis : tes notes sont toujours sur la tablette.
 
 1. **[Télécharge l'APK](https://github.com/oreglio/minnis/releases/latest)**, depuis la tablette ou un ordinateur. Depuis un ordinateur, copie-le sur la tablette en USB.
 2. Ouvre-le depuis le gestionnaire de fichiers de la tablette, et autorise les apps de cette source.
@@ -48,7 +49,9 @@ Ouvre ensuite `app/src/main/assets/index.html` : c'est toute l'app, avec des exe
 
 Pas besoin d'`adb` : certains firmwares Viwoods semblent le bloquer (`not support command`).
 
-Cet APK n'a pas de synchro et ne se met pas à jour seul : télécharge la nouvelle version et installe-la par-dessus, tes notes restent. Pour la synchro avec ton téléphone, construis la tienne.
+**Mises à jour** : à partir de la version 0.44, ouvre Réglages, puis Mises à jour. Minnis demande la dernière version à GitHub, et Android te demande avant de l'installer. Il ne vérifie que quand tu le demandes, sauf si tu choisis une fois par jour. Tu as une version plus ancienne ? Télécharge la 0.44 une fois et installe-la par-dessus : tes notes restent.
+
+Cet APK n'a pas de synchro. Pour la synchro avec ton téléphone, construis la tienne.
 
 ### La construire soi-même
 
@@ -64,7 +67,7 @@ L'APK est dans `app/build/outputs/apk/debug/`. Cette version debug sert à essay
 | Appareil | État |
 |---|---|
 | Viwoods AiPaper 10,65″, Android 13 | Utilisé tous les jours, avec l'encre rapide |
-| Viwoods AiPaper, firmware 3.16.16 (Android 16) | [Se ferme au démarrage](https://github.com/oreglio/minnis/issues/3), d'après un utilisateur |
+| Viwoods AiPaper, firmware 3.16.16 (Android 16) | [Se fermait au démarrage](https://github.com/oreglio/minnis/issues/3) avant la 0.46, d'après un utilisateur ; pas réessayée depuis |
 | Autres tablettes Android 10 ou plus (ARM 64 bits) | Devrait marcher avec l'encre ordinaire. Pas essayé : dis-nous |
 
 ## Fais-en ta version avec tes agents

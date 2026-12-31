@@ -11,10 +11,19 @@ Field names are short because they are stored thousands of times. Changing them 
 | `meta` | Settings, list of notebooks, open notebook |
 | `<notebook>/i/<id>` | A task or a decision |
 | `<notebook>/m/<id>` | A meeting |
-| `<notebook>/z/<zone>/<n>` | A block of 100 strokes from a page |
+| `<notebook>/z/<zone>/<n>` | A block of strokes from a page: `<n>` counts from 0, and every block but the last holds exactly 100. A backup with a missing or short block is refused |
 | `<notebook>/x/<field>` | Another field of the notebook |
 
 In memory, the open notebook sits directly in `state`; the others are in `state.shelf[id]`. `notebookData(id)` hides the difference.
+
+## Settings of the pages and text (`meta`)
+
+| Field | Contents |
+|---|---|
+| `pg` | Blocks shown, in order: `{ home: [...], day: [...] }`. Missing: the usual pages. Unknown names are ignored |
+| `op` | Page of the first opening of the day: `day`, `week` or `last`. Empty: Home |
+| `fn`, `fw` | Fonts of the app and of tasks |
+| `zf`, `zw` | Size of the text of the app and of tasks, in points. Missing: 10. The web keeps its own on each device |
 
 ## Notebook
 
@@ -48,8 +57,11 @@ In memory, the open notebook sits directly in `state`; the others are in `state.
 | `src` | Ink that came from a notes page: zone and strokes |
 | `tx` | Recognized text `{s, t}`: `s` is the signature of the ink that was read. If the ink changes, the text no longer counts |
 | `tv` | 1: show the text instead of the ink |
+| `av` | 1: to be read, then shown as text |
 | `c` | Day of creation |
 | `mt` | Last change of date or list, to settle between the tablet and the phone |
+
+`tx`, `tv` and `av` work the same on meetings and on names.
 
 An overdue task is **not copied**: `due` keeps its original date, and `tasksOfDay` shows it today.
 
@@ -65,7 +77,7 @@ Writing in a month box creates an all-day meeting marked `month: 1`. Its title `
 
 ## Draft (`draft`)
 
-A stroke written on an empty line becomes a task 1.3 s later. Quick notes wait for "Keep" instead. In between, the ink is already in the database, in `draft`, as soon as the pen lifts. The new line and the removal of the draft are written in the same transaction; on opening, a leftover draft becomes a line. It never goes to the server.
+A stroke written on an empty line becomes a task 1.3 s later. Quick notes wait for "Keep" instead. In between, the ink is already in the database, in `draft`, as soon as the pen lifts. The new line and the removal of the draft are written in the same transaction; on opening, a leftover draft becomes a line. It never goes to the server. If the last save failed, the next stroke saves everything, never the draft alone.
 
 `pen: 1` on a draft means a stylus made contact. Even a single dot is kept when the draft becomes a line or is recovered after a restart. The accidental-tap filter still applies to finger and mouse input.
 
@@ -76,3 +88,5 @@ A stroke written on an empty line becomes a task 1.3 s later. Quick notes wait f
 ## Requests from the web
 
 The web sends `{ id, at, b, a, … }`: number, time, notebook, action. The tablet carries them out in `sync/operations.js` and keeps the numbers it has done in `state.ops`, so a request received twice only acts once. A request about a line that has not arrived yet returns `'waiting'`: neither recorded nor confirmed, and the server will send it again. A list or project created on the web keeps in `names[code].o` the number of its request: the tablet picks the code, so later requests name the list by `po` as well as `p`. A request older than 30 days is refused; the phone then gives its text back instead of making it disappear.
+
+While they wait, the browser keeps them in IndexedDB, one entry per request (`q:<id>`): two tabs share that copy, and a single list would let one erase what the other added.

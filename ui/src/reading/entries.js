@@ -1,5 +1,6 @@
 import { boundsOf, isSameInk, signatureOf } from '../ink/strokes.js';
 import { PAGE_HEIGHT } from '../ink/zones.js';
+import { isWeekTitle } from '../notebooks/weeks.js';
 import { notebookData, state } from '../state/store.js';
 
 // Reading and search index: one entry per line and per written page, in every notebook.
@@ -73,7 +74,13 @@ export const readingEntries = () =>
       }
     }
     for (const m of x.meets) {
+      const c = o.length;
       push('t' + m.id, m.e, 'Réunion', ['meet', m.id], m.place, m.d);
+      if (o[c] && m.tx && isSameInk(m.tx.s, o[c].sig)) {
+        o[c].txt = m.tx.t;
+        o[c].tx = m.tx;
+        o[c].tv = m.tv;
+      }
       pz(m.id, 'Notes de réunion', m.place, m.d);
     }
     for (const i of x.items) pz('i' + i.id, 'Note de tâche', i.place, x.zt?.['i' + i.id]);
@@ -83,9 +90,10 @@ export const readingEntries = () =>
       push(
         'n' + k,
         x.names[k].e || [],
-        k[0] == 'P' ? 'Projet' : 'Liste',
-        [k[0] == 'P' ? 'proj' : 'bl', k],
-        k,
+        isWeekTitle(k) ? 'Semaine' : k[0] == 'P' ? 'Projet' : 'Liste',
+        isWeekTitle(k) ? ['week', k.slice(1)] : [k[0] == 'P' ? 'proj' : 'bl', k],
+        isWeekTitle(k) ? null : k,
+        isWeekTitle(k) ? k.slice(1) : undefined,
       );
       if (o[c] && v.tx && isSameInk(v.tx.s, o[c].sig)) {
         o[c].txt = v.tx.t;

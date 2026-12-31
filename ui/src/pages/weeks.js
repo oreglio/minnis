@@ -1,15 +1,16 @@
-import { monthNames, shortMonthNames } from '../i18n/language.js';
-import { renderInk } from '../ink/strokes.js';
+import { dayNumber, monthNames, shortMonthNames } from '../i18n/language.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
-import { notebookLength, weeksShown } from '../notebooks/weeks.js';
+import { placeName } from '../notebooks/names.js';
+import { notebookLength, weekTitle, weeksShown } from '../notebooks/weeks.js';
+import { remote } from '../platform/env.js';
 import { weekLabel, weekMonth } from '../state/date-labels.js';
-import { state } from '../state/store.js';
-import { openPlaceTasks, sortTasks } from '../tasks/queries.js';
+import { currentNotebook, state } from '../state/store.js';
+import { openPlaceTasks } from '../tasks/queries.js';
 import { weekOf } from '../tasks/schedule.js';
 import { goTo, renderHeader, renderPill } from '../ui/components.js';
 
 const count = (n, one, many = one + 's') => n && `${n} ${n > 1 ? many : one}`;
-const dayAndMonth = d => `${parseDate(d).getDate()} ${shortMonthNames[parseDate(d).getMonth()]}`;
+const dayAndMonth = d => `${dayNumber(parseDate(d).getDate())} ${shortMonthNames[parseDate(d).getMonth()]}`;
 const monthName = month => {
   const name = monthNames[+month.slice(5) - 1];
   return name[0].toUpperCase() + name.slice(1);
@@ -30,6 +31,7 @@ const contentsByWeek = () => {
   for (const m of state.meets) at(mondayOf(m.d)).meetings++;
   return m => weeks[m] || { open: [], done: [], meetings: 0 };
 };
+const PENCIL = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4L14 3l3 3-9 9z"/></svg>';
 const timeOf = m => {
   const now = mondayOf(state.today);
   return m < now ? 'past' : m == now ? 'now' : '';
@@ -37,17 +39,21 @@ const timeOf = m => {
 const renderWeekLine = (m, { open, done, meetings }) => {
   const past = timeOf(m) == 'past',
     end = addDays(m, 6),
-    task = sortTasks(open.length ? open : done, '')[0],
     counts = [
       open.length ? open.length + ' à faire' : count(done.length, 'faite'),
       count(meetings, 'réunion'),
     ];
-  return `<button class="wk ${timeOf(m)}" data-a="${goTo('week', m)}"><span class="p">${weekLabel(m)}</span><span>${parseDate(m).getDate()} au ${m.slice(0, 7) == end.slice(0, 7) ? parseDate(end).getDate() : dayAndMonth(end)}</span><span class="wt">${task ? renderInk(task, 15) : ''}</span><small>${counts.filter(Boolean).join(', ') || (past ? '' : 'libre')}</small></button>`;
+  const line = `<button class="wk ${timeOf(m)}" data-a="${goTo('week', m)}"><span class="p">${weekLabel(m)}</span><span>${dayNumber(parseDate(m).getDate())} au ${m.slice(0, 7) == end.slice(0, 7) ? dayNumber(parseDate(end).getDate()) : dayAndMonth(end)}</span><span class="wt">${weekTitle(m) ? placeName('W' + m, 16) : ''}</span><small>${counts.filter(Boolean).join(', ') || (past ? '' : 'libre')}</small></button>`,
+    pencil =
+      remote || currentNotebook().arch
+        ? ''
+        : `<button class="wp ${timeOf(m)} ${weekTitle(m) ? 'on' : ''}" data-a="name|W${m}" aria-label="Titre de ${weekLabel(m)}">${PENCIL}</button>`;
+  return `<div class="wr">${line}${pencil}</div>`;
 };
 const renderWeekBox = (m, { open, meetings }) => {
   const what =
     timeOf(m) == 'past' ? '' : open.length ? open.length + ' à faire' : meetings ? meetings + ' réu.' : '';
-  return `<button class="p wb ${timeOf(m)}" data-a="${goTo('week', m)}">${weekLabel(m)}<small><span class="raw">${dayAndMonth(m)}${what && ', '}</span>${what && `<span>${what}</span>`}</small></button>`;
+  return `<button class="p wb ${timeOf(m)} ${weekTitle(m) ? 'ti' : ''}" data-a="${goTo('week', m)}">${weekLabel(m)}<small><span class="raw">${dayAndMonth(m)}${what && ', '}</span>${what && `<span>${what}</span>`}</small></button>`;
 };
 
 export const weeksPages = {

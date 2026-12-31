@@ -2,6 +2,79 @@
 // (npm run changelog). The first one must be the version in app/build.gradle.kts.
 export const versions = [
   {
+    v: '0.46.1',
+    fr: [
+      'Un trait écrit juste après un « Pas enregistré » n’efface plus le précédent en cas d’arrêt brutal',
+      'Cette semaine, sur Aujourd’hui : « de plus » montre bien la suite de cette liste',
+      'Sur le web : changer la date garde le projet, même si Projets est masqué',
+      'Sur le web : deux onglets sans réseau gardent chacun leurs ajouts, et Dissocier les ferme tous',
+      'Une sauvegarde où il manque de l’encre est refusée, au lieu d’en perdre',
+    ],
+    en: [
+      'A stroke written right after “Not saved” no longer erases the one before if the app stops suddenly',
+      'This week, on Today: “more” now shows the rest of that list',
+      'On the web: changing the date keeps the project, even when Projects is hidden',
+      'On the web: two tabs without a network each keep what you add, and Unlink closes them all',
+      'A backup with missing ink is refused, instead of losing some',
+    ],
+  },
+  {
+    v: '0.46',
+    fr: [
+      'Réglages, Mes pages : choisis ce que montrent Accueil et Aujourd’hui, dans quel ordre, et la page d’ouverture',
+      'Réglages, Police : règle la taille du texte de l’app et des tâches, de 8 à 16 points',
+      'Aa partout : noms de projets, de listes et de carnets, lignes réécrites, titres de réunion',
+      'Viwoods Android 16 : l’encre rapide n’est plus lancée quand le système la réserve à ses applis',
+    ],
+    en: [
+      'Settings, My pages: choose what Home and Today show, in which order, and the page Minnis opens on',
+      'Settings, Font: set the text size of the app and of tasks, from 8 to 16 points',
+      'Aa everywhere: names of projects, lists and notebooks, lines you rewrite, meeting titles',
+      'Viwoods Android 16: fast ink is no longer started when the system keeps it for its own apps',
+    ],
+  },
+  {
+    v: '0.45',
+    fr: [
+      'Titre de semaine : Aa montre le texte tout de suite, dans la fenêtre',
+      'Une lecture d’écriture qui échoue est relancée toute seule',
+    ],
+    en: [
+      'Week title: Aa shows the text at once, in its window',
+      'A handwriting reading that fails is tried again by itself',
+    ],
+  },
+  {
+    v: '0.44',
+    fr: [
+      'Réglages, Sections : masque les projets, les habitudes ou les carnets si tu ne t’en sers pas',
+      'Six langues de plus : allemand, espagnol, italien, portugais, néerlandais et tchèque',
+      'Aa peut lire ton écriture dans la langue choisie',
+      'Sans serveur de synchro, les mises à jour viennent de GitHub, quand tu le demandes',
+    ],
+    en: [
+      'Settings, Sections: hide projects, habits or notebooks if you do not use them',
+      'Six more languages: German, Spanish, Italian, Portuguese, Dutch and Czech',
+      'Aa can read your handwriting in the language you choose',
+      'Without a sync server, updates come from GitHub, when you ask',
+    ],
+  },
+  {
+    v: '0.43',
+    fr: [
+      'Un titre pour les semaines qui comptent : touche le crayon dans SEMAINES, ou Titre sur la semaine',
+      'Aa dans la fenêtre du titre le passe en texte',
+      'La liste des semaines n’affiche plus une tâche au hasard',
+      'Sur ordinateur aussi : Liste ou Année',
+    ],
+    en: [
+      'A title for the weeks that matter: tap the pencil in WEEKS, or Title on the week',
+      'Aa in the title window turns it to text',
+      'The list of weeks no longer shows one task at random',
+      'On a computer too: List or Year',
+    ],
+  },
+  {
     v: '0.42',
     fr: [
       'Toucher SEMAINES ouvre toutes les semaines : en liste avec ce qu’il y a dedans, ou l’année entière',

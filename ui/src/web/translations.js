@@ -1,11 +1,17 @@
-// English for the words only the web uses. The others are in i18n/en.js.
+// English for the words only the web uses. The others are in i18n/en.js; the other languages hold them all.
 export const webTranslations = {
   Version: 'Version',
+  'Cet appareil refuse de garder ce texte, et il n’y a pas de réseau. Ton texte est toujours là, réessaie.':
+    'Not saved: this device refused to store it and there is no network. Your text is still here, try again.',
+  'En attente depuis plus de 30 jours, jamais reçu par la tablette :':
+    'Waited more than 30 days, the tablet never received:',
+  'une modification': 'a change',
+  'hors ligne': 'offline',
   'Mettre à jour': 'Update',
   'Recherche…': 'Checking…',
   'Mise à jour…': 'Updating…',
   'Pas de réseau': 'No network',
-  '✓ À jour': '✓ Up to date',
+  'À jour': 'Up to date',
   Déplacer: 'Move',
   'Autre date': 'Other date',
   'Semaine prochaine': 'Next week',
@@ -29,7 +35,7 @@ export const webTranslations = {
   'Nouvelle décision': 'New decision',
   'Nouvelle note': 'New note',
   Note: 'Note',
-  '+ Écrire une note': '+ Write a note',
+  'Écrire une note': 'Write a note',
   Jour: 'Day',
   'Par date': 'By date',
   'Souvent reportées': 'Often moved',
@@ -39,7 +45,7 @@ export const webTranslations = {
   Nom: 'Name',
   Quand: 'When',
   Demain: 'Tomorrow',
-  '+ Ajouter une tâche': '+ Add a task',
+  'Ajouter une tâche': 'Add a task',
   'Ce code ouvre tous tes carnets synchronisés et permet d’y ajouter : ne le donne à personne.':
     'This code opens all your synced notebooks and can add to them: do not give it to anyone.',
   Archivés: 'Archived',

@@ -7,7 +7,7 @@ D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; trap 'exit 1' HUP INT TERM
 git clone -q --depth 1 https://github.com/oreglio/minnis.git "$D/src"; cd "$D/src"
 [ ! -e keystore ] && grep -q "versionName = \"$V\"" app/build.gradle.kts || { echo "REFUSÉ : le dépôt public n'est pas en $V"; exit 1; }
 printf 'sdk.dir=%s\n' "${ANDROID_HOME:-$HOME/Library/Android/sdk}" > local.properties
-(cd ui && npm ci --silent); ./gradlew assembleRelease -q
+(cd ui && npm ci --silent); ./gradlew assembleRelease -q -Pupdates.url=https://api.github.com/repos/oreglio/minnis/releases/latest
 cp app/build/outputs/apk/release/app-release-unsigned.apk "$D/a.apk"
 export P=$(sed -n 's/^password=//p' "$HERE/keystore/public.properties")
 "$BT/zipalign" -f -p 4 "$D/a.apk" "$D/b.apk"

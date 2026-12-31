@@ -6,6 +6,6 @@ export const settingPages = {
   cfg: () => pageTitle('Réglages') + renderSettings(),
   pol: () =>
     backButton('Réglages', app.goTo('cfg', '')) +
-    pageTitle('Police', 'Touche une colonne, puis choisis ses deux polices') +
+    pageTitle('Police', 'Touche une colonne, puis choisis ses polices et leur taille') +
     app.renderFontPicker(),
 };

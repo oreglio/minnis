@@ -1,11 +1,12 @@
 import { language } from '../i18n/language.js';
+import { LANGUAGES } from '../i18n/languages.js';
 import { renderZone } from '../ink/zones.js';
 import { escapeHtml } from '../lib/text.js';
 import { newsPages } from '../news/pages.js';
 import { native, remote } from '../platform/env.js';
 import { renderNotebookDates } from '../settings/calendar.js';
 import { renderFontPicker } from '../settings/font-picker.js';
-import { currentFont, fontName } from '../settings/fonts.js';
+import { NORMAL_SIZE, currentFont, currentSize, fontName } from '../settings/fonts.js';
 import { shortDay } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
@@ -18,15 +19,15 @@ export const settingsPages = {
       renderHeader(
         'RÉGLAGES',
         'Police',
-        'Touche une colonne, puis choisis ses deux polices',
+        'Touche une colonne, puis choisis ses polices et leur taille',
         renderPill('‹ Réglages', goTo('cfg', '')),
       ) + renderFontPicker()
     );
   },
   // news|<page>
   news(a) {
-    const lang = language == 'en' ? 'en' : 'fr',
-      pages = newsPages(lang),
+    const lang = language == 'fr' ? 'fr' : 'en',
+      pages = newsPages(lang, Math.max(1, currentSize(0) / NORMAL_SIZE)),
       p = Math.min(Math.max(+a || 0, 0), pages.length - 1);
     return (
       renderHeader('RÉGLAGES', 'Nouveautés', '', renderPill('‹ Réglages', goTo('cfg', ''))) +
@@ -39,7 +40,7 @@ export const settingsPages = {
   },
   cfg() {
     if (remote) return renderHeader('MINNIS', 'Réglages', '') + remote.renderSettings();
-    const o = (k, l) => l.map(([v, t]) => renderPill(t, `cfg|${k}|${v}`, (state[k] || 'fr') == v)).join(''),
+    const o = (k, l) => l.map(([v, t]) => renderPill(t, `cfg|${k}|${v}`, state[k] == v)).join(''),
       L = (t, h) => `<div class="ln"><b>${t}</b><div class="ps">${h}</div></div>`,
       G = (t, x, h) => `<section class="grp"><h3>${t} <span>${x}</span></h3>${h}</section>`,
       f = native?.fast(),
@@ -89,20 +90,9 @@ export const settingsPages = {
         '',
         L(
           'Langue',
-          o('lang', [
-            ['fr', 'Français'],
-            ['en', 'English'],
-          ]) +
-            renderPill(
-              (state.hbv
-                ? state.hbt
-                  ? 'Habitudes : onglet en bas'
-                  : 'Habitudes : dans Tâches'
-                : 'Habitudes : masquées') + ' ▾',
-              'hbp0',
-              state.hbv,
-              'end',
-            ),
+          renderPill(`<span class="raw">${LANGUAGES[language].name}</span>&nbsp;▾`, 'lang') +
+            renderPill('Sections ▾', 'sec', 0, 'end') +
+            (remote ? '' : renderPill('Mes pages ›', goTo('mine', 'home'))),
         ) +
           L(
             'Barre',

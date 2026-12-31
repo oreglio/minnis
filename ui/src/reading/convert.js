@@ -67,10 +67,11 @@ export const readNext = () => {
         ? 2
         : e.k[0] == 'k'
           ? +!!e.b.n.av
-          : /^[xhn]/.test(e.k) && readableLines(notebookData(e.b.id)).find(i => readingKey(i) == e.k)?.av
+          : /^[xhnt]/.test(e.k) && readableLines(notebookData(e.b.id)).find(i => readingKey(i) == e.k)?.av
             ? 1
             : 0;
-    l.sort((a, b) => w(b) - w(a));
+    const rank = new Map(l.map(e => [e, w(e)]));
+    l.sort((a, b) => rank.get(b) - rank.get(a));
   }
   session.readingStatus = `Lecture de ton écriture, encore ${l.length}…`;
   native.read(
@@ -112,11 +113,14 @@ export const showAsText = l => {
     wait,
   };
 };
+// A failure is often brief: tries again by itself, three times
+let failures = 0;
 export const receiveReading = l => {
   session.readingStatus = '';
   const w = session.wantedReading;
   if (!Array.isArray(l)) {
     session.readingError = 'La lecture a échoué : ' + l;
+    if (++failures <= 3) setTimeout(readNext, 3000);
     session.wantedReading = null;
     if (w && !session.stroke && !session.popup)
       session.popup = {
@@ -124,6 +128,7 @@ export const receiveReading = l => {
       };
   } else {
     session.readingError = '';
+    failures = 0;
     for (const x of l) {
       const d = notebookData(x.b);
       if (d)

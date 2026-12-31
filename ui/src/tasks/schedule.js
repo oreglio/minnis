@@ -1,4 +1,4 @@
-import { language, longDayNames } from '../i18n/language.js';
+import { dayInSentence } from '../i18n/language.js';
 import { addDays, addMonths, mondayOf, parseDate } from '../lib/dates.js';
 import { activePlaces } from '../notebooks/places.js';
 import { shortDate, shortDay, weekLabel } from '../state/date-labels.js';
@@ -145,18 +145,7 @@ export const moveToPlace = (i, k) => {
 // Repeat {k, a}: a = start date, which sets the day. The next one is born on ticking; nx keeps its number, so
 // it can be unticked.
 export const repeatLabel = ({ k, a }) => {
-  if (language == 'en') {
-    const j = longDayNames[parseDate(a).getDay()],
-      n = parseDate(a).getDate();
-    return {
-      d: 'Every day',
-      wd: 'Monday to Friday',
-      w: 'Every ' + j,
-      w2: `Every other ${j}`,
-      m: `Monthly, on day ${n}`,
-    }[k];
-  }
-  const j = longDayNames[parseDate(a).getDay()].toLowerCase(),
+  const j = dayInSentence(parseDate(a).getDay()),
     n = parseDate(a).getDate();
   return {
     d: 'Tous les jours',
@@ -189,14 +178,15 @@ export const nextOccurrence = ({ k, a }, after) => {
     Math.max(0, Math.floor(Math.round((parseDate(after) - parseDate(a)) / 864e5) / p) + 1) * p,
   );
 };
-// The next one of a repeated task is removed only if nobody touched it: rewritten, moved or annotated, it
-// stays
+// The next one of a repeated task is removed only if nobody touched it: rewritten, corrected, moved or
+// annotated, it stays
 const isUntouchedCopy = (x, i, n) =>
   !n.done &&
   !n.pri &&
   !n.w &&
   !n.h?.length &&
   !n.links?.length &&
+  (!n.tx || JSON.stringify(n.tx) == JSON.stringify(i.tx)) &&
   n.due == n.first &&
   !(x.zones['i' + n.id] || []).length &&
   ['k', 'e', 'src', 'place', 'rep'].every(f => JSON.stringify(n[f]) == JSON.stringify(i[f]));

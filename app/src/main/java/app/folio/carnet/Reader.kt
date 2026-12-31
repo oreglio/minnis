@@ -1,5 +1,6 @@
 package app.folio.carnet
 
+import android.content.SharedPreferences
 import android.util.Log
 import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.common.model.DownloadConditions
@@ -19,15 +20,73 @@ import org.json.JSONObject
  * Reads handwriting on the tablet, without sending the strokes. `changed` receives an error
  * message, or an empty string.
  */
-class Reader(private val changed: (String) -> Unit) {
+class Reader(private val prefs: SharedPreferences, private val changed: (String) -> Unit) {
     private val work = Executors.newSingleThreadExecutor()
     private var recognizer: DigitalInkRecognizer? = null
-    private val model by lazy {
+
+    /** One model per language. French first: the only one, up to version 0.43. */
+    @Volatile
+    var lang: String = prefs.getString("lang", null) ?: "fr-FR"
+        private set
+
+    private var model = modelOf(lang)
+
+    private fun modelOf(tag: String) =
         DigitalInkRecognitionModel.builder(
-                DigitalInkRecognitionModelIdentifier.fromLanguageTag("fr-FR")
+                DigitalInkRecognitionModelIdentifier.fromLanguageTag(tag)
                     ?: DigitalInkRecognitionModelIdentifier.FR
             )
             .build()
+
+    private fun here(m: DigitalInkRecognitionModel) =
+        Tasks.await(RemoteModelManager.getInstance().isModelDownloaded(m), 20, TimeUnit.SECONDS)
+
+    private fun fetch(m: DigitalInkRecognitionModel) {
+        Tasks.await(
+            RemoteModelManager.getInstance().download(m, DownloadConditions.Builder().build()),
+            5,
+            TimeUnit.MINUTES,
+        )
+    }
+
+    private fun adopt(tag: String, m: DigitalInkRecognitionModel) {
+        recognizer?.close()
+        recognizer = null
+        model = m
+        lang = tag
+        prefs.edit().putString("lang", tag).apply()
+    }
+
+    /**
+     * Reads in the language [tag]. A model already here keeps reading while the other one is
+     * missing, unless [get] asks to download it: reading never stops because of a choice of words.
+     */
+    fun use(tag: String, get: Boolean) {
+        work.execute {
+            if (tag == lang) return@execute
+            val before = state
+            var e = ""
+            try {
+                val m = modelOf(tag)
+                if (get && !here(m)) {
+                    state = "loading"
+                    changed("")
+                    fetch(m)
+                }
+                if (here(m)) {
+                    adopt(tag, m)
+                    state = "ready"
+                } else if (before != "ready") {
+                    adopt(tag, m)
+                    state = "missing"
+                }
+            } catch (x: Exception) {
+                Log.w("Folio", "lecture", x)
+                state = before
+                if (get) e = "Téléchargement impossible. Vérifie le Wi-Fi, puis réessaie."
+            }
+            changed(e)
+        }
     }
 
     /** wait, missing, loading or ready */
@@ -37,16 +96,7 @@ class Reader(private val changed: (String) -> Unit) {
 
     init {
         run("") {
-            state =
-                if (
-                    Tasks.await(
-                        RemoteModelManager.getInstance().isModelDownloaded(model),
-                        20,
-                        TimeUnit.SECONDS,
-                    )
-                )
-                    "ready"
-                else "missing"
+            state = if (here(model)) "ready" else "missing"
         }
     }
 
@@ -55,12 +105,7 @@ class Reader(private val changed: (String) -> Unit) {
         state = "loading"
         changed("")
         run("Téléchargement impossible. Vérifie le Wi-Fi, puis réessaie.") {
-            Tasks.await(
-                RemoteModelManager.getInstance()
-                    .download(model, DownloadConditions.Builder().build()),
-                5,
-                TimeUnit.MINUTES,
-            )
+            fetch(model)
             state = "ready"
         }
     }

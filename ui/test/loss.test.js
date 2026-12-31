@@ -82,6 +82,10 @@ test('the calendar editor receives only one local title and its schedule, never 
   actions.calendarSend();
   const late = new Date(2026, 11, 30, 23, 45).getTime();
   assert.deepEqual(calls[1], ['Lunch', late, late + 3600000, false]);
+  m.tx = { s: signatureOf(m.e), t: 'Corrected lunch' };
+  m.tv = 0;
+  actions.calendarEditor(m.id);
+  assert.equal(session.popup.v, 'Corrected lunch');
   m.e = [{ t: 'Typed title' }];
   actions.calendarEditor(m.id);
   actions.calendarSend();
@@ -105,7 +109,9 @@ test('incremental ink matches the finished path for dots and coalesced samples',
 });
 
 test('deleting a local occurrence keeps the next meeting, not its private notes', () => {
-  const m = { id: 'm100', d: TODAY, h: '', e: ink(), rep: { k: 'd' } };
+  const m = { id: 'm100', d: TODAY, h: '', allDay: 1, e: ink(), rep: { k: 'd' } };
+  m.tx = { s: signatureOf(m.e), t: 'Corrected' };
+  m.tv = 1;
   state.meets = [m];
   state.zones[m.id] = ink(4);
   actions.go('meet', m.id);
@@ -116,6 +122,9 @@ test('deleting a local occurrence keeps the next meeting, not its private notes'
     ['2026-12-31'],
   );
   assert.deepEqual(state.meets[0].e, ink());
+  assert.equal(state.meets[0].allDay, 1);
+  assert.deepEqual(state.meets[0].tx, m.tx);
+  assert.equal(state.meets[0].tv, 1);
   assert.equal(state.zones[state.meets[0].id], undefined);
 });
 
@@ -349,15 +358,14 @@ test('un enregistrement refusé se signale tout de suite, et reprend (08)', () =
   disk.failing = true;
   store.save();
   assert.equal(seen.at(-1), 'stockage plein');
-  // a small draft that goes through does not silence the alert
-  disk.failing = false;
+  // a new draft silences the alert only by saving all the rest with it
   session.drafts = { 0: { to: 'q||', e: ink() } };
   store.saveDrafts();
   assert.equal(store.saveError, 'stockage plein');
-  session.drafts = {};
   disk.failing = false;
-  store.save();
+  store.saveDrafts();
   assert.equal(seen.at(-1), '');
+  assert.equal(stored('draft').length, 1);
   assert.deepEqual(
     [0, 1, 2].map(n => stored('c1/z/m1/' + n).length),
     [100, 100, 1],

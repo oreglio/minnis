@@ -23,10 +23,13 @@ android {
         minSdk = 29
         // Must stay 30: beyond, Viwoods closes access to the fast ink
         targetSdk = 30
-        versionCode = (findProperty("vc") as String?)?.toInt() ?: 64
-        versionName = "0.42"
+        versionCode = (findProperty("vc") as String?)?.toInt() ?: 69
+        versionName = "0.46.1"
+        (findProperty("vn") as String?)?.let { versionName = it }
         buildConfigField("String", "SYNC_URL", syncValue("url"))
         buildConfigField("String", "SYNC_CODE", syncValue("code"))
+        // Where an app without a sync server looks for updates: see gradle.properties
+        buildConfigField("String", "UPDATE_URL", "\"${findProperty("updates.url") ?: ""}\"")
         ndk { abiFilters += "arm64-v8a" }
     }
     signingConfigs {

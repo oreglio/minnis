@@ -3,7 +3,7 @@ import { inkOf, readTextOf, renderInk } from '../ink/strokes.js';
 import { fullPageLink, renderEmptyLine, renderZone } from '../ink/zones.js';
 import { addDays, mondayOf } from '../lib/dates.js';
 import { placeButton, placeLabel } from '../notebooks/names.js';
-import { activePlaces } from '../notebooks/places.js';
+import { activePlaces, hasOtherNotebooks, showsProjects } from '../notebooks/places.js';
 import { remote } from '../platform/env.js';
 import { isBeingRead } from '../reading/convert.js';
 import { shortDate, shortDay, weekLabel } from '../state/date-labels.js';
@@ -166,7 +166,7 @@ export const tasksPages = {
         .map(([k, t]) => renderPill(`${t} ${cnt(k)}`, 'tf|f|' + k, session.tasksFilter.f == k))
         .join(
           '',
-        )}<span class="seg" role="group" aria-label="Regrouper">${renderPill('Date', 'tf|g|date', session.tasksFilter.g == 'date')}${renderPill('Projet', 'tf|g|place', session.tasksFilter.g == 'place')}</span><button class="p" data-a="pick|filt">${session.tasksFilter.p || 'Partout'}&nbsp;&nbsp;▾</button></div><div style="height:calc(6*var(--u))"></div>` +
+        )}<span class="seg" role="group" aria-label="Regrouper">${renderPill('Date', 'tf|g|date', session.tasksFilter.g == 'date')}${renderPill(showsProjects() ? 'Projet' : 'Liste', 'tf|g|place', session.tasksFilter.g == 'place')}</span><button class="p" data-a="pick|filt">${session.tasksFilter.p || 'Partout'}&nbsp;&nbsp;▾</button></div><div style="height:calc(6*var(--u))"></div>` +
       `<div style="--rh:${state.rh + 3}">` +
       (pg[session.tasksFilter.n]
         .map(x =>
@@ -178,7 +178,7 @@ export const tasksPages = {
         )
         .join('') || '<div class="empty">Rien ici.</div>') +
       '</div>' +
-      `<div class="bar">${q ? `<div class="ps"><b class="ct">${q} sélectionnée${q > 1 ? 's' : ''}</b>${renderPill('✕', 'tognone')}${renderPill('Supprimer', 'del1')}${state.books.filter(b => !b.arch).length > 1 ? renderPill('Carnet ▾', 'mv') : ''}${renderPill('Aa', 'txb')}</div><div class="ps">${renderPill('Aujourd’hui', 'bulk|0', 1)}${renderPill('Priorité', 'bulk|pri')}${renderPill('Demain', 'bulk|1')}${renderPill('Date ▾', 'dpick|bulk')}${renderPill('Sans date', 'bulk|x')}${renderPill('Ranger ▾', 'pick|bulk')}${renderPill('Fait', 'bulk|ok')}</div>` : `<div class="ps"><span class="ct">${l.length} tâche${l.length > 1 ? 's' : ''}</span>${l.length ? renderPill('Tout sélectionner', 'togall|' + l.filter(i => !i.done || session.tasksFilter.f == 'done').map(i => i.id)) : ''}${wp != session.tasksFilter.n && !currentNotebook().arch && !state.names[session.tasksFilter.p]?.arch ? renderPill('+ Nouvelle tâche', 'addt|') : ''}</div>`}${pg.length > 1 ? `<div class="ps pgn">${renderPill('‹', 'tf|n|' + Math.max(0, session.tasksFilter.n - 1))}<span>${session.tasksFilter.n + 1} / ${pg.length}</span>${renderPill('›', 'tf|n|' + Math.min(pg.length - 1, session.tasksFilter.n + 1))}</div>` : ''}</div>`
+      `<div class="bar">${q ? `<div class="ps"><b class="ct">${q} sélectionnée${q > 1 ? 's' : ''}</b>${renderPill('✕', 'tognone')}${renderPill('Supprimer', 'del1')}${hasOtherNotebooks() ? renderPill('Carnet ▾', 'mv') : ''}${renderPill('Aa', 'txb')}</div><div class="ps">${renderPill('Aujourd’hui', 'bulk|0', 1)}${renderPill('Priorité', 'bulk|pri')}${renderPill('Demain', 'bulk|1')}${renderPill('Date ▾', 'dpick|bulk')}${renderPill('Sans date', 'bulk|x')}${renderPill('Ranger ▾', 'pick|bulk')}${renderPill('Fait', 'bulk|ok')}</div>` : `<div class="ps"><span class="ct">${l.length} tâche${l.length > 1 ? 's' : ''}</span>${l.length ? renderPill('Tout sélectionner', 'togall|' + l.filter(i => !i.done || session.tasksFilter.f == 'done').map(i => i.id)) : ''}${wp != session.tasksFilter.n && !currentNotebook().arch && !state.names[session.tasksFilter.p]?.arch ? renderPill('+ Nouvelle tâche', 'addt|') : ''}</div>`}${pg.length > 1 ? `<div class="ps pgn">${renderPill('‹', 'tf|n|' + Math.max(0, session.tasksFilter.n - 1))}<span>${session.tasksFilter.n + 1} / ${pg.length}</span>${renderPill('›', 'tf|n|' + Math.min(pg.length - 1, session.tasksFilter.n + 1))}</div>` : ''}</div>`
     );
   },
   item(id) {

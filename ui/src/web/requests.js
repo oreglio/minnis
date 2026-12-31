@@ -6,6 +6,8 @@ import { sendRequest } from './sync/queue.js';
 export const findTask = id => app.state.items.find(i => i.id == id);
 // pend 2: written here and not yet received by the tablet, so it has no number of its own there
 export const isEditable = task => !!task && !task.done && task.pend != 2;
+// A note goes to the line's number, which may be another line's on the tablet until it has confirmed this one
+export const canAnnotate = (kind, id) => kind != 'i' || findTask(id)?.pend != 2;
 // How the tablet will find the task: its number, and the request that created it if it came from the web
 export const taskReference = task => ({ i: task.id, ...(task.o ? { o: task.o } : {}) });
 
