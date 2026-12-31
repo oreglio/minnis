@@ -2,6 +2,17 @@
 // (npm run changelog). The first one must be the version in app/build.gradle.kts.
 export const versions = [
   {
+    v: '0.45',
+    fr: [
+      'Titre de semaine : Aa montre le texte tout de suite, dans la fenêtre',
+      'Une lecture d’écriture qui échoue est relancée toute seule',
+    ],
+    en: [
+      'Week title: Aa shows the text at once, in its window',
+      'A handwriting reading that fails is tried again by itself',
+    ],
+  },
+  {
     v: '0.44',
     fr: [
       'Réglages, Sections : masque les projets, les habitudes ou les carnets si tu ne t’en sers pas',

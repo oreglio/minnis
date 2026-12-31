@@ -4,6 +4,7 @@ import { autoReadFlag } from '../input/drafts.js';
 import { allPlaces, nextPlaceCode } from '../notebooks/places.js';
 import { isWeekTitle } from '../notebooks/weeks.js';
 import { startAutoReading } from '../reading/convert.js';
+import { readTitle } from '../reading/title.js';
 import { saveUndoPoint } from '../state/history.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
@@ -60,13 +61,15 @@ export const placesActions = {
       e: title ? [...(title.e || [])] : [],
       asText: title ? !!readTextOf(title) || !!title.av : !!state.aa,
     };
+    readTitle();
   },
   nameaa() {
     session.popup.asText = !session.popup.asText;
+    readTitle();
   },
   // Saved empty, the title goes away
   titleok() {
-    const { k, e, asText } = session.popup,
+    const { k, e, asText, tx } = session.popup,
       old = state.names[k];
     session.popup = null;
     if (!e.length && !old) return;
@@ -75,7 +78,7 @@ export const placesActions = {
     delete state.names[k];
     if (!e.length) return;
     const title = { e };
-    if (old?.tx) title.tx = old.tx;
+    if (tx || old?.tx) title.tx = tx || old.tx;
     // Already read, or corrected by hand, and the ink has not moved: nothing to read again
     if (asText && !readTextOf({ ...title, tv: 1 })) title.av = 1;
     else if (asText) title.tv = 1;
@@ -90,6 +93,7 @@ export const placesActions = {
   },
   nameclr() {
     session.popup.e = [];
+    readTitle();
   },
   nameok() {
     if (isWeekTitle(session.popup.k)) return actions.titleok();

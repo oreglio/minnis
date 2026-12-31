@@ -4,6 +4,7 @@ import { endStroke } from '../input/pen.js';
 import { syncCalendar } from '../meetings/meetings.js';
 import { currentDate, native, root } from './env.js';
 import { readNext, receiveReading } from '../reading/convert.js';
+import { receiveTitle } from '../reading/title.js';
 import { refreshSearch } from '../reading/search.js';
 import { session } from '../state/session.js';
 import { currentNotebook, save, saveError, state, watchSaves } from '../state/store.js';
@@ -110,7 +111,10 @@ export function connectAndroid() {
         session.updateAvailable = !!updateStatus()?.name;
         if (state.view[0] == 'cfg' && !session.stroke) render();
       },
-      read: receiveReading,
+      read(answer) {
+        const rest = receiveTitle(answer);
+        if (rest) receiveReading(rest);
+      },
       reader(e) {
         session.readingError = e || '';
         readNext();

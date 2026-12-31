@@ -77,6 +77,7 @@ export const PHRASES = {
   Original: 'Originál',
   Corriger: 'Opravit',
   'Corriger le texte': 'Opravit text',
+  'Pas réussi à lire. Ton écriture reste.': 'Nepodařilo se přečíst. Tvoje písmo zůstává.',
   'Lecture…': 'Čtení…',
   'Afficher en texte': 'Zobrazit jako text',
   'La lecture de l’écriture se fait dans l’app, sur la tablette.': 'Rukopis se čte v aplikaci, na tabletu.',

@@ -78,6 +78,7 @@ export const EN_PHRASES = {
   Original: 'Original',
   Corriger: 'Correct',
   'Corriger le texte': 'Correct the text',
+  'Pas réussi à lire. Ton écriture reste.': 'Could not read it. Your handwriting stays.',
   'Lecture…': 'Reading…',
   'Afficher en texte': 'Show as text',
   'La lecture de l’écriture se fait dans l’app, sur la tablette.':

@@ -50,3 +50,15 @@
 .lgs {
   margin-top: calc(8 * var(--u));
 }
+/* The text of a title being written: its place is kept, so that nothing moves under the pen */
+.pop .rd {
+  min-height: calc(24 * var(--u));
+  margin-top: calc(6 * var(--u));
+  line-height: calc(24 * var(--u));
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pop .rd b {
+  font-size: calc(16 * var(--u));
+}

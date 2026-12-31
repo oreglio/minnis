@@ -112,11 +112,14 @@ export const showAsText = l => {
     wait,
   };
 };
+// A failure is often brief: tries again by itself, three times
+let failures = 0;
 export const receiveReading = l => {
   session.readingStatus = '';
   const w = session.wantedReading;
   if (!Array.isArray(l)) {
     session.readingError = 'La lecture a échoué : ' + l;
+    if (++failures <= 3) setTimeout(readNext, 3000);
     session.wantedReading = null;
     if (w && !session.stroke && !session.popup)
       session.popup = {
@@ -124,6 +127,7 @@ export const receiveReading = l => {
       };
   } else {
     session.readingError = '';
+    failures = 0;
     for (const x of l) {
       const d = notebookData(x.b);
       if (d)

@@ -79,6 +79,7 @@ export const PHRASES = {
   Original: 'Origineel',
   Corriger: 'Verbeteren',
   'Corriger le texte': 'Tekst verbeteren',
+  'Pas réussi à lire. Ton écriture reste.': 'Niet gelukt om te lezen. Je handschrift blijft.',
   'Lecture…': 'Lezen…',
   'Afficher en texte': 'Als tekst tonen',
   'La lecture de l’écriture se fait dans l’app, sur la tablette.':

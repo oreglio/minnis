@@ -78,6 +78,7 @@ export const PHRASES = {
   Original: 'Original',
   Corriger: 'Corregir',
   'Corriger le texte': 'Corregir el texto',
+  'Pas réussi à lire. Ton écriture reste.': 'No se ha podido leer. Tu escritura se queda.',
   'Lecture…': 'Leyendo…',
   'Afficher en texte': 'Mostrar como texto',
   'La lecture de l’écriture se fait dans l’app, sur la tablette.':

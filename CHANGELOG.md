@@ -2,6 +2,11 @@
 
 Written by `npm run changelog` from `ui/src/news/versions.js`. Do not edit by hand.
 
+## 0.45
+
+- Week title: Aa shows the text at once, in its window
+- A handwriting reading that fails is tried again by itself
+
 ## 0.44
 
 - Settings, Sections: hide projects, habits or notebooks if you do not use them
