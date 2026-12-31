@@ -41,7 +41,6 @@ with sync_playwright() as pw:
         assert boxes.last.bounding_box()['y'] + wide['height'] <= page.locator('.ft').bounding_box()['y']
         panel.click()
         assert page.locator('.rail').is_visible()
-        print('OK', cells, 'cells', round(normal['width']), round(wide['width']), round(wide['height']))
         page.locator('.tabs button').nth(0 if cells == 35 else 1).click()
 
     point('mousePressed', .1, .2, 0)

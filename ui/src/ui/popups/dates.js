@@ -95,7 +95,7 @@ export const calendarsPopup = () => {
       none: 'Lecture réussie. Aucun événement sur cette période.',
     }[status];
   return `<h3>Mes agendas <span>les 30 prochains jours</span></h3>
-    <p>${l.length ? 'Minnis demande un accès en écriture uniquement pour une suppression confirmée. La synchronisation vers Outlook dépend de l’agenda.' : 'Lecture seule. Les agendas privés de Daily ne sont pas accessibles.'}</p>
+    ${l.length ? '<p>Minnis demande un accès en écriture uniquement pour une suppression confirmée. La synchronisation vers Outlook dépend de l’agenda.</p>' : ''}
     <div class="lab"><b>Carnet ouvert</b> · <span class="raw">${notebookName(currentNotebook())}</span></div>
     <p role="status">${message}</p>
     ${state.agAt ? `<div class="lab"><b>Dernière lecture réussie</b> <time>${new Date(state.agAt).toLocaleString()}</time></div>` : ''}

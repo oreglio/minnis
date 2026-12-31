@@ -15,8 +15,7 @@ import { renderMeetingRow, renderPaged, renderSection, renderTaskRow } from '../
 import { weekOf } from '../tasks/schedule.js';
 import { goTo, renderHeader, renderPill, weekTabs } from '../ui/components.js';
 
-// Keep the original center and scale both axes together, even when a date also appears
-// in a shorter, six-week month. Ink may extend into the margins of the old 50 x 30 box.
+// Keep ink centered across month layouts, including strokes outside the original 50 x 30 box.
 const monthBox = ink => {
   if (!ink?.length) return '0 0 50 30';
   const [x, y, w, h] = boundsOf(ink),

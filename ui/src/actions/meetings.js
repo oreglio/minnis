@@ -34,7 +34,6 @@ export const meetingsActions = {
       session.popup = { t: 'calendarDateError' };
       return;
     }
-    // Only the title (t), never the private notes (z).
     const k = readingKey(m),
       v = titleText(m) || readingOf(m),
       sig = signatureOf(m.e),

@@ -68,8 +68,7 @@ export const groupMeetings = (f, p) => {
     old: old.length,
   };
 };
-// Only objects from a live read can authorize a provider operation. Undo and restore
-// create new objects and deliberately do not copy these links.
+// Undo and restore must not carry over permission to delete a provider event.
 export let calendarLinks = new WeakMap();
 
 // Only a complete read can establish that an imported meeting was deleted.

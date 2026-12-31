@@ -573,8 +573,6 @@ export const PHRASES = {
   'Mes agendas': 'Moje kalendáře',
   'les 30 prochains jours': 'příštích 30 dní',
   'Non affiché': 'Nezobrazeno',
-  'Lecture seule. Les agendas privés de Daily ne sont pas accessibles.':
-    'Pouze pro čtení. Soukromé kalendáře aplikace Daily nejsou přístupné.',
   'Service d’agenda Android indisponible. Les réunions sont conservées.':
     'Služba kalendáře Androidu není k dispozici. Schůzky zůstávají uložené.',
   'Android ne partage aucun agenda avec Minnis.': 'Android nesdílí s Minnis žádný kalendář.',

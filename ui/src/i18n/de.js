@@ -592,8 +592,6 @@ export const PHRASES = {
   'Mes agendas': 'Meine Kalender',
   'les 30 prochains jours': 'die nächsten 30 Tage',
   'Non affiché': 'Nicht angezeigt',
-  'Lecture seule. Les agendas privés de Daily ne sont pas accessibles.':
-    'Nur lesen. Auf private Kalender von Daily hat Minnis keinen Zugriff.',
   'Service d’agenda Android indisponible. Les réunions sont conservées.':
     'Android-Kalenderdienst nicht verfügbar. Die Meetings bleiben erhalten.',
   'Android ne partage aucun agenda avec Minnis.': 'Android gibt keine Kalender für Minnis frei.',

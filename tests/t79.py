@@ -88,8 +88,6 @@ with sync_playwright() as pw:
                 if wide:
                     hide()
                 box = check_fit(weeks)
-                print('OK', width, height, weeks, 'wide' if wide else 'panel',
-                      round(box['width']), round(box['height']))
                 if wide:
                     panel.tap()
                 plus.tap()

@@ -175,7 +175,7 @@ export function listenForPen() {
       }
       z.append(n);
       session.stroke.n = n;
-      // Fast ink is a preview, not proof that the tablet actually displayed this stroke.
+      // Native fast ink may be unavailable even when enabled.
       n.setAttribute('d', strokePath(p));
     }
   };
@@ -204,8 +204,7 @@ export function listenForPen() {
     if (e.pointerId != pendingPen && e.pointerId != session.stroke?.id) return;
     const l = e.getCoalescedEvents?.() || [];
     const samples = l.length ? l : [e];
-    // A hover may retain pressure or a barrel button, but not tip contact. Never borrow
-    // the latest button state for a historical sample that explicitly reported no buttons.
+    // Check contact per sample: hovering can still report pressure or a barrel button.
     const points =
       e.pointerType == 'pen'
         ? samples.filter(
