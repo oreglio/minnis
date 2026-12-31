@@ -465,6 +465,14 @@ export const PHRASES = {
   Réécrite: 'Reescrita',
   'Sans date': 'Sin fecha',
   'Sans heure': 'Sin hora',
+  'Toute la journée': 'Todo el día',
+  'Masquer le panneau': 'Ocultar panel',
+  'Afficher le panneau': 'Mostrar panel',
+  Zoom: 'Zoom',
+  'Réduire les cases': 'Reducir la altura de las celdas',
+  'Agrandir les cases': 'Aumentar la altura de las celdas',
+  'Ajuster à la page': 'Ajustar a la página',
+  Journée: 'Todo el día',
   'Sans jour précis': 'Sin día fijo',
   'sans jour précis': 'sin día fijo',
   'Sans projet ni liste': 'Sin proyecto ni lista',
@@ -557,17 +565,77 @@ export const PHRASES = {
   'Note créée': 'Nota creada',
   'Notes de la tâche': 'Notas de la tarea',
   Agenda: 'Calendario',
+  'Agenda Android': 'Calendario de Android',
+  'Ouvrir l’éditeur d’agenda': 'Abrir el editor del calendario',
+  'Titre de l’événement': 'Título del evento',
+  'Saisis ou corrige le titre': 'Escribe o corrige el título',
+  'Lecture du titre… Tu peux aussi le saisir.': 'Leyendo el título… También puedes escribirlo.',
+  'Vérifie le titre, puis choisis ton agenda et enregistre dans Android.':
+    'Comprueba el título, elige tu calendario y guarda el evento en Android.',
+  'Éditeur d’agenda indisponible': 'Editor del calendario no disponible',
+  'Android ne peut pas ouvrir d’éditeur d’événement. La réunion reste dans Minnis.':
+    'Android no puede abrir un editor de eventos. La reunión sigue en Minnis.',
+  'Vérifie la date et l’heure de la réunion.': 'Comprueba la fecha y la hora de la reunión.',
   'Relier un agenda': 'Vincular un calendario',
   'Mes agendas': 'Mis calendarios',
   'les 30 prochains jours': 'los próximos 30 días',
   'Non affiché': 'No visible',
-  'Aucun agenda sur la tablette. Ajoute ton compte dans les réglages Android, ouvre Google Agenda une fois, puis reviens ici.':
-    'No hay ningún calendario en la tableta. Añade tu cuenta en los ajustes de Android, abre Google Calendar una vez y vuelve aquí.',
+  'Service d’agenda Android indisponible. Les réunions sont conservées.':
+    'Servicio de calendario de Android no disponible. Se conservan las reuniones.',
+  'Android ne partage aucun agenda avec Minnis.': 'Android no comparte ningún calendario con Minnis.',
+  'Un agenda lié est absent. Réessaie ou choisis « Non affiché » pour le délier.':
+    'Falta un calendario vinculado. Vuelve a intentarlo o elige «No visible» para desvincularlo.',
+  'Choisis un carnet pour chaque agenda à afficher.':
+    'Elige un cuaderno para cada calendario que quieras mostrar.',
+  'Lecture réussie. Réunions mises à jour.': 'Lectura correcta. Reuniones actualizadas.',
+  'Lecture réussie. Aucun événement sur cette période.': 'Lectura correcta. No hay eventos en este periodo.',
+  'Dernière lecture réussie': 'Última lectura correcta',
+  'Synchroniser maintenant': 'Sincronizar ahora',
+  'Agenda indisponible': 'Calendario no disponible',
+  'Minnis demande un accès en écriture uniquement pour une suppression confirmée. La synchronisation vers Outlook dépend de l’agenda.':
+    'Minnis solo pide permiso de escritura cuando confirmas una eliminación. La sincronización con Outlook depende del calendario.',
+  'Événement de l’agenda': 'Evento del calendario',
+  'Supprimer la réunion ?': '¿Eliminar la reunión?',
+  'Supprimer de Minnis': 'Eliminar de Minnis',
+  'Supprimer de l’agenda': 'Eliminar del calendario',
+  'Ouvrir l’agenda': 'Abrir calendario',
+  'Minnis seulement, notes comprises. Une copie envoyée à Outlook restera dans son agenda.':
+    'Solo de Minnis, incluidas las notas. La copia enviada a Outlook seguirá en su calendario.',
+  'Lien non vérifié. Actualise les agendas avant de réessayer.':
+    'Vínculo sin verificar. Actualiza los calendarios antes de volver a intentarlo.',
+  'Supprimer cet événement entier de l’agenda Android ? Les participants peuvent être avertis. Les notes manuscrites resteront dans Minnis.':
+    '¿Eliminar todo este evento del calendario de Android? Es posible que se avise a los asistentes. Las notas manuscritas seguirán en Minnis.',
+  'Réunion récurrente. Dans l’agenda, choisis uniquement cette occurrence, jamais la série.':
+    'Reunión periódica. En el calendario, elige solo esta repetición, nunca la serie.',
+  'Suppression directe non vérifiée. Vérifie cet événement dans l’agenda.':
+    'No se puede verificar la eliminación directa. Revisa el evento en el calendario.',
+  'Supprimé de l’agenda Android. Vérifie la synchronisation dans Outlook.':
+    'Eliminado del calendario de Android. Comprueba la sincronización en Outlook.',
+  'Accès refusé. Réunion conservée.': 'Acceso denegado. Se conserva la reunión.',
+  'Suppression non confirmée. Réunion conservée. Actualise les agendas.':
+    'Eliminación sin confirmar. Se conserva la reunión. Actualiza los calendarios.',
+  'Android : contributeur · ajout possible': 'Android: colaborador · puede añadir eventos',
+  'Android : éditeur · ajout et modification possibles': 'Android: editor · puede añadir y editar eventos',
+  'Android : propriétaire ou administrateur · ajout possible':
+    'Android: propietario o administrador · puede añadir eventos',
+  'Android : aucun accès · pas d’ajout': 'Android: sin acceso · no puede añadir eventos',
+  'Android : lecture seule · pas d’ajout': 'Android: solo lectura · no puede añadir eventos',
+  'Android : accès limité · pas d’ajout': 'Android: acceso limitado · no puede añadir eventos',
+  'Android : droits inconnus': 'Android: permisos desconocidos',
   'Stylet et écran': 'Lápiz y pantalla',
   'Encre rapide': 'Tinta rápida',
   'Encre standard': 'Tinta estándar',
   'Nettoyer l’écran': 'Limpiar la pantalla',
   'Mes données': 'Mis datos',
+  Réinitialiser: 'Restablecer',
+  'Effacer toutes les données': 'Borrar todos los datos',
+  'Effacer toutes les données ?': '¿Borrar todos los datos?',
+  'Tous les carnets, notes, tâches, réunions et réglages de cette installation seront supprimés. Cette action est irréversible.':
+    'Se borrarán todos los cuadernos, notas, tareas, reuniones y ajustes de esta instalación. Esta acción no se puede deshacer.',
+  'Les sauvegardes exportées et les autres applications ne seront pas modifiées. Minnis se fermera. Rouvre-le pour repartir à zéro.':
+    'Las copias de seguridad exportadas y las demás aplicaciones no se modificarán. Minnis se cerrará. Vuelve a abrirlo para empezar de cero.',
+  'Oui, tout effacer': 'Sí, borrar todo',
+  'Android a refusé l’effacement des données.': 'Android ha rechazado la solicitud de borrar los datos.',
   'pas encore de copie': 'aún no hay copia',
   Sauvegarder: 'Hacer copia',
   'Sauvegarde…': 'Haciendo copia…',
@@ -914,6 +982,7 @@ export const PATTERNS = [
   [/^Notes ([BP]\d+)$/, (_, x) => 'Notas ' + x],
   [/^dernière copie (.+)$/, (_, x) => 'última copia ' + x],
   [/^(\d+) agendas? reliés?$/, (_, n) => counted(n, 'calendario', 'vinculado')],
+  [/^(\d+) événements? lus?$/, (_, n) => counted(n, 'evento', 'leído')],
   [/^Pas enregistré : (.*)$/, (_, x) => 'No guardado: ' + x],
   [/^Enregistré dans Téléchargements\/Minnis : (.*)$/, (_, x) => 'Guardado en Download/Minnis: ' + x],
   [/^Restauration refusée : (.*)$/, (_, x) => 'Restauración rechazada: ' + x],

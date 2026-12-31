@@ -404,9 +404,8 @@ class Sync(
          */
         fun trim(meta: String, skip: List<String>): String {
             val m = JSONObject(meta)
-            for (k in listOf("view", "back", "tool", "today", "ag", "agx", "pen", "bold")) m.remove(
-                k
-            )
+            for (k in listOf("view", "back", "tool", "today", "ag", "agx", "agAt", "pen", "bold"))
+                m.remove(k)
             val b = m.optJSONArray("books") ?: JSONArray()
             val l = JSONArray()
             for (i in 0 until b.length()) if (b.getJSONObject(i).getString("id") !in skip)

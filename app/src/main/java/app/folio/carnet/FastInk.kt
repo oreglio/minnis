@@ -19,7 +19,7 @@ import org.json.JSONArray
 
 /**
  * Ink shown while the stroke is being drawn. The page stays the only source: it receives the same
- * points, saves and draws them when the pen lifts, then this layer clears.
+ * points, draws them as they arrive and saves them when the pen lifts, then this layer clears.
  */
 class FastInk(private val web: WebView, private val window: Window, prefs: SharedPreferences) {
     private class Zone(val area: RectF, val clip: RectF, val holes: List<RectF>, val width: Float)
@@ -61,10 +61,7 @@ class FastInk(private val web: WebView, private val window: Window, prefs: Share
             strokeJoin = Paint.Join.ROUND
         }
 
-    /** Read by the page on touch, from another thread. */
-    @Volatile
-    var drawing = false
-        private set
+    private var drawing = false
 
     var wanted = true
         set(v) {
@@ -220,8 +217,11 @@ class FastInk(private val web: WebView, private val window: Window, prefs: Share
 
     fun touch(e: MotionEvent) {
         stylus(e)
-        if (e.actionMasked == MotionEvent.ACTION_DOWN)
+        if (e.actionMasked == MotionEvent.ACTION_DOWN) {
             erasing = rubbing && e.getToolType(0) != MotionEvent.TOOL_TYPE_FINGER
+            // Short strokes need prompt delivery even when fast ink is off or still copying.
+            if (e.getToolType(0) == MotionEvent.TOOL_TYPE_STYLUS) web.requestUnbufferedDispatch(e)
+        }
         // At the start and end of the gesture: a copy started in between does not count
         if (
             erasing &&
@@ -240,7 +240,8 @@ class FastInk(private val web: WebView, private val window: Window, prefs: Share
             MotionEvent.ACTION_MOVE -> if (drawing) move(e)
             MotionEvent.ACTION_UP ->
                 if (drawing) {
-                    move(e)
+                    // The release position may already be above the page.
+                    move(e, includeCurrent = false)
                     drawing = false
                     main.postDelayed(hide, 700)
                 }
@@ -256,6 +257,7 @@ class FastInk(private val web: WebView, private val window: Window, prefs: Share
                 b == null ||
                 stale ||
                 e.getToolType(0) != MotionEvent.TOOL_TYPE_STYLUS ||
+                e.pressure <= 0f ||
                 erasing
         )
             return
@@ -267,7 +269,6 @@ class FastInk(private val web: WebView, private val window: Window, prefs: Share
                 ?: return
         main.removeCallbacks(hide)
         if (enote?.begin(b, origin[0], origin[1]) != true) return
-        web.requestUnbufferedDispatch(e)
         canvas = Canvas(b).apply { clipRect(z.clip) }
         paint.strokeWidth = z.width
         drawing = true
@@ -292,15 +293,18 @@ class FastInk(private val web: WebView, private val window: Window, prefs: Share
         return r
     }
 
-    private fun move(e: MotionEvent) {
+    private fun move(e: MotionEvent, includeCurrent: Boolean = true) {
         // The coordinates of the activity and of the page only differ by a constant offset during
         // the event
         val dx = e.rawX - origin[0] - e.x
         val dy = e.rawY - origin[1] - e.y
         var d: RectF? = null
-        for (i in 0 until e.historySize) d =
-            segment(e.getHistoricalX(i) + dx, e.getHistoricalY(i) + dy, d)
-        segment(e.x + dx, e.y + dy, d)?.let { push(it) }
+        for (i in 0 until e.historySize) {
+            if (e.getHistoricalPressure(i) > 0f)
+                d = segment(e.getHistoricalX(i) + dx, e.getHistoricalY(i) + dy, d)
+        }
+        if (includeCurrent && e.pressure > 0f) d = segment(e.x + dx, e.y + dy, d)
+        d?.let { push(it) }
     }
 
     private fun push(r: RectF) {

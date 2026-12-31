@@ -20,9 +20,15 @@ const reportSave = error => {
 // If the app is cut right after, it finds it on opening. k: the strokes already there before erasing, by
 // rank.
 const draftRecord = () =>
-  Object.values(session.drafts).map(({ to, l, e, k }) => ({ to, l, e, k: k?.map(s => e.indexOf(s)) }));
+  Object.values(session.drafts).map(({ to, l, e, k, pen }) => ({
+    to,
+    l,
+    e,
+    pen,
+    k: k?.map(s => e.indexOf(s)),
+  }));
 export const saveDrafts = () => {
-  if (!native) return;
+  if (!native || session.clearing) return;
   // The last save failed: strokes that became a task are only in memory, and still in the draft on disk. Writing a
   // new draft alone would erase them: everything goes in one save
   if (saveError) return saveToDevice();
@@ -182,6 +188,7 @@ export let state;
 export const currentNotebook = () => state.books.find(b => b.id == state.book);
 export const notebookData = id => (id == state.book ? state : state.shelf[id]);
 export const save = () => {
+  if (session.clearing) return;
   if (native) return saveToDevice();
   if (remote) return;
   try {

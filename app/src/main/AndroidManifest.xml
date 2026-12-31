@@ -3,6 +3,8 @@
     <!-- To download the reading model and, if it is on, for the sync. The page itself has no access to the network. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- Requested only after confirming removal of a verified, non-recurring event. -->
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <!-- To update from the sync server, on request -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />

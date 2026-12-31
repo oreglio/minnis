@@ -117,7 +117,7 @@ export const settingsPages = {
         G,
         native
           ? L(
-              'Agenda',
+              'Agenda Android',
               renderPill(
                 (na ? na + (na > 1 ? ' agendas reliés' : ' agenda relié') : 'Relier un agenda') + ' ▾',
                 'ag',
@@ -161,6 +161,7 @@ export const settingsPages = {
                       )
                     : ''),
               ) +
+              L('Réinitialiser', renderPill('Effacer toutes les données', 'clearData')) +
               `<div class="empty">${session.dataNotice ? escapeHtml(session.dataNotice) : 'Une copie est faite chaque jour dans Téléchargements/Minnis.'}</div><small>${escapeHtml(native.status())}</small>`,
           )
         : G(

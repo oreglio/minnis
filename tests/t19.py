@@ -14,11 +14,11 @@ with P() as p:
                 if 'bouge' in mode: [ (g.wait_for_timeout(100),T('touchMove',x+i%3,y+i)) for i in range(1,8)]
                 g.wait_for_timeout(2200); T('touchEnd')
             else:
-                k={'pointerType':'pen' if mode=='stylet' else 'mouse','x':x,'y':y,'button':'left','clickCount':1}
+                k={'pointerType':'pen' if mode=='stylet' else 'mouse','x':x,'y':y,'button':'left','clickCount':1,'force':.5}
                 D.send('Input.dispatchMouseEvent',{'type':'mousePressed',**k}); g.wait_for_timeout(2200); D.send('Input.dispatchMouseEvent',{'type':'mouseReleased',**k})
             g.wait_for_timeout(120); v=g.locator('#dev .mb').count()==1 and len(json.loads(g.evaluate("localStorage.getItem('folio-maquette-1')"))['items'])==22 and not err; print('OK ' if v else 'ECHEC',mode,name); g.evaluate("()=>document.querySelector('.mb [data-a=rmend]')?.click()")
         g.evaluate("()=>{const b=document.createElement('button');b.dataset.a='go|bl|B02';document.body.append(b);b.click();b.remove()}")
-        z=g.locator('#dev .row:not(.new) .ik').first.bounding_box(); k={'pointerType':'pen' if mode=='stylet' else 'mouse','button':'left','buttons':1,'clickCount':1}
+        z=g.locator('#dev .row:not(.new) .ik').first.bounding_box(); k={'pointerType':'pen' if mode=='stylet' else 'mouse','button':'left','buttons':1,'clickCount':1,'force':.5}
         def press(x,y,ms,mv=0):
             D.send('Input.dispatchMouseEvent',{'type':'mousePressed','x':x,'y':y,**k})
             for i in range(mv): D.send('Input.dispatchMouseEvent',{'type':'mouseMoved','x':x+i*5,'y':y+(4 if i%2 else -4),**k})

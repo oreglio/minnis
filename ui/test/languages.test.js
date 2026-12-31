@@ -23,7 +23,7 @@ P02 dans P01, notes libres gardées dans Archives|Tout voir, 4 de plus|4 de plus
 3 en vue|2 masquées|1 faite|Archiver P01 ?|Renommer P01|Déplacer les 3 lignes à quelle date ?|Encore 2 après validation.|Ouvertes 3|Sans date 2|Faites mar. 5|Lecture en cours, 1 sur 3…|Lecture de ton écriture, encore 3…
 La lecture a échoué : x|Les garder actives, dans P01|Lu : rien de lisible|Pour mar. 5, cochée mer. 6|Prévue en S12, reportée depuis|Prévue mar. 5, reportée depuis, cochée mer. 6|Sans date, cochée mer. 6|Pleine page, 3 pages|Projet P01|PROJET P01
 Ranger les 3|Rangée dans Notes, aujourd’hui|Rangée dans P01|S12 / 2027 / BILAN|S12 / 2027 / TÂCHES|Semaine : 3|Semaine S12|archivé / S12 / 2027 / BILAN|projet, archivé mar. 5|ce sera pour mar. 5|Titre de S12|1 semaine dans ce carnet|53 semaines en 2026
-S01 à S12, sur 30 semaines dans ce carnet|lun. 1 au dim. 7 mars|réunion x|À ranger : 3|Bilan S12|‹ Notes P01|dernière copie mar. 5|1 agenda relié|3 agendas reliés|Pas enregistré : x|Enregistré dans Téléchargements/Minnis : x|Restauration refusée : x
+S01 à S12, sur 30 semaines dans ce carnet|lun. 1 au dim. 7 mars|réunion x|À ranger : 3|Bilan S12|‹ Notes P01|dernière copie mar. 5|1 agenda relié|3 agendas reliés|1 événement lu|3 événements lus|5 événements lus|Pas enregistré : x|Enregistré dans Téléchargements/Minnis : x|Restauration refusée : x
 Sauvegarde impossible : x|Notes de projet P01, page 2, autre carnet|Minnis 0.44, Encre rapide active, 3 traits, Bouton du stylet vu|Chaque lundi|Un lundi sur deux|Le 1er du mois|Le 12 du mois|à jour à 10:30|à jour le 3 mars à 10:30
 Le serveur ne répond pas comme prévu (500).|Mise à jour impossible : x|Restauration refusée, cette sauvegarde est abîmée : x. Tes notes d’avant sont revenues.`
   .trim()

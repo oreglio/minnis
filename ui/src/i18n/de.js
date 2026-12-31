@@ -476,6 +476,14 @@ export const PHRASES = {
   Réécrite: 'Neu geschrieben',
   'Sans date': 'Ohne Datum',
   'Sans heure': 'Ohne Uhrzeit',
+  'Toute la journée': 'Ganztägig',
+  'Masquer le panneau': 'Bereich ausblenden',
+  'Afficher le panneau': 'Bereich einblenden',
+  Zoom: 'Zoom',
+  'Réduire les cases': 'Zellenhöhe verringern',
+  'Agrandir les cases': 'Zellenhöhe erhöhen',
+  'Ajuster à la page': 'An Seite anpassen',
+  Journée: 'Ganztägig',
   'Sans jour précis': 'Ohne festen Tag',
   'sans jour précis': 'ohne festen Tag',
   'Sans projet ni liste': 'Ohne Projekt oder Liste',
@@ -569,17 +577,79 @@ export const PHRASES = {
   'Note créée': 'Notiz erstellt',
   'Notes de la tâche': 'Notizen zur Aufgabe',
   Agenda: 'Kalender',
+  'Agenda Android': 'Android-Kalender',
+  'Ouvrir l’éditeur d’agenda': 'Kalendereditor öffnen',
+  'Titre de l’événement': 'Termintitel',
+  'Saisis ou corrige le titre': 'Titel eingeben oder korrigieren',
+  'Lecture du titre… Tu peux aussi le saisir.': 'Titel wird gelesen… Du kannst ihn auch eintippen.',
+  'Vérifie le titre, puis choisis ton agenda et enregistre dans Android.':
+    'Prüfe den Titel, wähle deinen Kalender und speichere den Termin in Android.',
+  'Éditeur d’agenda indisponible': 'Kalendereditor nicht verfügbar',
+  'Android ne peut pas ouvrir d’éditeur d’événement. La réunion reste dans Minnis.':
+    'Android kann keinen Termineditor öffnen. Das Meeting bleibt in Minnis.',
+  'Vérifie la date et l’heure de la réunion.': 'Prüfe Datum und Uhrzeit des Meetings.',
   'Relier un agenda': 'Kalender verbinden',
   'Mes agendas': 'Meine Kalender',
   'les 30 prochains jours': 'die nächsten 30 Tage',
   'Non affiché': 'Nicht angezeigt',
-  'Aucun agenda sur la tablette. Ajoute ton compte dans les réglages Android, ouvre Google Agenda une fois, puis reviens ici.':
-    'Kein Kalender auf dem Tablet. Füge dein Konto in den Android-Einstellungen hinzu, öffne einmal Google Kalender und komm dann hierher zurück.',
+  'Service d’agenda Android indisponible. Les réunions sont conservées.':
+    'Android-Kalenderdienst nicht verfügbar. Die Meetings bleiben erhalten.',
+  'Android ne partage aucun agenda avec Minnis.': 'Android gibt keine Kalender für Minnis frei.',
+  'Un agenda lié est absent. Réessaie ou choisis « Non affiché » pour le délier.':
+    'Ein verbundener Kalender fehlt. Versuche es erneut oder wähle „Nicht angezeigt“, um die Verbindung zu trennen.',
+  'Choisis un carnet pour chaque agenda à afficher.':
+    'Wähle für jeden Kalender, den du anzeigen möchtest, ein Notizbuch.',
+  'Lecture réussie. Réunions mises à jour.': 'Erfolgreich gelesen. Meetings aktualisiert.',
+  'Lecture réussie. Aucun événement sur cette période.':
+    'Erfolgreich gelesen. Keine Termine in diesem Zeitraum.',
+  'Dernière lecture réussie': 'Zuletzt erfolgreich gelesen',
+  'Synchroniser maintenant': 'Jetzt synchronisieren',
+  'Agenda indisponible': 'Kalender nicht verfügbar',
+  'Minnis demande un accès en écriture uniquement pour une suppression confirmée. La synchronisation vers Outlook dépend de l’agenda.':
+    'Minnis fordert Schreibzugriff nur an, wenn du eine Löschung bestätigst. Die Synchronisierung mit Outlook hängt vom Kalender ab.',
+  'Événement de l’agenda': 'Kalendertermin',
+  'Supprimer la réunion ?': 'Meeting löschen?',
+  'Supprimer de Minnis': 'Aus Minnis löschen',
+  'Supprimer de l’agenda': 'Aus Kalender löschen',
+  'Ouvrir l’agenda': 'Kalender öffnen',
+  'Minnis seulement, notes comprises. Une copie envoyée à Outlook restera dans son agenda.':
+    'Nur aus Minnis, einschließlich Notizen. Eine an Outlook gesendete Kopie bleibt im Outlook-Kalender.',
+  'Lien non vérifié. Actualise les agendas avant de réessayer.':
+    'Verbindung nicht bestätigt. Aktualisiere die Kalender und versuche es erneut.',
+  'Supprimer cet événement entier de l’agenda Android ? Les participants peuvent être avertis. Les notes manuscrites resteront dans Minnis.':
+    'Diesen Termin vollständig aus dem Android-Kalender löschen? Die Teilnehmenden werden möglicherweise benachrichtigt. Handschriftliche Notizen bleiben in Minnis.',
+  'Réunion récurrente. Dans l’agenda, choisis uniquement cette occurrence, jamais la série.':
+    'Wiederkehrendes Meeting. Wähle im Kalender nur diesen Termin, nie die ganze Serie.',
+  'Suppression directe non vérifiée. Vérifie cet événement dans l’agenda.':
+    'Direktes Löschen lässt sich nicht überprüfen. Prüfe den Termin im Kalender.',
+  'Supprimé de l’agenda Android. Vérifie la synchronisation dans Outlook.':
+    'Aus dem Android-Kalender gelöscht. Prüfe die Synchronisierung in Outlook.',
+  'Accès refusé. Réunion conservée.': 'Zugriff verweigert. Das Meeting bleibt erhalten.',
+  'Suppression non confirmée. Réunion conservée. Actualise les agendas.':
+    'Löschung nicht bestätigt. Das Meeting bleibt erhalten. Aktualisiere die Kalender.',
+  'Android : contributeur · ajout possible': 'Android: Mitwirkender · Termine hinzufügen möglich',
+  'Android : éditeur · ajout et modification possibles':
+    'Android: Bearbeiter · Termine hinzufügen und bearbeiten möglich',
+  'Android : propriétaire ou administrateur · ajout possible':
+    'Android: Inhaber oder Administrator · Termine hinzufügen möglich',
+  'Android : aucun accès · pas d’ajout': 'Android: kein Zugriff · keine Termine hinzufügen',
+  'Android : lecture seule · pas d’ajout': 'Android: nur lesen · keine Termine hinzufügen',
+  'Android : accès limité · pas d’ajout': 'Android: eingeschränkter Zugriff · keine Termine hinzufügen',
+  'Android : droits inconnus': 'Android: Berechtigungen unbekannt',
   'Stylet et écran': 'Stift und Bildschirm',
   'Encre rapide': 'Schnelle Tinte',
   'Encre standard': 'Standardtinte',
   'Nettoyer l’écran': 'Bildschirm reinigen',
   'Mes données': 'Meine Daten',
+  Réinitialiser: 'Zurücksetzen',
+  'Effacer toutes les données': 'Alle Daten löschen',
+  'Effacer toutes les données ?': 'Alle Daten löschen?',
+  'Tous les carnets, notes, tâches, réunions et réglages de cette installation seront supprimés. Cette action est irréversible.':
+    'Alle Notizbücher, Notizen, Aufgaben, Meetings und Einstellungen dieser Installation werden gelöscht. Das lässt sich nicht rückgängig machen.',
+  'Les sauvegardes exportées et les autres applications ne seront pas modifiées. Minnis se fermera. Rouvre-le pour repartir à zéro.':
+    'Exportierte Sicherungen und andere Apps bleiben unverändert. Minnis wird geschlossen. Öffne die App erneut, um neu anzufangen.',
+  'Oui, tout effacer': 'Ja, alle Daten löschen',
+  'Android a refusé l’effacement des données.': 'Android hat das Löschen der Daten abgelehnt.',
   'pas encore de copie': 'noch keine Kopie',
   Sauvegarder: 'Sichern',
   'Sauvegarde…': 'Wird gesichert…',
@@ -897,6 +967,7 @@ export const PATTERNS = [
   [/^Notes ([BP]\d+)$/, (_, x) => 'Notizen ' + x],
   [/^dernière copie (.+)$/, (_, x) => 'letzte Kopie ' + x],
   [/^(\d+) agendas? reliés?$/, (_, n) => plural(n, 'Kalender', 'Kalender') + ' verbunden'],
+  [/^(\d+) événements? lus?$/, (_, n) => plural(n, 'Termin', 'Termine') + ' gelesen'],
   [/^Pas enregistré : (.*)$/, (_, x) => 'Nicht gespeichert: ' + x],
   [/^Enregistré dans Téléchargements\/Minnis : (.*)$/, (_, x) => 'Gespeichert in Download/Minnis: ' + x],
   [/^Restauration refusée : (.*)$/, (_, x) => 'Wiederherstellung abgelehnt: ' + x],

@@ -4,16 +4,17 @@
   gap: calc(3 * var(--u));
   margin-top: calc(16 * var(--u));
 }
-.cal > span {
+.cal > span,
+.weekdays > span {
   text-align: center;
   font-size: calc(7 * var(--t));
   font-weight: 600;
 }
 .cal .c {
-  height: calc(62 * var(--u));
+  height: calc(70 * var(--u));
   border: 1px solid #b5b5b5;
   border-radius: calc(3 * var(--u));
-  padding: calc(5 * var(--u));
+  padding: calc(2 * var(--u));
   display: flex;
   flex-direction: column;
   font-size: calc(11 * var(--t));
@@ -29,11 +30,214 @@
   border: 2.4px solid #1f1f1f;
   font-weight: 600;
 }
+.cal .c > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.cal .c svg.zone {
+  height: calc(30 * var(--u));
+  flex: none;
+  overflow: hidden;
+}
 .cal .c small {
-  font-size: calc(6.8 * var(--t));
-  line-height: 1.35;
-  margin-top: auto;
+  font-size: calc(6 * var(--t));
+  line-height: 1.1;
   font-weight: 600;
+}
+.cal .c small span,
+.cal .appointment span {
+  display: block;
+}
+.app .dev.month-view {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+@supports (height: 100dvh) {
+  .app .dev.month-view {
+    --w: min(100vw, 75dvh);
+  }
+}
+.month-view .col {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  left: calc(4 * var(--u));
+  right: calc(42 * var(--u));
+  top: 0;
+  bottom: calc(34 * var(--u));
+  padding-top: 0;
+  overflow: hidden;
+}
+.month-view .eye {
+  height: calc(23 * var(--u));
+  overflow: hidden;
+}
+.month-view .rail {
+  top: calc(2 * var(--u));
+  bottom: calc(34 * var(--u));
+}
+.month-view .month-toggle {
+  width: calc(27 * var(--u));
+  height: calc(27 * var(--u));
+  flex: none;
+  padding: 0;
+  border-color: currentColor;
+}
+.month-toggle svg {
+  width: 80%;
+  height: 80%;
+}
+.month-view .L .month-toggle svg {
+  transform: scaleX(-1);
+}
+.month-wide .month-toggle {
+  position: absolute;
+  top: calc(2 * var(--u));
+  right: 0;
+}
+.month-wide .eye,
+.month-wide .tabs {
+  margin-right: calc(32 * var(--u));
+}
+.month-view .sub {
+  display: none;
+}
+.month-view .L .col {
+  left: calc(42 * var(--u));
+  right: calc(4 * var(--u));
+}
+.month-view.month-wide .col {
+  left: calc(4 * var(--u));
+  right: calc(4 * var(--u));
+}
+.month-wide .rail {
+  display: none;
+}
+.month-view .ft {
+  bottom: 0;
+}
+.month-view .tabs {
+  top: calc(25 * var(--u));
+}
+.month-view .tabs .p {
+  padding-inline: calc(5 * var(--u));
+}
+.month-view h2 {
+  font-size: calc(20 * var(--t));
+  line-height: 1.1;
+  margin-top: calc(2 * var(--u));
+}
+.month-zoom {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: calc(3 * var(--u));
+  border-top: 1px solid currentColor;
+  text-align: center;
+}
+.month-view .month-zoom b {
+  font-size: calc(7 * var(--t));
+}
+.month-zoom .p:not(:last-child) {
+  font-size: calc(13 * var(--u));
+}
+.month-zoom .p:last-child {
+  font-size: calc(6.5 * var(--t));
+  overflow-wrap: anywhere;
+  white-space: normal;
+  min-height: calc(28 * var(--u));
+}
+.month-zoom [aria-pressed='true'] {
+  border-color: currentColor;
+}
+.month-zoom :disabled {
+  color: #888;
+}
+.month-frame {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(1.5 * var(--u));
+  margin-top: calc(3 * var(--u));
+}
+.month-frame.enlarged {
+  grid-template-columns: minmax(0, 1fr) max(24px, calc(12 * var(--u)));
+}
+.month-scroll {
+  grid-area: 2 / 1;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.month-scroll::-webkit-scrollbar {
+  display: none;
+}
+/* Android can hide native scrollbars. Keep a draggable indicator outside the ink. */
+.month-track {
+  grid-area: 2 / 2;
+  background: #eee;
+  cursor: pointer;
+  touch-action: none;
+}
+.month-track > div {
+  margin-inline: 20%;
+  background: #555;
+  border-radius: calc(4 * var(--u));
+}
+.month-view .cal,
+.weekdays {
+  display: grid;
+  margin-top: 0;
+  grid-template-columns: calc(19 * max(var(--u), var(--t))) repeat(7, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: calc(1.5 * var(--u));
+}
+.month-view .cal .c {
+  height: auto;
+  min-height: 0;
+  padding: calc(1 * var(--u));
+}
+.enlarged .cal .c svg.zone {
+  touch-action: pan-y;
+}
+.month-view .cal .c svg.zone {
+  height: 0;
+  min-height: 0;
+  flex: 1;
+}
+.month-view .cal .c > .totals {
+  min-height: calc(14 * var(--u));
+}
+.cal .c .appointment {
+  width: 100%;
+  text-align: left;
+  font-size: calc(6.5 * var(--t));
+  line-height: 1.12;
+  flex: none;
+}
+.cal .appointment .raw {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cal .appointment + .appointment {
+  margin-top: var(--u);
+}
+.cal .c .appointment ~ .totals {
+  min-height: 0;
+}
+.cal .c .more {
+  font-size: calc(8 * var(--t));
+  padding: 0;
+}
+.month-view .bk {
+  text-decoration: underline;
+  text-underline-offset: calc(2 * var(--u));
 }
 .dg {
   display: grid;

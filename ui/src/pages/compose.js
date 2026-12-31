@@ -13,6 +13,7 @@ import {
 import { habitStrip, habitStripHeight } from '../habits/view.js';
 import { lineKey, renderEmptyLines } from '../ink/zones.js';
 import { mondayOf } from '../lib/dates.js';
+import { meetingsOfDay } from '../meetings/meetings.js';
 import { shownPlaces } from '../notebooks/places.js';
 import { shownBlocks } from '../settings/my-pages.js';
 import { session } from '../state/session.js';
@@ -40,7 +41,6 @@ import {
 
 const ROOM = 474; // under the title, in page units
 const HEADING = 27;
-const byTime = (a, b) => (a.h || 'z').localeCompare(b.h || 'z');
 
 // Gives `total` lines to lists: first what each needs, the shortest first, then the rest evenly
 export const shareLines = (needs, total) => {
@@ -72,7 +72,7 @@ const contents = (page, on) => {
     late,
     prio,
     todo: pool.filter(i => !prio.includes(i)),
-    meet: state.meets.filter(m => m.d == d).sort(byTime),
+    meet: meetingsOfDay(d),
     notes: notesOfDay(d).sort((a, b) => (b.k == 'd') - (a.k == 'd')),
     week: tasksOfWeek(mondayOf(d)).filter(i => !i.done),
     nowDone: all.filter(e => e.i?.done).length,

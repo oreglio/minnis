@@ -459,6 +459,14 @@ export const PHRASES = {
   Réécrite: 'Přepsáno',
   'Sans date': 'Bez data',
   'Sans heure': 'Bez času',
+  'Toute la journée': 'Celý den',
+  'Masquer le panneau': 'Skrýt panel',
+  'Afficher le panneau': 'Zobrazit panel',
+  Zoom: 'Přiblížení',
+  'Réduire les cases': 'Snížit výšku buněk',
+  'Agrandir les cases': 'Zvýšit výšku buněk',
+  'Ajuster à la page': 'Přizpůsobit stránce',
+  Journée: 'Celý den',
   'Sans jour précis': 'Bez určeného dne',
   'sans jour précis': 'bez určeného dne',
   'Sans projet ni liste': 'Bez projektu a seznamu',
@@ -550,17 +558,79 @@ export const PHRASES = {
   'Note créée': 'Poznámka vytvořena',
   'Notes de la tâche': 'Poznámky k úkolu',
   Agenda: 'Kalendář',
+  'Agenda Android': 'Kalendář Androidu',
+  'Ouvrir l’éditeur d’agenda': 'Otevřít editor kalendáře',
+  'Titre de l’événement': 'Název události',
+  'Saisis ou corrige le titre': 'Zadej nebo oprav název',
+  'Lecture du titre… Tu peux aussi le saisir.': 'Čtu název… Můžeš ho také napsat.',
+  'Vérifie le titre, puis choisis ton agenda et enregistre dans Android.':
+    'Zkontroluj název, vyber kalendář a ulož událost v Androidu.',
+  'Éditeur d’agenda indisponible': 'Editor kalendáře není k dispozici',
+  'Android ne peut pas ouvrir d’éditeur d’événement. La réunion reste dans Minnis.':
+    'Android nemůže otevřít editor událostí. Schůzka zůstává v Minnis.',
+  'Vérifie la date et l’heure de la réunion.': 'Zkontroluj datum a čas schůzky.',
   'Relier un agenda': 'Propojit kalendář',
   'Mes agendas': 'Moje kalendáře',
   'les 30 prochains jours': 'příštích 30 dní',
   'Non affiché': 'Nezobrazeno',
-  'Aucun agenda sur la tablette. Ajoute ton compte dans les réglages Android, ouvre Google Agenda une fois, puis reviens ici.':
-    'V tabletu není žádný kalendář. Přidej svůj účet v nastavení Androidu, jednou otevři Kalendář Google a vrať se sem.',
+  'Service d’agenda Android indisponible. Les réunions sont conservées.':
+    'Služba kalendáře Androidu není k dispozici. Schůzky zůstávají uložené.',
+  'Android ne partage aucun agenda avec Minnis.': 'Android nesdílí s Minnis žádný kalendář.',
+  'Un agenda lié est absent. Réessaie ou choisis « Non affiché » pour le délier.':
+    'Chybí propojený kalendář. Zkus to znovu nebo ho odpoj volbou „Nezobrazeno“.',
+  'Choisis un carnet pour chaque agenda à afficher.':
+    'Pro každý kalendář, který chceš zobrazit, vyber zápisník.',
+  'Lecture réussie. Réunions mises à jour.': 'Načtení se zdařilo. Schůzky byly aktualizovány.',
+  'Lecture réussie. Aucun événement sur cette période.':
+    'Načtení se zdařilo. V tomto období nejsou žádné události.',
+  'Dernière lecture réussie': 'Poslední úspěšné načtení',
+  'Synchroniser maintenant': 'Synchronizovat nyní',
+  'Agenda indisponible': 'Kalendář není k dispozici',
+  'Minnis demande un accès en écriture uniquement pour une suppression confirmée. La synchronisation vers Outlook dépend de l’agenda.':
+    'Minnis žádá o právo zápisu jen po potvrzení smazání. Synchronizace s Outlookem závisí na kalendáři.',
+  'Événement de l’agenda': 'Událost v kalendáři',
+  'Supprimer la réunion ?': 'Smazat schůzku?',
+  'Supprimer de Minnis': 'Smazat z Minnis',
+  'Supprimer de l’agenda': 'Smazat z kalendáře',
+  'Ouvrir l’agenda': 'Otevřít kalendář',
+  'Minnis seulement, notes comprises. Une copie envoyée à Outlook restera dans son agenda.':
+    'Jen z Minnis, včetně poznámek. Kopie odeslaná do Outlooku zůstane v jeho kalendáři.',
+  'Lien non vérifié. Actualise les agendas avant de réessayer.':
+    'Propojení nebylo ověřeno. Aktualizuj kalendáře a zkus to znovu.',
+  'Supprimer cet événement entier de l’agenda Android ? Les participants peuvent être avertis. Les notes manuscrites resteront dans Minnis.':
+    'Smazat celou tuto událost z kalendáře Androidu? Účastníci mohou dostat oznámení. Ručně psané poznámky zůstanou v Minnis.',
+  'Réunion récurrente. Dans l’agenda, choisis uniquement cette occurrence, jamais la série.':
+    'Opakovaná schůzka. V kalendáři vyber jen tento výskyt, nikdy celou řadu.',
+  'Suppression directe non vérifiée. Vérifie cet événement dans l’agenda.':
+    'Přímé smazání nelze ověřit. Zkontroluj událost v kalendáři.',
+  'Supprimé de l’agenda Android. Vérifie la synchronisation dans Outlook.':
+    'Smazáno z kalendáře Androidu. Zkontroluj synchronizaci v Outlooku.',
+  'Accès refusé. Réunion conservée.': 'Přístup odepřen. Schůzka zůstává uložená.',
+  'Suppression non confirmée. Réunion conservée. Actualise les agendas.':
+    'Smazání nebylo potvrzeno. Schůzka zůstává uložená. Aktualizuj kalendáře.',
+  'Android : contributeur · ajout possible': 'Android: přispěvatel · lze přidávat události',
+  'Android : éditeur · ajout et modification possibles':
+    'Android: editor · lze přidávat a upravovat události',
+  'Android : propriétaire ou administrateur · ajout possible':
+    'Android: vlastník nebo správce · lze přidávat události',
+  'Android : aucun accès · pas d’ajout': 'Android: bez přístupu · nelze přidávat události',
+  'Android : lecture seule · pas d’ajout': 'Android: pouze pro čtení · nelze přidávat události',
+  'Android : accès limité · pas d’ajout': 'Android: omezený přístup · nelze přidávat události',
+  'Android : droits inconnus': 'Android: neznámá oprávnění',
   'Stylet et écran': 'Pero a obrazovka',
   'Encre rapide': 'Rychlý inkoust',
   'Encre standard': 'Standardní inkoust',
   'Nettoyer l’écran': 'Vyčistit obrazovku',
   'Mes données': 'Moje data',
+  Réinitialiser: 'Obnovit výchozí stav',
+  'Effacer toutes les données': 'Vymazat všechna data',
+  'Effacer toutes les données ?': 'Vymazat všechna data?',
+  'Tous les carnets, notes, tâches, réunions et réglages de cette installation seront supprimés. Cette action est irréversible.':
+    'Všechny zápisníky, poznámky, úkoly, schůzky a nastavení této instalace budou smazány. Tento krok nelze vrátit zpět.',
+  'Les sauvegardes exportées et les autres applications ne seront pas modifiées. Minnis se fermera. Rouvre-le pour repartir à zéro.':
+    'Exportované zálohy ani ostatní aplikace se nezmění. Minnis se zavře. Znovu ho otevři a začni od začátku.',
+  'Oui, tout effacer': 'Ano, vymazat vše',
+  'Android a refusé l’effacement des données.': 'Android odmítl žádost o vymazání dat.',
   'pas encore de copie': 'zatím žádná kopie',
   Sauvegarder: 'Zálohovat',
   'Sauvegarde…': 'Zálohování…',
@@ -920,6 +990,10 @@ export const PATTERNS = [
   [
     /^(\d+) agendas? reliés?$/,
     (_, n) => count(n, 'propojený kalendář', 'propojené kalendáře', 'propojených kalendářů'),
+  ],
+  [
+    /^(\d+) événements? lus?$/,
+    (_, n) => count(n, 'načtená událost', 'načtené události', 'načtených událostí'),
   ],
   [/^Pas enregistré : (.*)$/, (_, x) => 'Neuloženo: ' + x],
   [/^Enregistré dans Téléchargements\/Minnis : (.*)$/, (_, x) => 'Uloženo do Download/Minnis: ' + x],

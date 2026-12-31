@@ -13,7 +13,23 @@ import { currentNotebook, save, saveDrafts, state } from '../state/store.js';
 import { render } from '../ui/refresh.js';
 
 export const onPointerEnd = e => {
-  if (session.stroke && e.pointerId == session.stroke.id) endStroke();
+  const c = session.stroke;
+  if (!c || e.pointerId != c.id) return;
+  // Stylus release coordinates can already be in the air. Keep the last contact, even a dot.
+  if (e.type == 'pointerup' && e.pointerType != 'pen' && c.tool == 'pen' && c.z.isConnected) {
+    const [x, y] = zonePoint(c, e);
+    if (x != c.p.at(-2) || y != c.p.at(-1)) {
+      c.p.push(x, y);
+      c.n.setAttribute('d', strokePath(c.p));
+    }
+  }
+  endStroke();
+};
+const zonePoint = (c, e) => {
+  const q = toZonePoint(c.z, e),
+    v = c.z.viewBox.baseVal;
+  if (c.k) q[1] = Math.max(v.y + 1, Math.min(v.y + v.height - 1, q[1]));
+  return q;
 };
 export const finishStroke = c => ({
   p: c.p.map(v => +v.toFixed(1)),
@@ -27,7 +43,6 @@ export const endStroke = () => {
   const c = session.stroke;
   session.stroke = null;
   if (c.ls) return endLasso(c);
-  if (c.q) c.n.setAttribute('d', strokePath(c.p));
   if (native) native.painted(false);
   if (c.z.dataset.name && !c.es) {
     session.popup?.e.push(finishStroke(c));
@@ -55,6 +70,18 @@ export const endStroke = () => {
     render();
     return;
   }
+  const d = c.z.dataset.month;
+  if (d) {
+    if (c.mouse && c.p.length == 2) return c.n.remove();
+    session.holdFired = true;
+    saveUndoPoint();
+    const entry = state.meets.find(m => m.month && m.d == d),
+      stroke = finishStroke(c);
+    if (entry) entry.e = [...entry.e, stroke];
+    else state.meets.push({ id: 'm' + ++state.n, d, h: '', allDay: 1, month: 1, place: null, e: [stroke] });
+    save();
+    return;
+  }
   if (c.k) {
     const o = {
       i: ++state.n,
@@ -78,17 +105,19 @@ export const endStroke = () => {
   }
   const rows = [...root.querySelectorAll('svg[data-new]')],
     key = rows.indexOf(c.z);
-  (session.drafts[key] ??= {
+  const draft = (session.drafts[key] ??= {
     to: c.z.dataset.new,
     l: c.z.dataset.l,
     e: [],
-  }).e.push(finishStroke(c));
+  });
+  if (c.pen) draft.pen = 1;
+  draft.e.push(finishStroke(c));
   saveDrafts();
   if (c.z.dataset.new[0] != 'q') scheduleFlush();
 };
 export function listenForPen() {
-  root.addEventListener('pointerdown', e => {
-    if (remote) return;
+  let pendingPen = null;
+  const start = (e, point = e) => {
     if (e.pointerType == 'pen') session.penSeen = !!(state.pen = 1);
     if (
       session.stroke ||
@@ -97,7 +126,7 @@ export function listenForPen() {
     )
       return;
     const g = isErasing(e);
-    if (g && startErase(e)) return;
+    if (g && startErase(e, point)) return;
     if (
       !g &&
       state.tool == 'lasso' &&
@@ -109,20 +138,21 @@ export function listenForPen() {
       session.stroke = {
         ls: 1,
         id: e.pointerId,
-        p: [e.clientX, e.clientY],
+        p: [point.clientX, point.clientY],
         t: e.target,
       };
       return;
     }
-    if (!g && e.target.closest('[data-a]')) return;
     const z = e.target.closest('svg.zone');
+    if (z?.dataset.month && e.pointerType == 'touch') return;
+    if (!g && !z?.dataset.month && e.target.closest('[data-a]')) return;
     if (!z || (currentNotebook().arch && !z.dataset.name && z.dataset.new != 'q||')) return;
     e.preventDefault();
     clearTimeout(session.flushTimer);
     z.setPointerCapture(e.pointerId);
     const k = z.dataset.z,
       tool = !k ? 'pen' : g ? 'rub' : k != 'cfg' ? state.tool : 'pen',
-      p = toZonePoint(z, e);
+      p = toZonePoint(z, point);
     if (g) cancelHold();
     session.stroke = {
       z,
@@ -131,7 +161,8 @@ export function listenForPen() {
       p,
       g,
       id: e.pointerId,
-      q: native && e.pointerType == 'pen' && native.inking(),
+      mouse: e.pointerType == 'mouse',
+      pen: e.pointerType == 'pen',
     };
     if (k) saveUndoPoint();
     if (tool == 'rub') eraseTo(session.stroke, ...p);
@@ -144,24 +175,55 @@ export function listenForPen() {
       }
       z.append(n);
       session.stroke.n = n;
-      if (!session.stroke.q) n.setAttribute('d', strokePath(p));
+      // Native fast ink may be unavailable even when enabled.
+      n.setAttribute('d', strokePath(p));
     }
+  };
+  root.addEventListener('pointerdown', e => {
+    if (remote) return;
+    if (e.pointerType == 'pen') {
+      // A fresh down for the same pointer means its previous end was lost by the WebView.
+      if (session.stroke?.id == e.pointerId) endStroke();
+      pendingPen = null;
+      // Some digitizers report down just before the first pressure sample.
+      // Android normalizes a touching eraser to a tip. A barrel button alone is not contact.
+      const contact = e.buttons & (native ? 33 : 35);
+      if (!contact || !(e.pressure > 0)) {
+        if (!session.stroke && e.target.closest('svg.zone')) {
+          if (contact) pendingPen = e.pointerId;
+          cancelHold();
+          e.preventDefault();
+          session.holdFired = true;
+        }
+        return;
+      }
+    }
+    start(e);
   });
   root.addEventListener('pointermove', e => {
-    if (!session.stroke || e.pointerId != session.stroke.id) return;
+    if (e.pointerId != pendingPen && e.pointerId != session.stroke?.id) return;
     const l = e.getCoalescedEvents?.() || [];
-    if (session.stroke.ls) return moveLasso(session.stroke, l.length ? l : [e]);
-    for (const x of l.length ? l : [e]) {
-      const q = toZonePoint(session.stroke.z, x);
-      if (session.stroke.k) {
-        const v = session.stroke.z.viewBox.baseVal;
-        q[1] = Math.max(v.y + 1, Math.min(v.y + v.height - 1, q[1]));
-      }
+    const samples = l.length ? l : [e];
+    // Check contact per sample: hovering can still report pressure or a barrel button.
+    const points =
+      e.pointerType == 'pen'
+        ? samples.filter(
+            x => x.pressure > 0 && (x.buttons ?? e.buttons) & (!native && session.stroke?.g ? 35 : 33),
+          )
+        : samples;
+    if (!points.length) return;
+    if (e.pointerId == pendingPen) {
+      pendingPen = null;
+      start(e, points.shift());
+      if (e.pointerId != session.stroke?.id || !points.length) return;
+    }
+    if (session.stroke.ls) return moveLasso(session.stroke, points);
+    for (const x of points) {
+      const q = zonePoint(session.stroke, x);
       if (session.stroke.tool == 'rub') eraseTo(session.stroke, ...q);
       else session.stroke.p.push(...q);
     }
-    if (session.stroke.n && !session.stroke.q)
-      session.stroke.n.setAttribute('d', strokePath(session.stroke.p));
+    if (session.stroke.n) session.stroke.n.setAttribute('d', strokePath(session.stroke.p, session.stroke));
   });
   // Eraser on a line: without this, the drag becomes a scroll and Android cuts the gesture after the first
   // letter.
@@ -170,12 +232,16 @@ export function listenForPen() {
     root.addEventListener(
       t,
       e => {
-        if (session.stroke?.g && e.cancelable) e.preventDefault();
+        if ((session.stroke?.g || session.stroke?.z?.dataset.month) && e.cancelable) e.preventDefault();
       },
       {
         passive: false,
       },
     );
-  root.addEventListener('pointerup', onPointerEnd);
-  root.addEventListener('pointercancel', onPointerEnd);
+  // A detached capture target sends lostpointercapture to the document, not the writing zone.
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    document.addEventListener(type, e => {
+      if (e.pointerId == pendingPen) pendingPen = null;
+      onPointerEnd(e);
+    });
 }

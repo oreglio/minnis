@@ -65,6 +65,12 @@ In memory, the open notebook sits directly in `state`; the others are in `state.
 
 An overdue task is **not copied**: `due` keeps its original date, and `tasksOfDay` shows it today.
 
+## Meetings (`meets`)
+
+`d` is the date. `h` holds a time (`HH:MM`) or an empty string. `allDay: 1` means the whole day, distinct from an empty time that has not been set. Choosing a time clears `allDay`.
+
+Writing in a month box creates an all-day meeting marked `month: 1`. Its title `e` is the drawing in the box, not a copy. The drawing stays centered on the original 50 × 30 units and can extend beyond them when the grid expands. Hiding the panel or changing months fits the ink without changing the stored points. More strokes on that date extend the same title, even after setting a time. Tap the date number to open the day and edit the meeting. Other meetings remain separate.
+
 ## Stroke
 
 `{ i, p }`: a number, and the list of points `[x, y, x, y…]`. Typed text is a stroke `{ i, t, x, y, s }`. A stroke never changes once made: it is replaced. Undo and saving rely on this to compare without reading everything again.
@@ -72,6 +78,8 @@ An overdue task is **not copied**: `due` keeps its original date, and `tasksOfDa
 ## Draft (`draft`)
 
 A stroke written on an empty line becomes a task 1.3 s later. Quick notes wait for "Keep" instead. In between, the ink is already in the database, in `draft`, as soon as the pen lifts. The new line and the removal of the draft are written in the same transaction; on opening, a leftover draft becomes a line. It never goes to the server. If the last save failed, the next stroke saves everything, never the draft alone.
+
+`pen: 1` on a draft means a stylus made contact. Even a single dot is kept when the draft becomes a line or is recovered after a restart. The accidental-tap filter still applies to finger and mouse input.
 
 ## Ink signature
 

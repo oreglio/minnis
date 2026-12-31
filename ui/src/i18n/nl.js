@@ -467,6 +467,14 @@ export const PHRASES = {
   Réécrite: 'Herschreven',
   'Sans date': 'Geen datum',
   'Sans heure': 'Geen tijd',
+  'Toute la journée': 'Hele dag',
+  'Masquer le panneau': 'Paneel verbergen',
+  'Afficher le panneau': 'Paneel tonen',
+  Zoom: 'Zoom',
+  'Réduire les cases': 'Celhoogte verkleinen',
+  'Agrandir les cases': 'Celhoogte vergroten',
+  'Ajuster à la page': 'Aan pagina aanpassen',
+  Journée: 'Hele dag',
   'Sans jour précis': 'Geen vaste dag',
   'sans jour précis': 'geen vaste dag',
   'Sans projet ni liste': 'Geen project of lijst',
@@ -562,17 +570,79 @@ export const PHRASES = {
   'Note créée': 'Notitie gemaakt',
   'Notes de la tâche': 'Notities bij de taak',
   Agenda: 'Agenda',
+  'Agenda Android': 'Android-agenda',
+  'Ouvrir l’éditeur d’agenda': 'Agenda-editor openen',
+  'Titre de l’événement': 'Titel van de afspraak',
+  'Saisis ou corrige le titre': 'Voer de titel in of verbeter hem',
+  'Lecture du titre… Tu peux aussi le saisir.': 'Titel wordt gelezen… Je kunt hem ook typen.',
+  'Vérifie le titre, puis choisis ton agenda et enregistre dans Android.':
+    'Controleer de titel, kies je agenda en sla de afspraak op in Android.',
+  'Éditeur d’agenda indisponible': 'Agenda-editor niet beschikbaar',
+  'Android ne peut pas ouvrir d’éditeur d’événement. La réunion reste dans Minnis.':
+    'Android kan geen editor voor afspraken openen. De meeting blijft in Minnis.',
+  'Vérifie la date et l’heure de la réunion.': 'Controleer de datum en tijd van de meeting.',
   'Relier un agenda': 'Agenda koppelen',
   'Mes agendas': 'Mijn agenda’s',
   'les 30 prochains jours': 'de komende 30 dagen',
   'Non affiché': 'Niet zichtbaar',
-  'Aucun agenda sur la tablette. Ajoute ton compte dans les réglages Android, ouvre Google Agenda une fois, puis reviens ici.':
-    'Geen agenda op de tablet. Voeg je account toe in de Android-instellingen, open Google Agenda één keer en kom dan hier terug.',
+  'Service d’agenda Android indisponible. Les réunions sont conservées.':
+    'Agendaservice van Android niet beschikbaar. De meetings blijven bewaard.',
+  'Android ne partage aucun agenda avec Minnis.': 'Android deelt geen agenda’s met Minnis.',
+  'Un agenda lié est absent. Réessaie ou choisis « Non affiché » pour le délier.':
+    'Een gekoppelde agenda ontbreekt. Probeer het opnieuw of kies ‘Niet zichtbaar’ om de koppeling te verbreken.',
+  'Choisis un carnet pour chaque agenda à afficher.':
+    'Kies een notitieboek voor elke agenda die je wilt weergeven.',
+  'Lecture réussie. Réunions mises à jour.': 'Lezen gelukt. Meetings bijgewerkt.',
+  'Lecture réussie. Aucun événement sur cette période.': 'Lezen gelukt. Geen afspraken in deze periode.',
+  'Dernière lecture réussie': 'Laatst succesvol gelezen',
+  'Synchroniser maintenant': 'Nu synchroniseren',
+  'Agenda indisponible': 'Agenda niet beschikbaar',
+  'Minnis demande un accès en écriture uniquement pour une suppression confirmée. La synchronisation vers Outlook dépend de l’agenda.':
+    'Minnis vraagt alleen om schrijftoegang als je een verwijdering bevestigt. Synchronisatie met Outlook hangt af van de agenda.',
+  'Événement de l’agenda': 'Agenda-afspraak',
+  'Supprimer la réunion ?': 'Meeting verwijderen?',
+  'Supprimer de Minnis': 'Uit Minnis verwijderen',
+  'Supprimer de l’agenda': 'Uit agenda verwijderen',
+  'Ouvrir l’agenda': 'Agenda openen',
+  'Minnis seulement, notes comprises. Une copie envoyée à Outlook restera dans son agenda.':
+    'Alleen uit Minnis, inclusief notities. Een kopie die naar Outlook is gestuurd, blijft in de Outlook-agenda staan.',
+  'Lien non vérifié. Actualise les agendas avant de réessayer.':
+    'Koppeling niet geverifieerd. Vernieuw de agenda’s en probeer het opnieuw.',
+  'Supprimer cet événement entier de l’agenda Android ? Les participants peuvent être avertis. Les notes manuscrites resteront dans Minnis.':
+    'Deze hele afspraak uit de Android-agenda verwijderen? Deelnemers krijgen mogelijk een melding. Handgeschreven notities blijven in Minnis.',
+  'Réunion récurrente. Dans l’agenda, choisis uniquement cette occurrence, jamais la série.':
+    'Terugkerende meeting. Kies in de agenda alleen deze afspraak, nooit de hele reeks.',
+  'Suppression directe non vérifiée. Vérifie cet événement dans l’agenda.':
+    'Direct verwijderen kan niet worden geverifieerd. Controleer deze afspraak in de agenda.',
+  'Supprimé de l’agenda Android. Vérifie la synchronisation dans Outlook.':
+    'Uit de Android-agenda verwijderd. Controleer de synchronisatie in Outlook.',
+  'Accès refusé. Réunion conservée.': 'Toegang geweigerd. De meeting blijft bewaard.',
+  'Suppression non confirmée. Réunion conservée. Actualise les agendas.':
+    'Verwijdering niet bevestigd. De meeting blijft bewaard. Vernieuw de agenda’s.',
+  'Android : contributeur · ajout possible': 'Android: bijdrager · kan afspraken toevoegen',
+  'Android : éditeur · ajout et modification possibles':
+    'Android: bewerker · kan afspraken toevoegen en bewerken',
+  'Android : propriétaire ou administrateur · ajout possible':
+    'Android: eigenaar of beheerder · kan afspraken toevoegen',
+  'Android : aucun accès · pas d’ajout': 'Android: geen toegang · kan geen afspraken toevoegen',
+  'Android : lecture seule · pas d’ajout': 'Android: alleen lezen · kan geen afspraken toevoegen',
+  'Android : accès limité · pas d’ajout': 'Android: beperkte toegang · kan geen afspraken toevoegen',
+  'Android : droits inconnus': 'Android: onbekende machtigingen',
   'Stylet et écran': 'Pen en scherm',
   'Encre rapide': 'Snelle inkt',
   'Encre standard': 'Standaardinkt',
   'Nettoyer l’écran': 'Scherm opfrissen',
   'Mes données': 'Mijn gegevens',
+  Réinitialiser: 'Opnieuw instellen',
+  'Effacer toutes les données': 'Alle gegevens wissen',
+  'Effacer toutes les données ?': 'Alle gegevens wissen?',
+  'Tous les carnets, notes, tâches, réunions et réglages de cette installation seront supprimés. Cette action est irréversible.':
+    'Alle notitieboeken, notities, taken, meetings en instellingen van deze installatie worden gewist. Dit kun je niet ongedaan maken.',
+  'Les sauvegardes exportées et les autres applications ne seront pas modifiées. Minnis se fermera. Rouvre-le pour repartir à zéro.':
+    'Geëxporteerde back-ups en andere apps blijven ongewijzigd. Minnis wordt afgesloten. Open Minnis opnieuw om met een schone lei te beginnen.',
+  'Oui, tout effacer': 'Ja, alles wissen',
+  'Android a refusé l’effacement des données.':
+    'Android heeft het verzoek om de gegevens te wissen geweigerd.',
   'pas encore de copie': 'nog geen kopie',
   Sauvegarder: 'Back-up maken',
   'Sauvegarde…': 'Back-up maken…',
@@ -892,6 +962,7 @@ export const PATTERNS = [
   [/^Notes ([BP]\d+)$/, (_, x) => 'Notities ' + x],
   [/^dernière copie (.+)$/, (_, x) => 'laatste kopie ' + x],
   [/^(\d+) agendas? reliés?$/, (_, n) => plural(n, 'agenda', 'agenda’s') + ' gekoppeld'],
+  [/^(\d+) événements? lus?$/, (_, n) => plural(n, 'afspraak', 'afspraken') + ' gelezen'],
   [/^Pas enregistré : (.*)$/, (_, x) => 'Niet opgeslagen: ' + x],
   [/^Enregistré dans Téléchargements\/Minnis : (.*)$/, (_, x) => 'Opgeslagen in Download/Minnis: ' + x],
   [/^Restauration refusée : (.*)$/, (_, x) => 'Terugzetten geweigerd: ' + x],

@@ -2,11 +2,13 @@ package app.folio.carnet
 
 import android.Manifest
 import android.app.Activity
+import android.app.ActivityManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.provider.CalendarContract
 import android.provider.DocumentsContract
 import android.util.Log
 import android.view.KeyEvent
@@ -34,6 +36,7 @@ class MainActivity : Activity() {
     /** To be said once the page is open again. */
     private var news: String? = null
     private val agenda by lazy { Agenda(this) }
+    private var calendarRequest: String? = null
     private val prefs by lazy { getSharedPreferences("folio", MODE_PRIVATE) }
 
     override fun onCreate(state: Bundle?) {
@@ -125,6 +128,16 @@ class MainActivity : Activity() {
 
     override fun dispatchGenericMotionEvent(e: MotionEvent): Boolean {
         ink.stylus(e)
+        // Barrel buttons can cause WebView to turn a hovering stylus into a pressed pointer.
+        if (
+            (e.getToolType(0) == MotionEvent.TOOL_TYPE_STYLUS ||
+                e.getToolType(0) == MotionEvent.TOOL_TYPE_ERASER) &&
+                (e.actionMasked == MotionEvent.ACTION_HOVER_ENTER ||
+                    e.actionMasked == MotionEvent.ACTION_HOVER_MOVE ||
+                    e.actionMasked == MotionEvent.ACTION_HOVER_EXIT ||
+                    e.actionMasked == MotionEvent.ACTION_BUTTON_PRESS ||
+                    e.actionMasked == MotionEvent.ACTION_BUTTON_RELEASE)
+        ) return true
         return super.dispatchGenericMotionEvent(e)
     }
 
@@ -223,12 +236,13 @@ class MainActivity : Activity() {
         results: IntArray,
     ) {
         super.onRequestPermissionsResult(request, permissions, results)
-        if (request != 2) return
-        if (agenda.allowed) js("folio.agenda()")
-        else
-            tell(
-                "Accès à l’agenda refusé. Tu peux l’autoriser dans les réglages Android, à Applications puis Minnis."
-            )
+        if (request == 2) js("folio.agenda()")
+        if (request == 3) {
+            val key = calendarRequest ?: return
+            calendarRequest = null
+            val granted = results.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED
+            js("folio.calendarPermission(${JSONObject.quote(key)},$granted)")
+        }
     }
 
     inner class Bridge {
@@ -267,11 +281,86 @@ class MainActivity : Activity() {
         @JavascriptInterface fun agenda(): Boolean = agenda.allowed
 
         @JavascriptInterface
+        fun prepareRemoval(key: String): String =
+            try {
+                agenda.removal.prepare(key)
+            } catch (e: RuntimeException) {
+                Log.w("Folio", "Cannot verify calendar event", e)
+                "null"
+            }
+
+        @JavascriptInterface
+        fun viewOccurrence(key: String) {
+            try {
+                val intent = agenda.removal.view(key)
+                runOnUiThread {
+                    try {
+                        if (intent != null) startActivity(intent)
+                        else js("folio.calendarEditorUnavailable()")
+                    } catch (e: ActivityNotFoundException) {
+                        js("folio.calendarEditorUnavailable()")
+                    } catch (e: SecurityException) {
+                        js("folio.calendarEditorUnavailable()")
+                    }
+                }
+            } catch (e: RuntimeException) {
+                runOnUiThread { js("folio.calendarEditorUnavailable()") }
+            }
+        }
+
+        @JavascriptInterface
+        fun removeCalendarEvent(key: String): String {
+            if (agenda.removal.writable) return agenda.removal.delete(key)
+            runOnUiThread {
+                if (calendarRequest == null) {
+                    calendarRequest = key
+                    requestPermissions(arrayOf(Manifest.permission.WRITE_CALENDAR), 3)
+                }
+            }
+            return "permission"
+        }
+
+        @JavascriptInterface
+        fun finishRemoval(key: String): String = agenda.removal.delete(key)
+
+        // Keep a one-off title request separate from the background search index queue.
+        @JavascriptInterface
+        fun readCalendarTitle(request: Int, batch: String) =
+            reader.read(batch) { result ->
+                runOnUiThread { js("folio.calendarTitle($request,$result)") }
+            }
+
+        @JavascriptInterface
+        fun openCalendarEditor(title: String, begin: Long, end: Long, allDay: Boolean) =
+            runOnUiThread {
+                val intent =
+                    Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI)
+                        .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, begin)
+                        .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, end)
+                        .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, allDay)
+                        .putExtra(CalendarContract.Events.TITLE, title)
+                try {
+                    startActivity(intent)
+                } catch (e: ActivityNotFoundException) {
+                    js("folio.calendarEditorUnavailable()")
+                } catch (e: SecurityException) {
+                    js("folio.calendarEditorUnavailable()")
+                }
+            }
+
+        @JavascriptInterface
         fun askAgenda() = runOnUiThread {
             requestPermissions(arrayOf(Manifest.permission.READ_CALENDAR), 2)
         }
 
-        @JavascriptInterface fun calendars(): String = agenda.calendars().toString()
+        @JavascriptInterface
+        fun calendars(): String =
+            try {
+                agenda.calendars().toString()
+            } catch (e: RuntimeException) {
+                Log.w("Folio", "calendars", e)
+                "null"
+            }
 
         @JavascriptInterface
         fun events(ids: String, days: Int): String =
@@ -284,6 +373,7 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun load(): String {
+            agenda.removal.reset()
             store.frozen = false
             return store.load()
         }
@@ -304,8 +394,6 @@ class MainActivity : Activity() {
 
         @JavascriptInterface fun painted(changed: Boolean) = runOnUiThread { ink.painted(changed) }
 
-        @JavascriptInterface fun inking(): Boolean = ink.drawing
-
         @JavascriptInterface fun rubbing(): Boolean = ink.erasing
 
         @JavascriptInterface fun cancel() = runOnUiThread { ink.cancel() }
@@ -321,6 +409,22 @@ class MainActivity : Activity() {
         @JavascriptInterface fun refresh() = runOnUiThread { ink.refresh() }
 
         @JavascriptInterface fun restore() = runOnUiThread { chooseBackup() }
+
+        // Android stops this process and removes this package's private data, not public Downloads.
+        @JavascriptInterface
+        fun clearLocalData(): Boolean {
+            if (store.frozen) return false
+            store.frozen = true
+            val accepted =
+                try {
+                    getSystemService(ActivityManager::class.java).clearApplicationUserData()
+                } catch (e: SecurityException) {
+                    Log.e("Folio", "effacement refusé", e)
+                    false
+                }
+            if (!accepted) store.frozen = false
+            return accepted
+        }
 
         @JavascriptInterface fun lastBackup(): String = backups.last
 

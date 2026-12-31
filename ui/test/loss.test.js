@@ -12,7 +12,7 @@ const { session } = await import('../src/state/session.js');
 const store = await import('../src/state/store.js');
 const { appliedOperations, applyOperation } = await import('../src/sync/operations.js');
 const { setDone } = await import('../src/tasks/schedule.js');
-const { signatureOf } = await import('../src/ink/strokes.js');
+const { signatureOf, strokePath } = await import('../src/ink/strokes.js');
 
 registerActions();
 const ink = (x = 0) => [{ p: [x, 0, x + 30, 20, x + 60, 0] }];
@@ -51,6 +51,204 @@ beforeEach(() => {
   Object.assign(session, { drafts: {}, history: [], popup: null, eraseNotice: null });
   state = newNotebook();
   store.save();
+});
+
+test('the calendar editor receives only one local title and its schedule, never notes', () => {
+  const calls = [],
+    m = { id: 'm1', d: TODAY, h: '', e: ink() };
+  globalThis.Folio.openCalendarEditor = (...args) => calls.push(args);
+  globalThis.Folio.reader = () => 'missing';
+  state.meets = [m];
+  state.view = ['meet', m.id];
+  state.zones.m1 = ink(5);
+  state.ocr = { zm1: { sig: signatureOf(state.zones.m1), t: 'Private notes' } };
+  actions.calendarEditor(m.id);
+  assert.equal(session.popup.t, 'time');
+  actions.hset('day');
+  actions.calendarEditor(m.id);
+  const start = Date.UTC(2026, 11, 30);
+  assert.equal(session.popup.v, '');
+  session.popup.v = '   ';
+  actions.calendarSend();
+  assert.deepEqual(calls, []);
+  session.popup.v = '  Holiday  ';
+  actions.calendarSend();
+  assert.deepEqual(calls, [['Holiday', start, start + 86400000, true]]);
+  state.ocr.tm1 = { sig: signatureOf(m.e), t: 'Lunch' };
+  m.h = '23:45';
+  delete m.allDay;
+  actions.calendarEditor(m.id);
+  assert.equal(session.popup.v, 'Lunch');
+  actions.calendarSend();
+  const late = new Date(2026, 11, 30, 23, 45).getTime();
+  assert.deepEqual(calls[1], ['Lunch', late, late + 3600000, false]);
+  m.tx = { s: signatureOf(m.e), t: 'Corrected lunch' };
+  m.tv = 0;
+  actions.calendarEditor(m.id);
+  assert.equal(session.popup.v, 'Corrected lunch');
+  m.e = [{ t: 'Typed title' }];
+  actions.calendarEditor(m.id);
+  actions.calendarSend();
+  assert.equal(calls[2][0], 'Typed title');
+  m.ev = '15';
+  actions.calendarEditor(m.id);
+  assert.equal(calls.length, 3);
+});
+
+test('incremental ink matches the finished path for dots and coalesced samples', () => {
+  const points = [],
+    preview = {};
+  for (const batch of [
+    [1, 2],
+    [3.14, 5],
+    [6, 7, 8, 9, 10, 11],
+  ]) {
+    points.push(...batch);
+    assert.equal(strokePath(points, preview), strokePath(points));
+  }
+});
+
+test('deleting a local occurrence keeps the next meeting, not its private notes', () => {
+  const m = { id: 'm100', d: TODAY, h: '', allDay: 1, e: ink(), rep: { k: 'd' } };
+  m.tx = { s: signatureOf(m.e), t: 'Corrected' };
+  m.tv = 1;
+  state.meets = [m];
+  state.zones[m.id] = ink(4);
+  actions.go('meet', m.id);
+  actions.removeMeeting(m.id);
+  actions.confirmRemoval();
+  assert.deepEqual(
+    state.meets.map(row => row.d),
+    ['2026-12-31'],
+  );
+  assert.deepEqual(state.meets[0].e, ink());
+  assert.equal(state.meets[0].allDay, 1);
+  assert.deepEqual(state.meets[0].tx, m.tx);
+  assert.equal(state.meets[0].tv, 1);
+  assert.equal(state.zones[state.meets[0].id], undefined);
+});
+
+test('only a live confirmed occurrence can remove day rows; keep handwritten notes', () => {
+  let result = 'stale';
+  const requests = [];
+  Object.assign(globalThis.Folio, {
+    agenda: () => true,
+    calendars: () => JSON.stringify([{ id: '7', name: 'Work' }]),
+    events: () =>
+      JSON.stringify([{ c: '7', k: '42', d: TODAY, last: '2026-12-31', h: '12:00', link: 'token' }]),
+    prepareRemoval: () => JSON.stringify({ mode: 'delete' }),
+    removeCalendarEvent: key => {
+      requests.push(key);
+      return result;
+    },
+  });
+  actions.ag();
+  actions.agset('7', 'c1');
+  const [first, next] = state.meets;
+  state.zones[first.id] = ink();
+  actions.go('meet', next.id);
+  actions.removeMeeting(next.id);
+  assert.equal(session.popup.source.start, TODAY);
+  actions.confirmRemoval();
+  assert.equal(state.meets.length, 2);
+  result = 'deleted';
+  actions.removeMeeting(next.id);
+  actions.confirmRemoval();
+  assert.deepEqual(requests, ['token', 'token']);
+  assert.deepEqual(state.meets, [first]);
+  assert.equal(first.ev, undefined);
+  assert.deepEqual(state.zones[first.id], ink());
+  state.meets.push({ ...next, ev: '42' });
+  actions.go('meet', next.id);
+  actions.removeMeeting(next.id);
+  actions.confirmRemoval();
+  assert.equal(requests.length, 2);
+  assert.equal(state.meets.length, 2);
+});
+
+test('Android imports each occupied day once and keeps local ink on refresh', () => {
+  const holiday = { c: '7', k: '42', t: 'Holiday', d: '2026-12-29', last: '2026-12-31', allDay: true, h: '' },
+    late = { c: '7', k: '43', t: 'Late', d: TODAY, last: '2026-12-31', h: '23:00' };
+  let rows = [holiday, late, late];
+  Object.assign(globalThis.Folio, {
+    agenda: () => true,
+    calendars: () => JSON.stringify([{ id: '7', name: 'Calendar' }]),
+    events: () => JSON.stringify(rows),
+  });
+  actions.ag();
+  actions.agset('7', 'c1');
+  actions.ag();
+  assert.deepEqual(
+    state.meets.map(m => [m.d, m.h, !!m.allDay]),
+    [
+      [TODAY, '', true],
+      ['2026-12-31', '', true],
+      [TODAY, '23:00', false],
+      ['2026-12-31', '', false],
+    ],
+  );
+  const [first, second, third] = state.meets;
+  first.e = [...first.e, ...ink()];
+  state.zones[second.id] = ink(2);
+  third.own = 1;
+  third.h = '19:00';
+  rows = [{ ...holiday, t: 'Renamed' }, late];
+  actions.ag();
+  assert.deepEqual(first.e.slice(1), ink());
+  assert.equal(third.h, '19:00');
+  rows = [];
+  actions.ag();
+  store.save();
+  const after = reopen();
+  assert.deepEqual(
+    after.meets.map(m => m.id),
+    [first.id, second.id, third.id],
+  );
+  assert.deepEqual(after.zones[second.id], ink(2));
+});
+
+test('month ink stays on one meeting across restarts and time changes', async () => {
+  const { endStroke } = await import('../src/input/pen.js');
+  const write = x => {
+    session.stroke = { z: { dataset: { month: TODAY } }, p: ink(x)[0].p, tool: 'pen' };
+    endStroke();
+  };
+  globalThis.Folio.painted = () => {};
+  try {
+    write(0);
+    const [meeting] = reopen().meets;
+    assert.equal(meeting.allDay, 1);
+    actions.mtime(meeting.id);
+    actions.hset('h', '14');
+    actions.hset('m', '30');
+    write(5);
+    const after = reopen();
+    assert.equal(after.meets.length, 1);
+    assert.deepEqual(after.meets[0].e, [...ink(), ...ink(5)]);
+    assert.equal(after.meets[0].id, meeting.id);
+    assert.equal(after.meets[0].h, '14:30');
+    assert.ok(!after.meets[0].allDay);
+    actions.undo();
+    assert.deepEqual(store.state.meets[0].e, ink());
+  } finally {
+    delete globalThis.Folio.painted;
+    session.holdFired = false;
+  }
+});
+
+test('recover a pressure-confirmed pen dot but not an accidental tap', () => {
+  const e = [{ p: [9, 5] }];
+  session.drafts = {
+    0: { to: `t|${TODAY}|`, e, pen: 1 },
+    1: { to: `m|${TODAY}|`, e },
+  };
+  store.saveDrafts();
+  const after = reopen();
+  assert.deepEqual(
+    after.items.map(row => row.e),
+    [e],
+  );
+  assert.equal(after.meets.length, 0);
 });
 
 test('un trait est gardé dès que le stylet se lève (01)', () => {

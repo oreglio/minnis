@@ -29,7 +29,7 @@ export const eraseFromList = (c, x, y) => {
       c.ns.splice(i, 1)[0]?.style.setProperty('display', 'none');
     }
 };
-export const startErase = e => {
+export const startErase = (e, point = e) => {
   const go = (z, es, fin, ns) => {
     e.preventDefault();
     cancelHold();
@@ -47,7 +47,7 @@ export const startErase = e => {
       tool: 'rub',
       id: e.pointerId,
     };
-    eraseTo(session.stroke, ...toZonePoint(z, e));
+    eraseTo(session.stroke, ...toZonePoint(z, point));
     return true;
   };
   const w = e.target.closest('svg.zone');
@@ -66,18 +66,20 @@ export const startErase = e => {
       } else delete session.drafts[k];
     });
   }
-  const ik = e.target.closest('.col .row')?.querySelector('.ik'),
+  const month = w?.dataset.month,
+    ik = e.target.closest('.col .row')?.querySelector('.ik'),
     tw = ik?.querySelector('.tw');
-  let z = ik?.querySelector('svg');
+  let z = month ? w : ik?.querySelector('svg');
   if ((!z && !tw) || session.moveMode || session.popup || session.lassoDraft) return false;
-  const a = (ik.closest('.row').querySelector(':scope>button')?.dataset.a || '').split('|'),
-    v = (ik.dataset.a || '').split('|'),
+  const a = (ik?.closest('.row').querySelector(':scope>button')?.dataset.a || '').split('|'),
+    v = (ik?.dataset.a || '').split('|'),
     it = a[0] == 'chk' || a[0] == 'xchk',
     b = a[0] == 'xchk' ? a[1] : state.book,
     x = notebookData(b),
-    id = it ? a.at(-1) : v[1] == 'meet' ? v[2] : 0,
+    id = month ? x.meets.find(m => m.month && m.d == month)?.id : it ? a.at(-1) : v[1] == 'meet' ? v[2] : 0,
     o = id && (it ? x.items : x.meets).find(o => o.id == id);
-  if (!o || state.books.find(q => q.id == b).arch) return false;
+  if (state.books.find(q => q.id == b).arch) return false;
+  if (!o) return month ? go(w, [], () => {}) : false;
   // Typed title: it is text, not a drawing. An invisible zone on top receives the eraser, for the time of the
   // gesture
   if (!z) {

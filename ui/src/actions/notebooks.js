@@ -22,11 +22,12 @@ export const notebooksActions = {
     };
   },
   bkgo(id) {
-    const h = state.view[0] == 'home';
+    const view = state.view;
     session.popup = null;
     if (id == state.book) return;
     actions.open(id);
-    if (h) state.view = ['home', ''];
+    if (view[0] == 'home') state.view = ['home', ''];
+    if (view[0] == 'cal') state.view = view;
   },
   open(id) {
     if (state.books.find(b => b.id == id)?.pend) return;

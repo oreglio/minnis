@@ -14,10 +14,37 @@ import { session } from '../state/session.js';
 import { currentNotebook, save, state } from '../state/store.js';
 import { orderKey } from '../tasks/queries.js';
 import { rowIdentity } from '../tasks/rows.js';
-import { goTo, renderLassoSheet, renderPill, renderTools } from './components.js';
+import { goTo, renderLassoSheet, renderMonthPanel, renderPill, renderTools } from './components.js';
 import { renderPopup } from './popup.js';
 
+const monthScroll = (pane, position) => {
+  const track = pane.nextElementSibling;
+  if (!track) return;
+  const thumb = track.firstElementChild;
+  const update = () => {
+    thumb.style.height = (100 * pane.clientHeight) / pane.scrollHeight + '%';
+    thumb.style.transform = `translateY(${(100 * pane.scrollTop) / pane.clientHeight}%)`;
+  };
+  pane.scrollTop = position * (pane.scrollHeight - pane.clientHeight);
+  update();
+  pane.addEventListener('scroll', update);
+  let offset;
+  const drag = e => {
+    if (!track.hasPointerCapture(e.pointerId) || session.stroke) return;
+    pane.scrollTop =
+      ((e.clientY - track.getBoundingClientRect().top - offset) / track.clientHeight) * pane.scrollHeight;
+  };
+  track.onpointerdown = e => {
+    if (!e.isPrimary || session.stroke) return;
+    offset = e.target == thumb ? e.clientY - thumb.getBoundingClientRect().top : thumb.clientHeight / 2;
+    track.setPointerCapture(e.pointerId);
+    drag(e);
+  };
+  track.onpointermove = drag;
+};
+
 export const renderSafely = () => {
+  if (session.clearing) return;
   if (!native && !remote) return paintPage();
   try {
     paintPage();
@@ -64,6 +91,14 @@ export const paintPage = () => {
     return;
   }
   for (const e of root.querySelectorAll('.rl')) if (e.clientHeight) session.railScroll[e.id] = e.scrollTop;
+  // Measure before changing the rail width: reflow can move the scroll anchor.
+  const ck = state.book + state.view.join('|');
+  const previousMonth = n == 'cal' && ck == session.pageKey && root.querySelector('.month-scroll');
+  const position = previousMonth
+    ? previousMonth.scrollTop / Math.max(1, previousMonth.scrollHeight - previousMonth.clientHeight)
+    : 0;
+  root.classList.toggle('month-view', n == 'cal' && !remote);
+  root.classList.toggle('month-wide', n == 'cal' && !remote && session.calendarWide);
   const dl0 = session.recenter ? 0 : document.getElementById('dl')?.scrollLeft || 0;
   const wk0 = state.book + mondayOf(state.today);
   if (session.recenter || session.railWeek != wk0) delete session.railScroll.rw;
@@ -77,7 +112,6 @@ export const paintPage = () => {
         : n == 'meet'
           ? mondayOf(state.meets.find(m => m.id == a).d)
           : '';
-  const ck = state.book + state.view.join('|');
   session.listCount = 0;
   session.listContents = [];
   if (ck != session.pageKey) {
@@ -157,6 +191,7 @@ export const paintPage = () => {
       k.setAttribute('aria-label', 'Choisir pour déplacer');
       if (session.movePicks.has(q)) w.classList.add('pk');
     }
+  if (n == 'cal' && !remote) renderMonthPanel(root);
   paintFocus();
   if (session.movePicks.size || session.pickedTasks.size)
     for (const e of root.querySelectorAll(':is(.rail,.strip,.dd,.col .ps,.pj) [data-a^="go|"]')) {
@@ -173,6 +208,7 @@ export const paintPage = () => {
     translationObserver.takeRecords();
   }
   root.querySelector('.col').scrollTop = ct;
+  if (n == 'cal' && !remote) monthScroll(root.querySelector('.month-scroll'), position);
   if (session.grownLine) {
     [...root.querySelectorAll(`[data-a="line|${session.grownLine}"]`)]
       .at(-1)
