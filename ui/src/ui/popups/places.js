@@ -1,11 +1,10 @@
-import { applyCase, readTextOf, renderStroke } from '../../ink/strokes.js';
+import { readTextOf, renderStroke } from '../../ink/strokes.js';
 import { addDays } from '../../lib/dates.js';
-import { escapeHtml } from '../../lib/text.js';
 import { placeLabel } from '../../notebooks/names.js';
 import { activePlaces, showsProjects } from '../../notebooks/places.js';
 import { isWeekTitle } from '../../notebooks/weeks.js';
-import { native } from '../../platform/env.js';
-import { titleText } from '../../reading/title.js';
+import { canReadTitle } from '../../reading/title.js';
+import { readingLine } from './reading.js';
 import { shortDay, shortDayAndMonth, weekLabel } from '../../state/date-labels.js';
 import { session } from '../../state/session.js';
 import { state } from '../../state/store.js';
@@ -34,19 +33,12 @@ export const placePickerPopup = () => {
 
 const nameZone = label =>
   `<svg class="zone" data-name="1" viewBox="0 0 320 56" role="img" aria-label="${label}" style="margin-top:calc(6*var(--u))"><rect x=".5" y=".5" width="319" height="55" rx="4" fill="#fff" stroke="#9a9a9a"/>${session.popup.e.map(renderStroke).join('')}</svg>`;
-// The ink stays above, to be completed or erased; its text is shown here
-const titleReading = p => {
-  if (!p.asText || !p.e.length) return '';
-  const text = titleText(p);
-  if (text) return `<b class="raw">${escapeHtml(applyCase(text))}</b>`;
-  return { wait: 'Lecture…', none: 'Pas réussi à lire. Ton écriture reste.' }[p.reading] || '';
-};
 // Aa here is for this title alone: the pen keeps its own setting
 const weekTitlePopup = () => {
   const { k, asText } = session.popup,
     m = k.slice(1),
     end = addDays(m, 6);
-  return `<h3>Titre de ${weekLabel(m)}<span>${shortDay(m)} au ${shortDayAndMonth(end)}</span></h3>${nameZone('Écrire le titre')}${native?.reader() == 'ready' ? `<div class="rd">${titleReading(session.popup)}</div>` : ''}<div class="go">${native?.reader() == 'ready' ? renderPill('Aa', 'nameaa', asText) : ''}${renderPill('Annuler', 'popx')}${renderPill('Effacer', 'nameclr')}${readTextOf(state.names[k] || {}) ? renderPill('Corriger', 'namefix') : ''}${renderPill('Enregistrer', 'nameok', 1)}</div>`;
+  return `<h3>Titre de ${weekLabel(m)}<span>${shortDay(m)} au ${shortDayAndMonth(end)}</span></h3>${nameZone('Écrire le titre')}${readingLine()}<div class="go">${canReadTitle() ? renderPill('Aa', 'nameaa', asText) : ''}${renderPill('Annuler', 'popx')}${renderPill('Effacer', 'nameclr')}${readTextOf(state.names[k] || {}) ? renderPill('Corriger', 'namefix') : ''}${renderPill('Enregistrer', 'nameok', 1)}</div>`;
 };
 export const namePopup = () => {
   if (isWeekTitle(session.popup.k)) return weekTitlePopup();
@@ -63,5 +55,5 @@ export const namePopup = () => {
       : session.popup.k[0] == 'C'
         ? 'Renommer le carnet'
         : 'Renommer ' + session.popup.k
-  }<span>Écris son nom</span></h3>${session.popup.k[1] == 'K' ? '<div class="empty">Il reprend les tâches ouvertes, les décisions en cours, les réunions à venir, les projets et les listes. L’ancien est archivé.</div>' : ''}${nameZone('Écrire le nom')}<div class="go">${renderPill('Annuler', 'popx')}${renderPill('Effacer', 'nameclr')}${renderPill('Enregistrer', 'nameok', 1)}</div>`;
+  }<span>Écris son nom</span></h3>${session.popup.k[1] == 'K' ? '<div class="empty">Il reprend les tâches ouvertes, les décisions en cours, les réunions à venir, les projets et les listes. L’ancien est archivé.</div>' : ''}${nameZone('Écrire le nom')}${readingLine()}<div class="go">${canReadTitle() ? renderPill('Aa', 'nameaa', session.popup.asText) : ''}${renderPill('Annuler', 'popx')}${renderPill('Effacer', 'nameclr')}${renderPill('Enregistrer', 'nameok', 1)}</div>`;
 };

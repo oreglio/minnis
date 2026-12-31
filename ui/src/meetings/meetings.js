@@ -26,6 +26,7 @@ export const createNextMeetings = () => {
         h: m.h,
         place: m.place,
         e: inkInNotebook(x, m),
+        ...(m.tv && { tx: m.tx, tv: 1 }),
         rep: m.rep,
         pv: m.id,
       });

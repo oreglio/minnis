@@ -65,7 +65,48 @@ export const PHRASES = {
     'Per le attività digitate e quelle trasformate in testo con Aa. La tua scrittura a penna non cambia.',
   Police: 'Carattere',
   RÉGLAGES: 'IMPOSTAZIONI',
-  'Touche une colonne, puis choisis ses deux polices': 'Tocca una colonna, poi scegli i suoi due caratteri',
+  'Touche une colonne, puis choisis ses polices et leur taille':
+    'Tocca una colonna, poi scegli caratteri e dimensione',
+  Taille: 'Misura',
+  Petite: 'Piccola',
+  Normale: 'Normale',
+  Grande: 'Grande',
+  'Régler la taille': 'Regola la misura',
+  'Pour écrire plus gros, choisis Aéré dans Réglages, Lignes.':
+    'Per un testo più grande, scegli Ampio in Impostazioni, Righe.',
+  'Mes pages': 'Le mie pagine',
+  'Touche un bloc pour l’afficher ou le masquer. Rien n’est effacé.':
+    'Tocca un blocco per mostrarlo o nasconderlo. Niente viene cancellato.',
+  Simple: 'Semplice',
+  'Noter et faire, rien d’autre.': 'Scrivere e fare, nient’altro.',
+  Équilibré: 'Equilibrato',
+  'Minnis comme au départ.': 'Minnis com’è all’inizio.',
+  Complet: 'Completo',
+  'Tout sous les yeux : habitudes, projets, semaine.': 'Tutto in vista: abitudini, progetti, settimana.',
+  'sur mesure': 'su misura',
+  'une ligne pour ne pas perdre une idée': 'una riga per non perdere un’idea',
+  'les réunions et tâches du jour': 'riunioni e attività di oggi',
+  'Les jours de la semaine': 'I giorni della settimana',
+  'du lundi au dimanche, en un coup d’œil': 'da lunedì a domenica, in un colpo d’occhio',
+  'à part, sinon dans À faire': 'a parte, altrimenti in Da fare',
+  'trois lignes, pas plus': 'tre righe, non di più',
+  'à cocher': 'da spuntare',
+  'les tâches du jour': 'le attività di oggi',
+  'avec leurs notes': 'con le loro note',
+  'et décisions du jour': 'e decisioni del giorno',
+  'ce qui n’a pas de jour précis': 'ciò che non ha un giorno preciso',
+  'à afficher d’abord dans Sections': 'prima mostralo in Sezioni',
+  'La page est pleine. Masque un bloc pour garder assez de lignes.':
+    'La pagina è piena. Nascondi un blocco per avere abbastanza righe.',
+  'Aperçu en direct. Moins de blocs, plus de lignes pour écrire.':
+    'Anteprima dal vivo. Meno blocchi, più righe per scrivere.',
+  'Voir la page': 'Vedi la pagina',
+  'Ouvrir sur': 'Apri su',
+  'Dernière page': 'Ultima pagina',
+  'À la première ouverture du jour. Ensuite, Minnis reprend là où tu étais.':
+    'Alla prima apertura del giorno. Poi Minnis riprende da dov’eri.',
+  'Rien à afficher. Choisis des blocs dans Réglages, Mes pages.':
+    'Niente da mostrare. Scegli i blocchi in Impostazioni, Le mie pagine.',
   Nouveautés: 'Novità',
   'Toutes les nouveautés': 'Tutte le novità',
   'Plus récentes': 'Più recenti',
@@ -678,6 +719,7 @@ export const PATTERNS = [
   [/^Passées, (\S+) (\d+)$/, (_, m, y) => `Passate, ${translate(m)} ${y}`],
   [/^(\d+) à venir, (\d+) passées?$/, (_, a, b) => `${a} in arrivo, ${plural(b, 'passata', 'passate')}`],
   [/^(\S+ \d+\.?(?: \D+)?), (\d+) fois$/, (_, d, n) => `${d}, ${plural(n, 'volta', 'volte')}`],
+  [/^(\d+) blocs?$/, (_, n) => plural(n, 'blocco', 'blocchi')],
   [/^(\d+) faites? ce jour$/, (_, n) => plural(n, 'fatta', 'fatte') + ' quel giorno'],
   [/^(\d+) lignes? choisies?$/, (_, n) => plural(n, 'riga selezionata', 'righe selezionate')],
   [/^À jour, (.+)$/, (_, x) => 'Aggiornato, ' + x],
@@ -917,6 +959,8 @@ export const PATTERNS = [
         .replace('Encre rapide absente sur cet appareil', 'Inchiostro rapido assente su questo dispositivo')
         .replace('Encre rapide désactivée', 'Inchiostro rapido disattivato')
         .replace('Encre rapide indisponible', 'Inchiostro rapido non disponibile')
+        .replace('elle a arrêté Minnis au dernier essai', 'ha chiuso Minnis l’ultima volta')
+        .replace('ce système la réserve à ses applis', 'questo sistema lo riserva alle sue app')
         .replace('Encre rapide active, avec une erreur', 'Inchiostro rapido attivo, con un errore')
         .replace('Encre rapide active', 'Inchiostro rapido attivo')
         .replace(/(\d+) traits?/, (_, n) => plural(n, 'tratto', 'tratti'))

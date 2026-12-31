@@ -31,7 +31,7 @@
 .sheet .go .p {
   min-height: calc(30 * var(--u));
   flex: 1;
-  font-size: calc(9.5 * var(--u));
+  font-size: calc(9.5 * var(--t));
 }
 .empty {
   color: #5e5e5e;

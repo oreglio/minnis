@@ -51,3 +51,14 @@ export const fontFamily = (k, w) => {
         ? 'Manrope'
         : 'F-' + k;
 };
+
+// Sizes, in points: one for the interface, one for the text of tasks. Handwriting is not affected.
+export const NORMAL_SIZE = 10;
+export const SIZES = [9, NORMAL_SIZE, 12];
+export const SMALLEST = 8;
+export const LARGEST = 16;
+// Beyond, the text no longer fits: in the boxes of the interface, or on the lines of tasks
+export const largestSize = w => (!w ? 12 : state.rh > 22 ? LARGEST : 13);
+export const fitSize = (w, z) => Math.max(SMALLEST, Math.min(largestSize(w), Math.round(+z) || NORMAL_SIZE));
+// The web keeps its own: its screen is not the size of the tablet
+export const currentSize = w => fitSize(w, remote ? remote.chosenSize(w) : w ? state.zw : state.zf);

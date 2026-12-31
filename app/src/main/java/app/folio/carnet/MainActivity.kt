@@ -96,7 +96,7 @@ class MainActivity : Activity() {
                     }
             }
         setContentView(web)
-        ink = FastInk(web, window)
+        ink = FastInk(web, window, prefs)
         ink.wanted = prefs.getBoolean("fast", true)
         web.loadUrl("file:///android_asset/index.html")
         web.postDelayed(
@@ -315,7 +315,7 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun setFast(on: Boolean) {
             prefs.edit().putBoolean("fast", on).apply()
-            runOnUiThread { ink.wanted = on }
+            runOnUiThread { if (on) ink.retry() else ink.wanted = false }
         }
 
         @JavascriptInterface fun refresh() = runOnUiThread { ink.refresh() }

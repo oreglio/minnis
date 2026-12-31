@@ -17,7 +17,7 @@
   border-radius: calc(2 * var(--u));
   display: grid;
   place-items: center;
-  font-size: calc(9 * var(--u));
+  font-size: calc(9 * var(--t));
   font-weight: 600;
   line-height: 1;
 }
@@ -48,7 +48,7 @@
   display: flex;
   gap: calc(5 * var(--u));
   align-items: center;
-  font-size: calc(7.5 * var(--u));
+  font-size: calc(7.5 * var(--t));
   color: #4a4a4a;
   padding-left: calc(6 * var(--u));
   white-space: nowrap;
@@ -68,7 +68,7 @@
 }
 .hr {
   font-weight: 400;
-  font-size: calc(7.5 * var(--u));
+  font-size: calc(7.5 * var(--t));
   color: #4a4a4a;
 }
 .re {

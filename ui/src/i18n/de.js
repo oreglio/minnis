@@ -73,7 +73,48 @@ export const PHRASES = {
     'Für getippte Aufgaben und solche, die mit Aa zu Text wurden. Deine Handschrift ändert sich nicht.',
   Police: 'Schrift',
   RÉGLAGES: 'EINSTELLUNGEN',
-  'Touche une colonne, puis choisis ses deux polices': 'Tippe auf eine Spalte und wähle ihre zwei Schriften',
+  'Touche une colonne, puis choisis ses polices et leur taille':
+    'Tippe auf eine Spalte und wähle Schriften und Größe',
+  Taille: 'Größe',
+  Petite: 'Klein',
+  Normale: 'Normal',
+  Grande: 'Groß',
+  'Régler la taille': 'Größe einstellen',
+  'Pour écrire plus gros, choisis Aéré dans Réglages, Lignes.':
+    'Für größeren Text wähle Luftig in Einstellungen, Zeilen.',
+  'Mes pages': 'Meine Seiten',
+  'Touche un bloc pour l’afficher ou le masquer. Rien n’est effacé.':
+    'Tippe auf einen Block, um ihn zu zeigen oder auszublenden. Nichts wird gelöscht.',
+  Simple: 'Einfach',
+  'Noter et faire, rien d’autre.': 'Notieren und erledigen, sonst nichts.',
+  Équilibré: 'Ausgewogen',
+  'Minnis comme au départ.': 'Minnis wie am Anfang.',
+  Complet: 'Vollständig',
+  'Tout sous les yeux : habitudes, projets, semaine.': 'Alles im Blick: Gewohnheiten, Projekte, Woche.',
+  'sur mesure': 'eigene Auswahl',
+  'une ligne pour ne pas perdre une idée': 'eine Zeile, damit keine Idee verloren geht',
+  'les réunions et tâches du jour': 'Termine und Aufgaben von heute',
+  'Les jours de la semaine': 'Die Wochentage',
+  'du lundi au dimanche, en un coup d’œil': 'Montag bis Sonntag auf einen Blick',
+  'à part, sinon dans À faire': 'für sich, sonst in Zu tun',
+  'trois lignes, pas plus': 'drei Zeilen, nicht mehr',
+  'à cocher': 'zum Abhaken',
+  'les tâches du jour': 'die Aufgaben von heute',
+  'avec leurs notes': 'mit ihren Notizen',
+  'et décisions du jour': 'und Entscheidungen von heute',
+  'ce qui n’a pas de jour précis': 'was keinen festen Tag hat',
+  'à afficher d’abord dans Sections': 'erst in Bereiche einblenden',
+  'La page est pleine. Masque un bloc pour garder assez de lignes.':
+    'Die Seite ist voll. Blende einen Block aus, damit genug Zeilen bleiben.',
+  'Aperçu en direct. Moins de blocs, plus de lignes pour écrire.':
+    'Live-Vorschau. Weniger Blöcke, mehr Zeilen zum Schreiben.',
+  'Voir la page': 'Seite ansehen',
+  'Ouvrir sur': 'Öffnen mit',
+  'Dernière page': 'Letzte Seite',
+  'À la première ouverture du jour. Ensuite, Minnis reprend là où tu étais.':
+    'Beim ersten Öffnen am Tag. Danach macht Minnis dort weiter, wo du warst.',
+  'Rien à afficher. Choisis des blocs dans Réglages, Mes pages.':
+    'Nichts anzuzeigen. Wähle Blöcke in Einstellungen, Meine Seiten.',
   Nouveautés: 'Neuheiten',
   'Toutes les nouveautés': 'Alle Neuheiten',
   'Plus récentes': 'Neuere',
@@ -676,6 +717,7 @@ export const PATTERNS = [
   [/^Passées, (\S+) (\d+)$/, (_, m, y) => `Vergangen, ${translate(m)} ${y}`],
   [/^(\d+) à venir, (\d+) passées?$/, (_, a, b) => `${a} anstehend, ${b} vergangen`],
   [/^(\S+ \d+\.?(?: \D+)?), (\d+) fois$/, (_, d, n) => `${d}, ${n}-mal`],
+  [/^(\d+) blocs?$/, (_, n) => plural(n, 'Block', 'Blöcke')],
   [/^(\d+) faites? ce jour$/, (_, n) => n + ' an dem Tag erledigt'],
   [/^(\d+) lignes? choisies?$/, (_, n) => lines(n) + ' ausgewählt'],
   [/^À jour, (.+)$/, (_, x) => 'Aktuell, ' + x],
@@ -871,6 +913,8 @@ export const PATTERNS = [
         .replace('Encre rapide absente sur cet appareil', 'Schnelle Tinte auf diesem Gerät nicht vorhanden')
         .replace('Encre rapide désactivée', 'Schnelle Tinte aus')
         .replace('Encre rapide indisponible', 'Schnelle Tinte nicht verfügbar')
+        .replace('elle a arrêté Minnis au dernier essai', 'sie hat Minnis beim letzten Mal beendet')
+        .replace('ce système la réserve à ses applis', 'dieses System behält sie seinen Apps vor')
         .replace('Encre rapide active, avec une erreur', 'Schnelle Tinte an, mit einem Fehler')
         .replace('Encre rapide active', 'Schnelle Tinte an')
         .replace(/(\d+) traits?/, (_, n) => plural(n, 'Strich', 'Striche'))

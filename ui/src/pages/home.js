@@ -1,56 +1,17 @@
-import { boundsOf, renderInk, renderStroke, resolveInk } from '../ink/strokes.js';
+import { composePage } from './compose.js';
+import { renderInk } from '../ink/strokes.js';
 import { mondayOf } from '../lib/dates.js';
 import { notebookName, placeNameIn } from '../notebooks/names.js';
 import { activeNotebooks, hasOtherNotebooks, showsNotebooks, showsProjects } from '../notebooks/places.js';
-import { PAGE_WIDTH } from '../platform/env.js';
-import { longDayAndMonth, shortDay } from '../state/date-labels.js';
+import { shortDay } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { notebookData, state } from '../state/store.js';
-import { inboxHere, recentNotes, todayEverywhere } from '../tasks/queries.js';
-import { doneToggle } from '../tasks/rows.js';
-import { postponedLabel, whenLabel } from '../tasks/schedule.js';
-import { KIND_NAMES, renderHeader, renderPill } from '../ui/components.js';
+import { inboxHere } from '../tasks/queries.js';
+import { whenLabel } from '../tasks/schedule.js';
+import { KIND_NAMES, renderPill } from '../ui/components.js';
 
 export const homePages = {
-  home() {
-    const d = state.today,
-      l0 = todayEverywhere(),
-      nf = l0.filter(e => e.i?.done).length,
-      l = state.hdn ? l0.filter(e => !e.i?.done) : l0,
-      n = Math.floor(270 / state.rh),
-      R = recentNotes(),
-      N = inboxHere().length,
-      cut2 = !session.showAllNow && l.length > n;
-    const vis = cut2 ? l.slice(0, n - 1) : l;
-    return (
-      renderHeader(
-        '',
-        'Accueil',
-        `${session.message || `${longDayAndMonth(d)}`}${session.message && !/^Écris/.test(session.message) ? ' &nbsp;<button data-a="undo"><b>Annuler</b></button>' : ''}`,
-      ) +
-      `
- <h3>Noter vite <span style="margin-left:auto">${N ? `<button class="more" data-a="go|inbox|"><b>À ranger : ${N} ›</b></button>` : 'à ranger plus tard'}</span></h3><div class="qk"><svg class="zone" data-new="q||" viewBox="0 0 ${PAGE_WIDTH - 58} 30" role="img" aria-label="Écrire une note rapide"><rect width="${PAGE_WIDTH - 58}" height="30" fill="#fff" fill-opacity="0"/></svg><button class="p on" data-a="keepq">Garder</button></div>
- <h3><button class="hdt" data-a="hdn">Maintenant</button>${doneToggle(nf)}</h3>${
-   vis
-     .map(({ b, x, m, i }) => {
-       const o = m || i,
-         go = `jump|${b.id}|${m ? 'meet' : 'item'}|${o.id}`,
-         late = i && !i.done && i.due < d;
-       return `<div class="row hm${vis.some(v => v.m) ? ' hmh' : ''} ${i?.done ? 'done' : ''}">${m ? `<button data-a="${go}"><b>${m.h || '—'}</b></button>` : `<button data-a="xchk|${b.id}|${i.id}" aria-label="Fait"><span class="bx t ${i.done ? 'on' : ''}">${i.done ? '✓' : ''}</span></button>`}<button class="ik" data-a="${go}" aria-label="Ouvrir">${renderInk(m || resolveInk(x, i))}</button><span class="mt">${late ? `<span class="re">${postponedLabel(i)}</span>` : ''}${i?.pri ? '<b>priorité</b>' : ''}</span></div>`;
-     })
-     .join('') || `<div class="empty">${l0.length ? 'Tout est fait.' : 'Rien pour aujourd’hui.'}</div>`
- }${cut2 ? `<div class="row hm${vis.some(v => v.m) ? ' hmh' : ''}"><i></i><button data-a="allnow"><b>${l.length - n + 1} de plus ›</b></button></div>` : ''}
- ${
-   R.length
-     ? `<h3>Reprendre <span>tes dernières notes</span></h3><div class="cards c3">${R.map(c => {
-         const b = boundsOf(c.e),
-           w = Math.max(b[2], 150);
-         return `<button class="card" data-a="jump|${c.b.id}|note|${c.k}~${c.pg}"><span><b class="ct1">${c.t}</b>${c.pg > 1 ? `<em>p. ${c.pg}</em>` : ''}</span><svg viewBox="${b[0]} ${b[1]} ${w} ${Math.min(Math.max(b[3], w * 0.4), w * 0.45)}" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${c.e.map(renderStroke).join('')}</svg></button>`;
-       }).join('')}</div>`
-     : ''
- }`
-    );
-  },
+  home: () => composePage('home').html,
   inbox() {
     const l = inboxHere(),
       A = activeNotebooks();

@@ -6,7 +6,7 @@
 }
 .cal > span {
   text-align: center;
-  font-size: calc(7 * var(--u));
+  font-size: calc(7 * var(--t));
   font-weight: 600;
 }
 .cal .c {
@@ -16,7 +16,7 @@
   padding: calc(5 * var(--u));
   display: flex;
   flex-direction: column;
-  font-size: calc(11 * var(--u));
+  font-size: calc(11 * var(--t));
 }
 .cal .c.we {
   background: #f3f3f3;
@@ -30,7 +30,7 @@
   font-weight: 600;
 }
 .cal .c small {
-  font-size: calc(6.8 * var(--u));
+  font-size: calc(6.8 * var(--t));
   line-height: 1.35;
   margin-top: auto;
   font-weight: 600;

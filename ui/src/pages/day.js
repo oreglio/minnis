@@ -1,12 +1,14 @@
+import { lateBox, priorityBox, projectCards, todayHeader, weekLink, weekStrip } from './blocks.js';
+import { composePage } from './compose.js';
 import { longDayNames } from '../i18n/language.js';
 import { habitsOfDay } from '../habits/habits.js';
 import { habitColumn, habitStrip, habitStripHeight } from '../habits/view.js';
-import { renderInk } from '../ink/strokes.js';
 import { extraLines, lineCount, lineKey, renderEmptyLine } from '../ink/zones.js';
 import { addDays, mondayOf, parseDate } from '../lib/dates.js';
 import { shownPlaces } from '../notebooks/places.js';
 import { PAGE_WIDTH, remote } from '../platform/env.js';
 import { longDate, longDay, shortDay, weekLabel } from '../state/date-labels.js';
+import { isUsual } from '../settings/my-pages.js';
 import { session } from '../state/session.js';
 import { currentNotebook, state } from '../state/store.js';
 import {
@@ -29,7 +31,13 @@ import { goTo, renderHeader, renderPill } from '../ui/components.js';
 
 export const dayPages = {
   day(d) {
-    return session.showWholeDay ? dayPages.tout(d) : d == state.today ? dayPages.dash() : dayPages.list(d);
+    return session.showWholeDay
+      ? dayPages.tout(d)
+      : d == state.today
+        ? isUsual('day')
+          ? dayPages.dash()
+          : composePage('day').html
+        : dayPages.list(d);
   },
   tout(d) {
     const n0 = state.today,
@@ -138,7 +146,6 @@ export const dayPages = {
       isL = i => i.due && i.due < d && (!i.done || i.done == d) && !i.w,
       L0 = sortTasks(openPlaceTasks().filter(isL)),
       L = L0.filter(isVisible),
-      lo = L.filter(i => !i.done).length,
       now = sortTasks(openPlaceTasks().filter(i => !isL(i) && (i.done ? i.done == d : i.due == d))),
       nd = [...now, ...L0].filter(i => i.done).length,
       pr = now.filter(i => i.pri && isVisible(i)).slice(0, 3),
@@ -182,42 +189,13 @@ export const dayPages = {
         b > 0 || extraLines(lineKey(q, d)) > 0
           ? renderSection(l, k, f, q, d, '', w, Math.max(1, b - plus(o)), 1)
           : renderPaged(l, k, f);
-    const pj = shownPlaces('P')
-      .map(c => [
-        c,
-        sortTasks(
-          openPlaceTasks().filter(i => i.place == c && !i.done),
-          'pl|' + c,
-        ),
-      ])
-      .sort((a, b) => (b[1].length > 0) - (a[1].length > 0) || a[0].localeCompare(b[0]))
-      .slice(0, 4);
     return (
-      renderHeader(
-        `${weekLabel(d)} / ${longDate(d).toUpperCase()}`,
-        'Aujourd’hui',
-        session.message
-          ? session.message + ' &nbsp;<button data-a="undo"><b>Annuler</b></button>'
-          : `${longDayNames[parseDate(d).getDay()]} / ${nd} faite${nd > 1 ? 's' : ''} sur ${now.length + L0.length}`,
-      ) +
-      `<div class="strip">${[0, 1, 2, 3, 4, 5, 6]
-        .map(i => addDays(mondayOf(d), i))
-        .map(x => {
-          const t = x < d ? 0 : tasksOfDay(x).filter(i => !i.done).length,
-            r = state.meets.filter(m => m.d == x).length;
-          return `<button class="p ${x == d ? 'on' : ''}" data-a="${goTo('day', x)}">${shortDay(x)}<small>${x < d ? 'passé' : [t && t + ' à faire', r && r + ' réu.'].filter(Boolean).join(', ') || 'libre'}</small></button>`;
-        })
-        .join('')}</div>` +
-      (L.length
-        ? `<section class="late"><header><b>${lo ? `${lo} reportée${lo > 1 ? 's' : ''}` : 'Reportées, tout est fait'}</b>${lo ? renderPill('Tout garder', 'keepall') + renderPill('Trier ›', goTo('tri', ''), 1) : ''}</header>${renderPaged(L, nl, i => renderTaskRow(i))}</section>`
-        : '') +
-      `<section class="pr3"><b>Mes priorités ${dropHereButton(1)}</b>${pr.map(i => renderTaskRow(i)).join('')}${Array(
-        pl - pr.length,
-      )
-        .fill(renderEmptyLine('p', d, '', PAGE_WIDTH - 40))
-        .join('')}</section>` +
+      todayHeader(nd, now.length + L0.length) +
+      weekStrip() +
+      (L.length ? lateBox(L, nl) : '') +
+      priorityBox(pr, pl) +
       habitStrip(d, hr) +
-      `<div class="duo"><div><h3 class="${wn ? 'hds' : ''}">${doneHeading('À faire', nd)} <span class="mo2">${dropHereButton('') ? dropHereButton('') : (wn ? `<button class="more" data-a="${goTo('week', mondayOf(d))}">Semaine : ${wn} ›</button>` : '') + '<button class="more" data-a="piocher">Piocher ›</button>'}</span></h3>${half(
+      `<div class="duo"><div><h3 class="${wn ? 'hds' : ''}">${doneHeading('À faire', nd)} <span class="mo2">${dropHereButton('') ? dropHereButton('') : weekLink(wn, mondayOf(d)) + '<button class="more" data-a="piocher">Piocher ›</button>'}</span></h3>${half(
         rest,
         nt,
         tl - nt,
@@ -247,9 +225,7 @@ export const dayPages = {
             half: 1,
           }),
       )}</div></div>` +
-      (cards
-        ? `<h3>Projets <span>la prochaine action de chacun</span></h3><div class="pj">${pj.map(([c, t]) => `<button data-a="${goTo('proj', c)}" aria-label="Projet ${c}"><span><b>${c}</b>${t.length} ouverte${t.length > 1 ? 's' : ''}</span>${t[0] ? renderInk(t[0], 15) : '<span>Rien d’ouvert</span>'}</button>`).join('')}</div>`
-        : '')
+      (cards ? projectCards() : '')
     );
   },
   list(d) {

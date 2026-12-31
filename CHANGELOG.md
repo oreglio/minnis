@@ -2,6 +2,13 @@
 
 Written by `npm run changelog` from `ui/src/news/versions.js`. Do not edit by hand.
 
+## 0.46
+
+- Settings, My pages: choose what Home and Today show, in which order, and the page Minnis opens on
+- Settings, Font: set the text size of the app and of tasks, from 8 to 16 points
+- Aa everywhere: names of projects, lists and notebooks, lines you rewrite, meeting titles
+- Viwoods Android 16: fast ink is no longer started when the system keeps it for its own apps
+
 ## 0.45
 
 - Week title: Aa shows the text at once, in its window

@@ -65,7 +65,48 @@ export const EN_PHRASES = {
     'For typed tasks, and those shown as text with Aa. Your pen handwriting does not change.',
   Police: 'Font',
   RÉGLAGES: 'SETTINGS',
-  'Touche une colonne, puis choisis ses deux polices': 'Tap a column, then pick its two fonts',
+  'Touche une colonne, puis choisis ses polices et leur taille':
+    'Tap a column, then pick its fonts and their size',
+  Taille: 'Size',
+  Petite: 'Small',
+  Normale: 'Normal',
+  Grande: 'Large',
+  'Régler la taille': 'Set the size',
+  'Pour écrire plus gros, choisis Aéré dans Réglages, Lignes.':
+    'For larger text, choose Roomy in Settings, Lines.',
+  'Mes pages': 'My pages',
+  'Touche un bloc pour l’afficher ou le masquer. Rien n’est effacé.':
+    'Tap a block to show or hide it. Nothing is deleted.',
+  Simple: 'Simple',
+  'Noter et faire, rien d’autre.': 'Write and do, nothing else.',
+  Équilibré: 'Balanced',
+  'Minnis comme au départ.': 'Minnis as it comes.',
+  Complet: 'Full',
+  'Tout sous les yeux : habitudes, projets, semaine.': 'Everything in view: habits, projects, week.',
+  'sur mesure': 'custom',
+  'une ligne pour ne pas perdre une idée': 'one line, so no idea gets lost',
+  'les réunions et tâches du jour': 'today’s meetings and tasks',
+  'Les jours de la semaine': 'The days of the week',
+  'du lundi au dimanche, en un coup d’œil': 'Monday to Sunday, at a glance',
+  'à part, sinon dans À faire': 'on their own, otherwise in To do',
+  'trois lignes, pas plus': 'three lines, no more',
+  'à cocher': 'to tick',
+  'les tâches du jour': 'today’s tasks',
+  'avec leurs notes': 'with their notes',
+  'et décisions du jour': 'and decisions of the day',
+  'ce qui n’a pas de jour précis': 'what has no set day',
+  'à afficher d’abord dans Sections': 'show it in Sections first',
+  'La page est pleine. Masque un bloc pour garder assez de lignes.':
+    'The page is full. Hide a block to keep enough lines.',
+  'Aperçu en direct. Moins de blocs, plus de lignes pour écrire.':
+    'Live preview. Fewer blocks, more lines to write on.',
+  'Voir la page': 'See the page',
+  'Ouvrir sur': 'Open on',
+  'Dernière page': 'Last page',
+  'À la première ouverture du jour. Ensuite, Minnis reprend là où tu étais.':
+    'When first opened each day. After that, Minnis picks up where you were.',
+  'Rien à afficher. Choisis des blocs dans Réglages, Mes pages.':
+    'Nothing to show. Choose blocks in Settings, My pages.',
   Nouveautés: 'What’s new',
   'Toutes les nouveautés': 'See all changes',
   'Plus récentes': 'Newer',
@@ -620,6 +661,7 @@ export const EN_PATTERNS = [
   [/^Passées, (\S+) (\d+)$/, (_, m, y) => `Past, ${translate(m)} ${y}`],
   [/^(\d+) à venir, (\d+) passées?$/, (_, a, b) => `${a} coming up, ${b} past`],
   [/^(\S+ \d+\.?(?: \D+)?), (\d+) fois$/, (_, d, n) => `${d}, ${n} times`],
+  [/^(\d+) blocs?$/, (_, n) => plural(n, 'block')],
   [/^(\d+) faites? ce jour$/, (_, n) => n + ' done that day'],
   [/^(\d+) lignes? choisies?$/, (_, n) => plural(n, 'line') + ' selected'],
   [/^À jour, (.+)$/, (_, x) => 'Up to date, ' + x],
@@ -817,6 +859,8 @@ export const EN_PATTERNS = [
         .replace('Encre rapide absente sur cet appareil', 'Fast ink not available on this device')
         .replace('Encre rapide désactivée', 'Fast ink off')
         .replace('Encre rapide indisponible', 'Fast ink unavailable')
+        .replace('elle a arrêté Minnis au dernier essai', 'it stopped Minnis last time')
+        .replace('ce système la réserve à ses applis', 'this system keeps it for its own apps')
         .replace('Encre rapide active, avec une erreur', 'Fast ink on, with an error')
         .replace('Encre rapide active', 'Fast ink on')
         .replace(/(\d+) traits?/, (_, n) => plural(n, 'stroke'))

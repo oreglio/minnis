@@ -67,6 +67,7 @@ export const session = {
   inboxPicks: new Set(),
   fontComparison: null,
   fontTarget: 0,
+  fontRuler: false,
   dataNotice: '',
   updateAvailable: false,
   // Focus: S.fo={d,b,l}, the lines to keep in sight today. Nothing moves, the rest fades. Over when all is

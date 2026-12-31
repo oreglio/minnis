@@ -23,7 +23,11 @@ export const renderSafely = () => {
     paintPage();
   } catch (e) {
     console.log('erreur ' + state.view + ' ' + e.stack);
-    if (state.view[0] == 'home') throw e;
+    if (state.view[0] == 'home') {
+      // Chosen blocks that cannot be drawn must not keep Minnis closed: back to the usual pages
+      if (!state.pg) throw e;
+      delete state.pg;
+    }
     session.lassoDraft = session.popup = null;
     state.back = [];
     state.view = ['home', ''];
@@ -123,7 +127,7 @@ export const paintPage = () => {
     session.moveMessage = '';
     if (
       root.querySelector('.col .row>button:first-child') &&
-      state.view[0] != 'hab' &&
+      !['hab', 'mine'].includes(state.view[0]) &&
       (!currentNotebook().arch || state.view[0] == 'home')
     ) {
       const t =

@@ -9,9 +9,9 @@ import { webTranslations } from '../src/web/translations.js';
 
 // Texts with a number, a name or a date inside, as the page writes them
 const SAMPLES = `
-Version 0.45 disponible|Téléchargement, 40 %|17 Mo. Une copie de tes notes est faite juste avant.|1 habitude déplacée|3 habitudes copiées|5 habitudes supprimées
+Version 0.46 disponible|Téléchargement, 40 %|17 Mo. Une copie de tes notes est faite juste avant.|1 habitude déplacée|3 habitudes copiées|5 habitudes supprimées
 Toutes, 4|2 faites sur 5 aujourd’hui|3 de suite|depuis le 3 mars|à partir du 3 mars|jusqu’au 3 mars|Début : choisir|Fin : 3 mars 2027|La fois d’avant, 3 mars|Suivante, 3 mars|Passées, mars 2027
-2 à venir, 1 passée|Créée 3 mars, prévue en S12, reportée 2 fois|Sans date, reportée 1 fois|mar. 5 mars, 6 fois|mar. 5. März, 6 fois|mar. 5 de marzo, 6 fois|Fait mar. 5|chaque lundi|tous les jours|1 faite ce jour|1 ligne choisie|2 lignes choisies|5 lignes choisies|À jour, 10:30
+2 à venir, 1 passée|Créée 3 mars, prévue en S12, reportée 2 fois|Sans date, reportée 1 fois|mar. 5 mars, 6 fois|mar. 5. März, 6 fois|mar. 5 de marzo, 6 fois|Fait mar. 5|chaque lundi|tous les jours|1 bloc|9 blocs|1 faite ce jour|1 ligne choisie|2 lignes choisies|5 lignes choisies|À jour, 10:30
 Le serveur refuse l’envoi (500).|Envoi impossible : x|Supprimer P01 ?|1 ligne et les notes libres seront supprimées avec.|3 lignes et les notes libres seront supprimées avec.|2 réunions gardées, sans projet.
 P01 supprimé|archivée 3 mars|1 liste, 1 tâche ouverte|3 projets, 7 tâches ouvertes|2 planifiées, 1 en retard|3 en retard|1 choisi|4 choisies|Regrouper dans P01|Archives 3|2 archivés, avec leurs tâches
 P02 dans P01, notes libres gardées dans Archives|Tout voir, 4 de plus|4 de plus|4 de plus ensuite|Et 12 de plus : précise ta recherche.|1 tâche ouverte|6 tâches ouvertes, archivé|2 ouvertes

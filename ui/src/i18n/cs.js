@@ -64,7 +64,48 @@ export const PHRASES = {
     'Pro úkoly psané na klávesnici a převedené na text pomocí Aa. Tvůj rukopis perem se nemění.',
   Police: 'Písmo',
   RÉGLAGES: 'NASTAVENÍ',
-  'Touche une colonne, puis choisis ses deux polices': 'Klepni na sloupec a vyber jeho dvě písma',
+  'Touche une colonne, puis choisis ses polices et leur taille':
+    'Klepni na sloupec a vyber písma a jejich velikost',
+  Taille: 'Velikost',
+  Petite: 'Malá',
+  Normale: 'Běžná',
+  Grande: 'Velká',
+  'Régler la taille': 'Nastavit velikost',
+  'Pour écrire plus gros, choisis Aéré dans Réglages, Lignes.':
+    'Pro větší text zvol Vzdušné v Nastavení, Řádky.',
+  'Mes pages': 'Moje stránky',
+  'Touche un bloc pour l’afficher ou le masquer. Rien n’est effacé.':
+    'Klepnutím blok zobrazíš nebo skryješ. Nic se nesmaže.',
+  Simple: 'Jednoduché',
+  'Noter et faire, rien d’autre.': 'Psát a plnit, nic víc.',
+  Équilibré: 'Vyvážené',
+  'Minnis comme au départ.': 'Minnis jako na začátku.',
+  Complet: 'Úplné',
+  'Tout sous les yeux : habitudes, projets, semaine.': 'Vše na očích: návyky, projekty, týden.',
+  'sur mesure': 'vlastní',
+  'une ligne pour ne pas perdre une idée': 'řádek, aby se nápad neztratil',
+  'les réunions et tâches du jour': 'dnešní schůzky a úkoly',
+  'Les jours de la semaine': 'Dny v týdnu',
+  'du lundi au dimanche, en un coup d’œil': 'od pondělí do neděle na jeden pohled',
+  'à part, sinon dans À faire': 'zvlášť, jinak v K vyřízení',
+  'trois lignes, pas plus': 'tři řádky, víc ne',
+  'à cocher': 'k odškrtnutí',
+  'les tâches du jour': 'dnešní úkoly',
+  'avec leurs notes': 's poznámkami',
+  'et décisions du jour': 'a rozhodnutí dne',
+  'ce qui n’a pas de jour précis': 'co nemá určený den',
+  'à afficher d’abord dans Sections': 'nejdřív zobraz v Sekcích',
+  'La page est pleine. Masque un bloc pour garder assez de lignes.':
+    'Stránka je plná. Skryj blok, ať zbude dost řádků.',
+  'Aperçu en direct. Moins de blocs, plus de lignes pour écrire.':
+    'Živý náhled. Méně bloků, více řádků na psaní.',
+  'Voir la page': 'Zobrazit stránku',
+  'Ouvrir sur': 'Otevřít na',
+  'Dernière page': 'Poslední stránka',
+  'À la première ouverture du jour. Ensuite, Minnis reprend là où tu étais.':
+    'Při prvním otevření dne. Pak Minnis pokračuje u poslední stránky.',
+  'Rien à afficher. Choisis des blocs dans Réglages, Mes pages.':
+    'Není co zobrazit. Vyber bloky v Nastavení, Moje stránky.',
   Nouveautés: 'Novinky',
   'Toutes les nouveautés': 'Všechny novinky',
   'Plus récentes': 'Novější',
@@ -691,6 +732,7 @@ export const PATTERNS = [
       count(b, 'minulá', 'minulé', 'minulých'),
   ],
   [/^(\S+ \d+\.?(?: \D+)?), (\d+) fois$/, (_, d, n) => `${date(d)}, ${n}×`],
+  [/^(\d+) blocs?$/, (_, n) => count(n, 'blok', 'bloky', 'bloků')],
   [/^(\d+) faites? ce jour$/, (_, n) => 'Ten den hotovo: ' + n],
   [/^(\d+) lignes? choisies?$/, (_, n) => count(n, 'vybraný řádek', 'vybrané řádky', 'vybraných řádků')],
   [/^À jour, (.+)$/, (_, x) => 'Aktuální, ' + date(x)],
@@ -895,6 +937,8 @@ export const PATTERNS = [
         .replace('Encre rapide absente sur cet appareil', 'Rychlý inkoust na tomto zařízení není')
         .replace('Encre rapide désactivée', 'Rychlý inkoust vypnutý')
         .replace('Encre rapide indisponible', 'Rychlý inkoust nedostupný')
+        .replace('elle a arrêté Minnis au dernier essai', 'minule ukončil Minnis')
+        .replace('ce système la réserve à ses applis', 'tento systém ho vyhrazuje svým aplikacím')
         .replace('Encre rapide active, avec une erreur', 'Rychlý inkoust zapnutý, s chybou')
         .replace('Encre rapide active', 'Rychlý inkoust zapnutý')
         .replace(/(\d+) traits?/, (_, n) => count(n, 'tah', 'tahy', 'tahů'))

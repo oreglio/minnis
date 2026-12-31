@@ -66,7 +66,7 @@ if True:
     def ouvrir(p): global PKG, g, ev; PKG = p; start(); g = page(); ev = g.evaluate; time.sleep(1)
     T = db()['meta']['today']; J = lambda n: str(dt.date.fromisoformat(T) + dt.timedelta(n)); L = str(dt.date.fromisoformat(T) - dt.timedelta(dt.date.fromisoformat(T).weekday()))
     trait = lambda i, x=0: {'i': i, 'p': [x, 20, x+8, 4, x+16, 20.5, x+24, 8]}; gras = lambda i: {**trait(i, 40), 'w': 3}; texte = lambda t, i=1: {'i': i, 't': t, 'x': 0, 'y': 15, 's': 17}
-    reglages = {'n': 5000, 'pw': 1.6, 'bg': 'dots', 'rh': 26, 'side': 'L', 'lang': 'fr', 'wn': 'jan1', 'wv': 'y', 'hp': '1', 'hc': '1', 'fn': 'inter', 'fw': 'plexc', 'cap': 4, 'aa': True, 'bold': 1, 'hdn': True, 'hbf': '', 'hbv': 1, 'hbt': 1, 'pen': 1, 'ag': {'12': None}, 'agx': ['c1|77'], 'fo': {'d': T, 'b': 'c1', 'l': ['1', '3']}, 'rec': [], 'ops': ['a'*32 + '@1798000000000'],
+    reglages = {'n': 5000, 'pw': 1.6, 'bg': 'dots', 'rh': 26, 'side': 'L', 'lang': 'fr', 'wn': 'jan1', 'wv': 'y', 'hp': '1', 'hc': '1', 'fn': 'inter', 'fw': 'plexc', 'cap': 4, 'zf': 11, 'zw': 13, 'op': 'day', 'pg': {'home': ['note', 'now', 'proj'], 'day': ['todo', 'meet', 'week']}, 'aa': True, 'bold': 1, 'hdn': True, 'hbf': '', 'hbv': 1, 'hbt': 1, 'pen': 1, 'ag': {'12': None}, 'agx': ['c1|77'], 'fo': {'d': T, 'b': 'c1', 'l': ['1', '3']}, 'rec': [], 'ops': ['a'*32 + '@1798000000000'],
         'inbox': [{'id': 4000, 'e': [trait(1), gras(2)], 'd': T, 'b': 'c1'}, {'id': 4001, 'e': [texte('idée tapée & notée')], 'd': J(-3), 'b': 'c2'}],
         'books': [{'id': 'c1', 'n': {'t': 'Travail'}}, {'id': 'c2', 'n': {'e': [trait(1), trait(2, 30)], 'tx': {'s': '8.0.8', 't': 'Perso'}, 'tv': 1}}, {'id': 'c3', 'n': {'t': 'Vieux carnet'}, 'arch': J(-90)}]}
     P = {'meta': {**db()['meta'], **reglages}}

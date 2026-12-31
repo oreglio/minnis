@@ -6,7 +6,7 @@ import { newsPages } from '../news/pages.js';
 import { native, remote } from '../platform/env.js';
 import { renderNotebookDates } from '../settings/calendar.js';
 import { renderFontPicker } from '../settings/font-picker.js';
-import { currentFont, fontName } from '../settings/fonts.js';
+import { NORMAL_SIZE, currentFont, currentSize, fontName } from '../settings/fonts.js';
 import { shortDay } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
@@ -19,7 +19,7 @@ export const settingsPages = {
       renderHeader(
         'RÉGLAGES',
         'Police',
-        'Touche une colonne, puis choisis ses deux polices',
+        'Touche une colonne, puis choisis ses polices et leur taille',
         renderPill('‹ Réglages', goTo('cfg', '')),
       ) + renderFontPicker()
     );
@@ -27,7 +27,7 @@ export const settingsPages = {
   // news|<page>
   news(a) {
     const lang = language == 'fr' ? 'fr' : 'en',
-      pages = newsPages(lang),
+      pages = newsPages(lang, Math.max(1, currentSize(0) / NORMAL_SIZE)),
       p = Math.min(Math.max(+a || 0, 0), pages.length - 1);
     return (
       renderHeader('RÉGLAGES', 'Nouveautés', '', renderPill('‹ Réglages', goTo('cfg', ''))) +
@@ -91,7 +91,8 @@ export const settingsPages = {
         L(
           'Langue',
           renderPill(`<span class="raw">${LANGUAGES[language].name}</span>&nbsp;▾`, 'lang') +
-            renderPill('Sections ▾', 'sec', 0, 'end'),
+            renderPill('Sections ▾', 'sec', 0, 'end') +
+            (remote ? '' : renderPill('Mes pages ›', goTo('mine', 'home'))),
         ) +
           L(
             'Barre',

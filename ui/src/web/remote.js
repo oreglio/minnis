@@ -8,7 +8,14 @@ import { can, mayRun } from './permissions.js';
 import { isPhone, listenToNotebooks, renderPhone } from './phone/phone.js';
 import { adaptPage } from './read-only.js';
 import { tickHabit, tickTask, togglePriority } from './requests.js';
-import { chosenFont, isHabitTabChosen, listenToLanguage, renderSettings, runSetting } from './settings.js';
+import {
+  chosenFont,
+  chosenSize,
+  isHabitTabChosen,
+  listenToLanguage,
+  renderSettings,
+  runSetting,
+} from './settings.js';
 import { local } from './storage.js';
 import { settleQueue } from './sync/queue.js';
 import { paintStatus } from './sync/status-line.js';
@@ -58,6 +65,7 @@ export const remote = {
   adaptPage,
   renderSettings,
   chosenFont,
+  chosenSize,
   isHabitTabChosen,
   translations: webTranslations,
 

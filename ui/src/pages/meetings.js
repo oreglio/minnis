@@ -1,8 +1,10 @@
 import { hasHabitTab } from '../habits/habits.js';
-import { renderInk } from '../ink/strokes.js';
+import { readTextOf, renderInk } from '../ink/strokes.js';
 import { fullPageLink, renderEmptyLine, renderZone } from '../ink/zones.js';
 import { groupMeetings, openTasksOf } from '../meetings/meetings.js';
 import { placeLabel, placeName } from '../notebooks/names.js';
+import { remote } from '../platform/env.js';
+import { isBeingRead } from '../reading/convert.js';
 import { shortDate, shortDay, weekLabel } from '../state/date-labels.js';
 import { session } from '../state/session.js';
 import { currentNotebook, state } from '../state/store.js';
@@ -92,7 +94,16 @@ export const meetingsPages = {
           ? ''
           : renderPill(m.rep ? repeatLabel(m.rep) + ' ▾' : 'Répéter ▾', 'rep|' + id, m.rep)) +
         (pv ? renderPill('‹ La fois d’avant, ' + shortDate(pv.d), goTo('meet', pv.id)) : '') +
-        (nx ? renderPill('Suivante, ' + shortDate(nx.d) + ' ›', goTo('meet', nx.id)) : ''),
+        (nx ? renderPill('Suivante, ' + shortDate(nx.d) + ' ›', goTo('meet', nx.id)) : '') +
+        (remote || currentNotebook().arch || !m.e?.some(e => !e.t)
+          ? ''
+          : (readTextOf(m) ? renderPill('Corriger', 'txe|' + id, 0, 'end') : '') +
+            renderPill(
+              session.wantedReading?.l.has('t' + id) || isBeingRead(m) ? 'Lecture…' : 'Aa',
+              'txm|' + id,
+              !!readTextOf(m),
+              readTextOf(m) ? '' : 'end',
+            )),
       H = Math.max(200, 404 - (rp ? 28 : 0) - (n || 1) * state.rh);
     const tb = [
       ['pen', 'Écrire'],

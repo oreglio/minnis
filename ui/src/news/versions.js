@@ -2,6 +2,21 @@
 // (npm run changelog). The first one must be the version in app/build.gradle.kts.
 export const versions = [
   {
+    v: '0.46',
+    fr: [
+      'Réglages, Mes pages : choisis ce que montrent Accueil et Aujourd’hui, dans quel ordre, et la page d’ouverture',
+      'Réglages, Police : règle la taille du texte de l’app et des tâches, de 8 à 16 points',
+      'Aa partout : noms de projets, de listes et de carnets, lignes réécrites, titres de réunion',
+      'Viwoods Android 16 : l’encre rapide n’est plus lancée quand le système la réserve à ses applis',
+    ],
+    en: [
+      'Settings, My pages: choose what Home and Today show, in which order, and the page Minnis opens on',
+      'Settings, Font: set the text size of the app and of tasks, from 8 to 16 points',
+      'Aa everywhere: names of projects, lists and notebooks, lines you rewrite, meeting titles',
+      'Viwoods Android 16: fast ink is no longer started when the system keeps it for its own apps',
+    ],
+  },
+  {
     v: '0.45',
     fr: [
       'Titre de semaine : Aa montre le texte tout de suite, dans la fenêtre',

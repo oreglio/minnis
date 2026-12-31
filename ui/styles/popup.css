@@ -60,5 +60,5 @@
   text-overflow: ellipsis;
 }
 .pop .rd b {
-  font-size: calc(16 * var(--u));
+  font-size: calc(16 * var(--t));
 }

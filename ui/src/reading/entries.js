@@ -74,7 +74,13 @@ export const readingEntries = () =>
       }
     }
     for (const m of x.meets) {
+      const c = o.length;
       push('t' + m.id, m.e, 'Réunion', ['meet', m.id], m.place, m.d);
+      if (o[c] && m.tx && isSameInk(m.tx.s, o[c].sig)) {
+        o[c].txt = m.tx.t;
+        o[c].tx = m.tx;
+        o[c].tv = m.tv;
+      }
       pz(m.id, 'Notes de réunion', m.place, m.d);
     }
     for (const i of x.items) pz('i' + i.id, 'Note de tâche', i.place, x.zt?.['i' + i.id]);

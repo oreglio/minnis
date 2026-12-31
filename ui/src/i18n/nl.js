@@ -66,7 +66,48 @@ export const PHRASES = {
     'Voor getypte taken en taken die met Aa tekst zijn geworden. Wat je met de pen schrijft, verandert niet.',
   Police: 'Lettertype',
   RÉGLAGES: 'INSTELLINGEN',
-  'Touche une colonne, puis choisis ses deux polices': 'Tik op een kolom en kies de twee lettertypen',
+  'Touche une colonne, puis choisis ses polices et leur taille':
+    'Tik op een kolom en kies de lettertypen en de grootte',
+  Taille: 'Grootte',
+  Petite: 'Klein',
+  Normale: 'Normaal',
+  Grande: 'Groot',
+  'Régler la taille': 'Grootte instellen',
+  'Pour écrire plus gros, choisis Aéré dans Réglages, Lignes.':
+    'Kies voor grotere tekst Ruim in Instellingen, Regels.',
+  'Mes pages': 'Mijn pagina’s',
+  'Touche un bloc pour l’afficher ou le masquer. Rien n’est effacé.':
+    'Tik op een blok om het te tonen of te verbergen. Er wordt niets gewist.',
+  Simple: 'Eenvoudig',
+  'Noter et faire, rien d’autre.': 'Noteren en doen, verder niets.',
+  Équilibré: 'Gebalanceerd',
+  'Minnis comme au départ.': 'Minnis zoals in het begin.',
+  Complet: 'Volledig',
+  'Tout sous les yeux : habitudes, projets, semaine.': 'Alles in beeld: gewoontes, projecten, week.',
+  'sur mesure': 'op maat',
+  'une ligne pour ne pas perdre une idée': 'één regel, zodat geen idee zoekraakt',
+  'les réunions et tâches du jour': 'afspraken en taken van vandaag',
+  'Les jours de la semaine': 'De dagen van de week',
+  'du lundi au dimanche, en un coup d’œil': 'maandag tot zondag in één oogopslag',
+  'à part, sinon dans À faire': 'apart, anders in Te doen',
+  'trois lignes, pas plus': 'drie regels, niet meer',
+  'à cocher': 'om af te vinken',
+  'les tâches du jour': 'de taken van vandaag',
+  'avec leurs notes': 'met hun notities',
+  'et décisions du jour': 'en besluiten van vandaag',
+  'ce qui n’a pas de jour précis': 'wat geen vaste dag heeft',
+  'à afficher d’abord dans Sections': 'toon het eerst in Onderdelen',
+  'La page est pleine. Masque un bloc pour garder assez de lignes.':
+    'De pagina is vol. Verberg een blok om genoeg regels te houden.',
+  'Aperçu en direct. Moins de blocs, plus de lignes pour écrire.':
+    'Live voorbeeld. Minder blokken, meer regels om op te schrijven.',
+  'Voir la page': 'Pagina bekijken',
+  'Ouvrir sur': 'Openen op',
+  'Dernière page': 'Laatste pagina',
+  'À la première ouverture du jour. Ensuite, Minnis reprend là où tu étais.':
+    'Bij de eerste keer openen op een dag. Daarna gaat Minnis verder waar je was.',
+  'Rien à afficher. Choisis des blocs dans Réglages, Mes pages.':
+    'Niets te tonen. Kies blokken in Instellingen, Mijn pagina’s.',
   Nouveautés: 'Wat is er nieuw',
   'Toutes les nouveautés': 'Al het nieuws',
   'Plus récentes': 'Nieuwer',
@@ -676,6 +717,7 @@ export const PATTERNS = [
   [/^Passées, (\S+) (\d+)$/, (_, m, y) => `Voorbij, ${translate(m)} ${y}`],
   [/^(\d+) à venir, (\d+) passées?$/, (_, a, b) => `${a} binnenkort, ${b} voorbij`],
   [/^(\S+ \d+\.?(?: \D+)?), (\d+) fois$/, (_, d, n) => `${d}, ${n} keer`],
+  [/^(\d+) blocs?$/, (_, n) => plural(n, 'blok', 'blokken')],
   [/^(\d+) faites? ce jour$/, (_, n) => n + ' gedaan die dag'],
   [/^(\d+) lignes? choisies?$/, (_, n) => lines(n) + ' gekozen'],
   [/^À jour, (.+)$/, (_, x) => 'Bijgewerkt, ' + x],
@@ -866,6 +908,8 @@ export const PATTERNS = [
         .replace('Encre rapide absente sur cet appareil', 'Snelle inkt ontbreekt op dit apparaat')
         .replace('Encre rapide désactivée', 'Snelle inkt uit')
         .replace('Encre rapide indisponible', 'Snelle inkt niet beschikbaar')
+        .replace('elle a arrêté Minnis au dernier essai', 'die sloot Minnis de vorige keer af')
+        .replace('ce système la réserve à ses applis', 'dit systeem houdt die voor eigen apps')
         .replace('Encre rapide active, avec une erreur', 'Snelle inkt aan, met een fout')
         .replace('Encre rapide active', 'Snelle inkt aan')
         .replace(/(\d+) traits?/, (_, n) => plural(n, 'pennenstreek', 'pennenstreken'))

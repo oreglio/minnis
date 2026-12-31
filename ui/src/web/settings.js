@@ -23,6 +23,13 @@ export const chosenFont = (forTasks, choice) => {
   return chosen == byDefault ? '' : chosen;
 };
 
+// The size of texts, in points: its own on each device
+export const chosenSize = (forTasks, choice) => {
+  const key = forTasks ? 'taille-taches' : 'taille';
+  if (choice !== undefined) local.set(key, choice == 10 ? null : choice);
+  return +local.get(key) || 10;
+};
+
 export const clearAddress = () => history.replaceState(null, '', location.pathname);
 
 export const renderSettings = () => {

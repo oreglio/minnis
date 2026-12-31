@@ -1,5 +1,6 @@
 package app.folio.carnet
 
+import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -20,7 +21,7 @@ import org.json.JSONArray
  * Ink shown while the stroke is being drawn. The page stays the only source: it receives the same
  * points, saves and draws them when the pen lifts, then this layer clears.
  */
-class FastInk(private val web: WebView, private val window: Window) {
+class FastInk(private val web: WebView, private val window: Window, prefs: SharedPreferences) {
     private class Zone(val area: RectF, val clip: RectF, val holes: List<RectF>, val width: Float)
 
     private companion object {
@@ -33,6 +34,7 @@ class FastInk(private val web: WebView, private val window: Window) {
 
     private val main = Handler(Looper.getMainLooper())
     private val enote = Enote.find()
+    private val guard = InkGuard(prefs, enote?.fromSystem == true)
     private var ready = false
     private var zones = emptyList<Zone>()
     private var screen: Bitmap? = null
@@ -75,6 +77,7 @@ class FastInk(private val web: WebView, private val window: Window) {
             when {
                 enote == null -> "Encre rapide absente sur cet appareil"
                 !wanted -> "Encre rapide désactivée"
+                guard.closed.isNotEmpty() -> "Encre rapide indisponible (${guard.closed})"
                 !ready -> "Encre rapide indisponible (${enote.error})"
                 enote.error.isNotEmpty() -> "Encre rapide active, avec une erreur (${enote.error})"
                 else -> "Encre rapide active, $strokes trait${if (strokes > 1) "s" else ""}"
@@ -82,9 +85,15 @@ class FastInk(private val web: WebView, private val window: Window) {
 
     fun resume() {
         if (wanted && enote != null && !ready) {
-            ready = enote.acquire(web.context)
+            ready = guard.start { enote.acquire(web.context) }
             capture()
         }
+    }
+
+    /** The person asks for it again: an attempt that failed before does not count any more. */
+    fun retry() {
+        guard.retry()
+        wanted = true
     }
 
     fun pause() {

@@ -33,7 +33,7 @@
   justify-content: space-between;
   flex: none;
   height: calc(26 * var(--u));
-  font-size: calc(11 * var(--u));
+  font-size: calc(11 * var(--t));
   font-weight: 600;
 }
 .ulh button {
@@ -57,7 +57,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: calc(9.5 * var(--u));
+  font-size: calc(9.5 * var(--t));
   color: #c9c9c9;
   min-height: calc(14 * var(--u));
 }
@@ -99,7 +99,7 @@
   border-radius: calc(16 * var(--u));
   background: #fff;
   color: #1f1f1f;
-  font-size: calc(11 * var(--u));
+  font-size: calc(11 * var(--t));
   font-weight: 600;
 }
 .uls {
@@ -135,11 +135,11 @@
 }
 .ulr > .ulu {
   justify-content: center;
-  font-size: calc(12 * var(--u));
+  font-size: calc(12 * var(--t));
   color: #8c8c8c;
 }
 .ulr > b.hr {
-  font-size: calc(11 * var(--u));
+  font-size: calc(11 * var(--t));
   font-weight: 600;
   color: #1f1f1f;
 }
@@ -149,7 +149,7 @@
 .ulr .bx {
   width: calc(18 * var(--u));
   height: calc(18 * var(--u));
-  font-size: calc(11 * var(--u));
+  font-size: calc(11 * var(--t));
   border-radius: 50%;
 }
 .ulr.done .uln {
@@ -197,7 +197,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  font-size: calc(58 * var(--u));
+  font-size: calc(58 * var(--t));
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -219,7 +219,7 @@
   justify-content: flex-end;
   gap: calc(5 * var(--u));
   padding: 0 calc(6 * var(--u));
-  font-size: calc(9 * var(--u));
+  font-size: calc(9 * var(--t));
 }
 .uln2 svg {
   width: calc(17 * var(--u));
@@ -261,11 +261,11 @@
 }
 .ulto small {
   margin-bottom: calc(2.5 * var(--u));
-  font-size: calc(8 * var(--u));
+  font-size: calc(8 * var(--t));
   color: #5e5e5e;
 }
 .ulto b {
-  font-size: calc(15 * var(--u));
+  font-size: calc(15 * var(--t));
   font-weight: 600;
 }
 .ulto svg {

@@ -1,5 +1,12 @@
 import { escapeHtml } from '../lib/text.js';
-import { currentFont, fontFamily, fontKey, isUppercaseFont } from '../settings/fonts.js';
+import {
+  currentFont,
+  currentSize,
+  fontFamily,
+  fontKey,
+  isUppercaseFont,
+  NORMAL_SIZE,
+} from '../settings/fonts.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
 import { render } from '../ui/refresh.js';
@@ -156,7 +163,10 @@ export const applyFonts = () => {
     q = fontFamily(k, 1);
   r.setProperty('--f', fontFamily(currentFont()));
   r.setProperty('--tf', q);
-  r.setProperty('--tz', (fontKey(k) ? 1 : 1.3) * (isUppercaseFont(k) ? 0.82 : 1));
+  const base = (fontKey(k) ? 1 : 1.3) * (isUppercaseFont(k) ? 0.82 : 1);
+  r.setProperty('--tb', base);
+  r.setProperty('--tz', (base * currentSize(1)) / NORMAL_SIZE);
+  r.setProperty('--az', currentSize(0) / NORMAL_SIZE);
   r.setProperty('--tt', isUppercaseFont(currentFont()) ? 'uppercase' : 'none');
   if (q == inkFont && inkUppercase == isUppercaseFont(k)) return;
   inkFont = q;

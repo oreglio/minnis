@@ -67,7 +67,7 @@ export const readNext = () => {
         ? 2
         : e.k[0] == 'k'
           ? +!!e.b.n.av
-          : /^[xhn]/.test(e.k) && readableLines(notebookData(e.b.id)).find(i => readingKey(i) == e.k)?.av
+          : /^[xhnt]/.test(e.k) && readableLines(notebookData(e.b.id)).find(i => readingKey(i) == e.k)?.av
             ? 1
             : 0;
     l.sort((a, b) => w(b) - w(a));

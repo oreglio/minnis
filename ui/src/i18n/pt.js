@@ -65,8 +65,48 @@ export const PHRASES = {
     'Para as tarefas digitadas e as passadas a texto com Aa. A tua letra à caneta não muda.',
   Police: 'Tipo de letra',
   RÉGLAGES: 'DEFINIÇÕES',
-  'Touche une colonne, puis choisis ses deux polices':
-    'Toca numa coluna e escolhe os seus dois tipos de letra',
+  'Touche une colonne, puis choisis ses polices et leur taille':
+    'Toca numa coluna e escolhe as letras e o tamanho',
+  Taille: 'Tamanho',
+  Petite: 'Pequeno',
+  Normale: 'Normal',
+  Grande: 'Grande',
+  'Régler la taille': 'Ajustar o tamanho',
+  'Pour écrire plus gros, choisis Aéré dans Réglages, Lignes.':
+    'Para texto maior, escolhe Espaçado em Definições, Linhas.',
+  'Mes pages': 'As minhas páginas',
+  'Touche un bloc pour l’afficher ou le masquer. Rien n’est effacé.':
+    'Toca num bloco para o mostrar ou ocultar. Nada é apagado.',
+  Simple: 'Simples',
+  'Noter et faire, rien d’autre.': 'Anotar e fazer, mais nada.',
+  Équilibré: 'Equilibrado',
+  'Minnis comme au départ.': 'O Minnis como no início.',
+  Complet: 'Completo',
+  'Tout sous les yeux : habitudes, projets, semaine.': 'Tudo à vista: hábitos, projetos, semana.',
+  'sur mesure': 'à medida',
+  'une ligne pour ne pas perdre une idée': 'uma linha para não perder ideias',
+  'les réunions et tâches du jour': 'as reuniões e tarefas do dia',
+  'Les jours de la semaine': 'Os dias da semana',
+  'du lundi au dimanche, en un coup d’œil': 'de segunda a domingo, num relance',
+  'à part, sinon dans À faire': 'à parte, senão em Por fazer',
+  'trois lignes, pas plus': 'três linhas, não mais',
+  'à cocher': 'para marcar',
+  'les tâches du jour': 'as tarefas do dia',
+  'avec leurs notes': 'com as suas notas',
+  'et décisions du jour': 'e decisões do dia',
+  'ce qui n’a pas de jour précis': 'o que não tem dia certo',
+  'à afficher d’abord dans Sections': 'mostra-o primeiro em Secções',
+  'La page est pleine. Masque un bloc pour garder assez de lignes.':
+    'A página está cheia. Oculta um bloco para teres linhas suficientes.',
+  'Aperçu en direct. Moins de blocs, plus de lignes pour écrire.':
+    'Pré-visualização em direto. Menos blocos, mais linhas para escrever.',
+  'Voir la page': 'Ver a página',
+  'Ouvrir sur': 'Abrir em',
+  'Dernière page': 'Última página',
+  'À la première ouverture du jour. Ensuite, Minnis reprend là où tu étais.':
+    'Na primeira abertura do dia. Depois, o Minnis continua onde estavas.',
+  'Rien à afficher. Choisis des blocs dans Réglages, Mes pages.':
+    'Nada para mostrar. Escolhe blocos em Definições, As minhas páginas.',
   Nouveautés: 'Novidades',
   'Toutes les nouveautés': 'Todas as novidades',
   'Plus récentes': 'Mais recentes',
@@ -673,6 +713,7 @@ export const PATTERNS = [
   [/^Passées, (\S+) (\d+)$/, (_, m, y) => `Passadas, ${translate(m)} ${y}`],
   [/^(\d+) à venir, (\d+) passées?$/, (_, a, b) => `${plural(a, 'próxima')}, ${plural(b, 'passada')}`],
   [/^(\S+ \d+\.?(?: \D+)?), (\d+) fois$/, (_, d, n) => `${d}, ${plural(n, 'vez', 'vezes')}`],
+  [/^(\d+) blocs?$/, (_, n) => plural(n, 'bloco')],
   [/^(\d+) faites? ce jour$/, (_, n) => plural(n, 'feita') + ' neste dia'],
   [/^(\d+) lignes? choisies?$/, (_, n) => plural(n, 'linha escolhida', 'linhas escolhidas')],
   [/^À jour, (.+)$/, (_, x) => 'Em dia, ' + x],
@@ -885,6 +926,8 @@ export const PATTERNS = [
         .replace('Encre rapide absente sur cet appareil', 'Tinta rápida não disponível neste dispositivo')
         .replace('Encre rapide désactivée', 'Tinta rápida desativada')
         .replace('Encre rapide indisponible', 'Tinta rápida indisponível')
+        .replace('elle a arrêté Minnis au dernier essai', 'fechou o Minnis da última vez')
+        .replace('ce système la réserve à ses applis', 'este sistema reserva-a às suas apps')
         .replace('Encre rapide active, avec une erreur', 'Tinta rápida ativa, com um erro')
         .replace('Encre rapide active', 'Tinta rápida ativa')
         .replace(/(\d+) traits?/, (_, n) => plural(n, 'traço'))

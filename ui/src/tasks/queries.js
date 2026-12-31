@@ -63,7 +63,7 @@ export const notesOfDay = d =>
 // S.hdn: done tasks hidden, on Home, Today and Tasks. On the web, each device keeps its own choice
 // (prepareState). The label next to the title stays while it is on
 export const isVisible = i =>
-  !state.hdn || !i.done || (state.view[0] != 'all' && state.view[1] != state.today);
+  !state.hdn || !i.done || (!['all', 'home'].includes(state.view[0]) && state.view[1] != state.today);
 export const isShownInLists = i => !i.done || i.done >= mondayOf(state.today);
 export const recentNotes = () => {
   const ok = [currentNotebook()],
@@ -85,12 +85,7 @@ export const recentNotes = () => {
         pg,
         e: g.length ? g : e,
         t: m
-          ? renderInk(
-              {
-                e: m.e,
-              },
-              11,
-            )
+          ? renderInk(m, 11)
           : i
             ? renderInk(resolveInk(x, i), 11)
             : k.startsWith('rev')

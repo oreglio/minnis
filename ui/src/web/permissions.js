@@ -8,7 +8,7 @@ const ALLOWED = new Set(
   (
     'bks bkgo go back hub open jump far popx ro ' +
     'cutp tf nf mf nts npage allnow dallon dalloff hdn bmon ' +
-    'hbp hbe hbmo fnt fna fnc fnw fnu fnm'
+    'hbp hbe hbmo fnt fna fnc fnw fnu fnm fnz fnr'
   ).split(' '),
 );
 const FILTERS = ['filt', 'nfil', 'mfil'];

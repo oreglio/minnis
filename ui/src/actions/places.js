@@ -1,10 +1,9 @@
 import { actions } from './registry.js';
 import { readTextOf } from '../ink/strokes.js';
-import { autoReadFlag } from '../input/drafts.js';
 import { allPlaces, nextPlaceCode } from '../notebooks/places.js';
 import { isWeekTitle } from '../notebooks/weeks.js';
 import { startAutoReading } from '../reading/convert.js';
-import { readTitle } from '../reading/title.js';
+import { readTitle, textFields, wantsText } from '../reading/title.js';
 import { saveUndoPoint } from '../state/history.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
@@ -59,7 +58,7 @@ export const placesActions = {
       f: session.popup?.f,
       // A title is completed or erased; a name is written again
       e: title ? [...(title.e || [])] : [],
-      asText: title ? !!readTextOf(title) || !!title.av : !!state.aa,
+      asText: title ? !!readTextOf(title) || !!title.av : wantsText(),
     };
     readTitle();
   },
@@ -69,7 +68,8 @@ export const placesActions = {
   },
   // Saved empty, the title goes away
   titleok() {
-    const { k, e, asText, tx } = session.popup,
+    const p = session.popup,
+      { k, e } = p,
       old = state.names[k];
     session.popup = null;
     if (!e.length && !old) return;
@@ -77,12 +77,8 @@ export const placesActions = {
     state.names = { ...state.names };
     delete state.names[k];
     if (!e.length) return;
-    const title = { e };
-    if (tx || old?.tx) title.tx = tx || old.tx;
     // Already read, or corrected by hand, and the ink has not moved: nothing to read again
-    if (asText && !readTextOf({ ...title, tv: 1 })) title.av = 1;
-    else if (asText) title.tv = 1;
-    state.names[k] = title;
+    state.names[k] = { e, ...textFields(p, old) };
     setTimeout(startAutoReading);
   },
   // Keeps what was just written, then corrects its text; ink that changed is read again instead
@@ -101,14 +97,15 @@ export const placesActions = {
     saveUndoPoint();
     let k = session.popup.k;
     const f = session.popup.f,
-      e = session.popup.e;
+      e = session.popup.e,
+      text = textFields(session.popup);
     if (k[0] == '+' && 'CKDE'.includes(k[1])) {
       session.popup = null;
       setTimeout(startAutoReading);
       return actions.newbook(
         {
           e,
-          ...autoReadFlag(),
+          ...text,
         },
         k.slice(2),
         k[1],
@@ -117,22 +114,15 @@ export const placesActions = {
     if (k[0] == 'C') {
       state.books.find(b => b.id == k.slice(1)).n = {
         e,
-        ...autoReadFlag(),
+        ...text,
       };
       session.popup = null;
       setTimeout(startAutoReading);
       return;
     }
     if (k[0] == '+') k = nextPlaceCode(state.names, k[1]);
-    state.names = {
-      ...state.names,
-      [k]: {
-        ...state.names[k],
-        t: undefined,
-        e,
-        ...autoReadFlag(),
-      },
-    };
+    const { t: _t, tx: _tx, tv: _tv, av: _av, ...kept } = state.names[k] || {};
+    state.names = { ...state.names, [k]: { ...kept, e, ...text } };
     setTimeout(startAutoReading);
     if (f) actions.choose(k);
     else if (state.view[0] == 'hub') {

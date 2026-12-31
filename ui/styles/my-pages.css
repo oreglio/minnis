@@ -1,0 +1,108 @@
+.prof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(6 * var(--u));
+  margin-top: calc(8 * var(--u));
+}
+.prof button {
+  border: 1px solid #9a9a9a;
+  border-radius: calc(5 * var(--u));
+  min-height: calc(46 * var(--u));
+  padding: calc(6 * var(--u)) calc(9 * var(--u));
+  display: flex;
+  flex-direction: column;
+}
+.prof b {
+  font-size: calc(11.5 * var(--t));
+  font-weight: 600;
+}
+.prof .on {
+  background: #1f1f1f;
+  border-color: #1f1f1f;
+  color: #fff;
+}
+.pged {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: calc(16 * var(--u));
+  margin-top: calc(9 * var(--u));
+}
+.cnt {
+  margin-left: auto;
+  align-self: center;
+  color: #4a4a4a;
+}
+.blk {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  height: calc(29 * var(--u));
+  border-bottom: 1px solid #b3b3b3;
+}
+.blk > button:first-child {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+}
+.blk > button:first-child > span:last-child {
+  flex: 1;
+  overflow: hidden;
+}
+.blk .bx {
+  flex: none;
+}
+.blk b,
+.blk small {
+  display: block;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.blk b {
+  font-size: calc(9.5 * var(--t));
+  font-weight: 600;
+}
+.blk small {
+  font-size: calc(7 * var(--t));
+  color: #4a4a4a;
+}
+.blk.off b {
+  color: #666;
+  font-weight: 500;
+}
+.blk .p {
+  width: calc(22 * var(--u));
+  padding: 0;
+}
+.blk .p:disabled {
+  color: #c4c4c4;
+  border-color: #dcdcdc;
+}
+/* The real page, reduced: everything in it follows --u */
+.pvw {
+  --w: calc(164 * var(--u));
+  position: relative;
+  width: var(--w);
+  height: calc(219 * var(--u));
+  border: 1.4px solid #1f1f1f;
+  border-radius: calc(4 * var(--u));
+  overflow: hidden;
+}
+.pvc {
+  position: absolute;
+  left: calc(24 * var(--u));
+  right: calc(24 * var(--u));
+  top: calc(26 * var(--u));
+}
+.pvw .row,
+.pvw .late,
+.pvw .pr3 {
+  border-width: 1px;
+}
+.pged .wide {
+  width: 100%;
+  margin-top: calc(6 * var(--u));
+}

@@ -18,7 +18,8 @@ export const meetingLink = (m, o) => {
 };
 export const renderTaskRow = (i, o = {}) => {
   const m = sourceMeeting(i),
-    late = i.k == 't' && !i.done && i.due && i.due <= state.today && i.first < state.today && !o.half;
+    late =
+      i.k == 't' && !i.done && i.due && i.due <= state.today && i.first < state.today && (!o.half || o.late);
   return `<div class="row ${i.done ? 'done' : ''}"><button data-a="chk|${i.id}" aria-label="${i.k == 't' ? 'Fait' : 'Vu'}"><span class="bx ${i.k} ${i.done ? 'on' : ''}">${i.done && i.k != 'n' ? '✓' : ''}</span></button><button class="ik" data-a="${goTo('item', i.id)}" aria-label="Ouvrir la fiche">${renderInk(i)}</button><span class="mt">${i.pend ? '<span class="re">en attente</span>' : ''}${i.rep && !i.done && !o.half && i.k == 't' ? `<span>${repeatLabel(i.rep).toLowerCase()}</span>` : ''}${late && !o.nolate ? `<span class="re">${postponedLabel(i)}</span>` : isWeekLate(i) && !o.half ? `<span class="re">↻ ${weekLabel(i.first)}</span>` : ''}${o.day && i.due && !late ? `<span>${shortDate(i.due)}</span>` : o.day && i.w ? `<span>${weekLabel(weekOf(i))}</span>` : ''}${o.un && !i.done ? `<button class="tag" data-a="unplan|${i.id}">Déplanifier</button>` : ''}${o.plan && !i.due && !i.done ? `<button class="tag" data-a="plan|${i.id}">Aujourd’hui</button>` : ''}${m && !o.nom && !o.half ? `<button data-a="${meetingLink(m, i)}">‹ réunion ${shortDay(m.d)}</button>` : ''}${i.k == 't' && (hasNotes(i) || !o.half) ? `<button data-a="${goTo('item', i.id)}" aria-label="${hasNotes(i) ? 'Voir la note' : 'Ajouter une note'}">${noteIcon(hasNotes(i))}</button>` : ''}${i.place && !o.nop ? `<button class="tag" data-a="${goTo(i.place[0] == 'P' ? 'proj' : 'bl', i.place)}">${i.place}</button>` : ''}</span></div>`;
 };
 export const renderMeetingRow = (m, day, half) => {

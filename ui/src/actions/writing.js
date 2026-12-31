@@ -1,8 +1,8 @@
 import { editHabit, habitPanel } from '../habits/habits.js';
-import { boundsOf, inkOf, orderStrokes } from '../ink/strokes.js';
-import { autoReadFlag } from '../input/drafts.js';
+import { boundsOf, inkOf, orderStrokes, readTextOf, signatureOf } from '../ink/strokes.js';
 import { native } from '../platform/env.js';
 import { startAutoReading } from '../reading/convert.js';
+import { readTitle, textFields, wantsText } from '../reading/title.js';
 import { saveUndoPoint } from '../state/history.js';
 import { session } from '../state/session.js';
 import { state } from '../state/store.js';
@@ -35,16 +35,22 @@ export const writingActions = {
       ),
     };
     session.popup.k = [...session.popup.e];
+    // The copy is moved into the window: what was read or corrected goes with it, until a stroke changes
+    const known = readTextOf({ ...i, tv: 1 });
+    if (known) session.popup.tx = { s: signatureOf(session.popup.e), t: known };
+    session.popup.asText = !!readTextOf(i) || wantsText();
+    readTitle();
   },
   // Written in a meeting: the meeting page does not change, the link stays (src without strokes)
   rewok() {
     if (!session.popup.e.length) return;
     saveUndoPoint();
     session.popup.e = orderStrokes(session.popup.e, session.popup.k);
+    const text = { tx: undefined, tv: undefined, av: undefined, ...textFields(session.popup) };
     if (state.hab?.[session.popup.id]) {
       editHabit(session.popup.id, {
         e: session.popup.e,
-        ...autoReadFlag(),
+        ...text,
       });
       setTimeout(startAutoReading);
       session.popup = habitPanel(session.popup.id);
@@ -57,7 +63,7 @@ export const writingActions = {
         ...i.src,
         ids: [],
       };
-    Object.assign(i, autoReadFlag());
+    Object.assign(i, text);
     setTimeout(startAutoReading);
     session.popup = null;
     session.eraseNotice = {

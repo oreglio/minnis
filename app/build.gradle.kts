@@ -23,8 +23,8 @@ android {
         minSdk = 29
         // Must stay 30: beyond, Viwoods closes access to the fast ink
         targetSdk = 30
-        versionCode = (findProperty("vc") as String?)?.toInt() ?: 67
-        versionName = "0.45"
+        versionCode = (findProperty("vc") as String?)?.toInt() ?: 68
+        versionName = "0.46"
         (findProperty("vn") as String?)?.let { versionName = it }
         buildConfigField("String", "SYNC_URL", syncValue("url"))
         buildConfigField("String", "SYNC_CODE", syncValue("code"))
